@@ -1,0 +1,21 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/javadocleadingasteriskalign/stackedjavadoc/InputStackedJavadoc.java
++++ src/test/resources/org/checkstyle/autofix/recipe/javadocleadingasteriskalign/stackedjavadoc/OutputStackedJavadoc.java
+@@ -8,16 +8,15 @@
+ 
+ package org.checkstyle.autofix.recipe.javadocleadingasteriskalign.stackedjavadoc;
+ 
+-public class InputStackedJavadoc {
++public class OutputStackedJavadoc {
+ 
+     /**
+      * First comment
+       * Misaligned line
+      */
+-    // violation 3 lines below 'Leading asterisk has incorrect indentation level 2, expected is 1.'
+     /**
+      * Second comment
+-      * Misaligned line
++     * Misaligned line
+      */
+     public void method() {
+     }

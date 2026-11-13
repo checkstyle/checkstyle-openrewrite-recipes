@@ -83,4 +83,19 @@ public class JavadocLeadingAsteriskAlignTest extends AbstractRecipeTestSupport {
         verify(parser, "KillMutation1", "KillMutation2");
     }
 
+    @RecipeTest
+    void selectiveAlignment(ReportParser parser) throws Exception {
+        verify(parser, "SelectiveAlignment");
+    }
+
+    @RecipeTest
+    void nonJavadocComment(ReportParser parser) throws Exception {
+        verify(parser, "NonJavadocComment");
+    }
+
+    @RecipeTest
+    void stackedJavadoc(ReportParser parser) throws Exception {
+        verify(parser, "StackedJavadoc");
+    }
+
 }
