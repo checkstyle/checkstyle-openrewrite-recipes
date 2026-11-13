@@ -85,25 +85,19 @@ public class JavadocLeadingAsteriskAlign extends Recipe {
         }
 
         @Override
-        public J.CompilationUnit visitCompilationUnit(
-                J.CompilationUnit compUnit, ExecutionContext executionContext) {
-            final boolean hasMarker = compUnit.getMarkers()
-                    .findFirst(JavadocLeadingAsteriskAlignMarker.class).isPresent();
-
-            final J.CompilationUnit result;
-            if (hasMarker) {
-                result = super.visitCompilationUnit(compUnit, executionContext);
-            }
-            else {
-                result = compUnit;
-            }
-            return result;
-        }
-
-        @Override
         public Space visitSpace(
                 Space space, Space.Location loc, ExecutionContext executionContext) {
-            return alignJavadocComments(space);
+            final boolean hasMarker = getCursor().firstEnclosingOrThrow(J.class).getMarkers()
+                    .findFirst(JavadocLeadingAsteriskAlignMarker.class).isPresent();
+
+            final Space result;
+            if (hasMarker) {
+                result = alignJavadocComments(space);
+            }
+            else {
+                result = space;
+            }
+            return result;
         }
 
         private Space alignJavadocComments(Space space) {
