@@ -1,0 +1,24 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/killmutation/InputKillMutation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/killmutation/OutputKillMutation.java
+@@ -14,13 +14,15 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.killmutation;
+ 
+-import java.util.List;
+-import javax.swing.JButton; // violation 'should be separated'
+-import com.puppycrawl.tools.checkstyle.api.AbstractCheck; // violation 'Wrong lexicographical order'
+-import static java.io.File.separator; // violation 'wrong order'
+-import org.junit.jupiter.api.Test; // violation 'wrong order'
++import org.junit.jupiter.api.Test;
+ 
+-public class InputKillMutation {
++import static java.io.File.separator;
++import java.util.List;
++
++import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
++import javax.swing.JButton;
++
++public class OutputKillMutation {
+ 
+     private List<JButton> buttons;
+     private AbstractCheck abstractCheck;

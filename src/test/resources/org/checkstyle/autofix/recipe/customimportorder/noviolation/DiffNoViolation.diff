@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/noviolation/InputNoViolation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/noviolation/OutputNoViolation.java
+@@ -17,7 +17,7 @@
+ import java.util.List;
+ import static java.util.Collections.emptyList;
+ 
+-public class InputNoViolation {
++public class OutputNoViolation {
+ 
+     private List<String> list = emptyList();
+ 
