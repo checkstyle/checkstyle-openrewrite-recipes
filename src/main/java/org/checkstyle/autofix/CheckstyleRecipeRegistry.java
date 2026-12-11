@@ -46,6 +46,7 @@ import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
 import org.checkstyle.autofix.recipe.design.FinalClass;
 import org.checkstyle.autofix.recipe.header.Header;
 import org.checkstyle.autofix.recipe.imports.AvoidStarImport;
+import org.checkstyle.autofix.recipe.imports.CustomImportOrder;
 import org.checkstyle.autofix.recipe.imports.RedundantImport;
 import org.checkstyle.autofix.recipe.imports.UnusedImports;
 import org.checkstyle.autofix.recipe.javadoc.JavadocLeadingAsteriskAlign;
@@ -98,6 +99,8 @@ public final class CheckstyleRecipeRegistry {
             EmptyForIteratorPad::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
             JavadocLeadingAsteriskAlign::new);
+        RECIPE_MAP_WITH_CONFIG.put(CheckFullName.CUSTOM_IMPORT_ORDER,
+            CustomImportOrder::new);
     }
 
     private CheckstyleRecipeRegistry() {

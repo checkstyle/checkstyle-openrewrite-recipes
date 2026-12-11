@@ -1,0 +1,15 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/multiregexmatch/InputMultiRegexMatch.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/multiregexmatch/OutputMultiRegexMatch.java
+@@ -14,10 +14,10 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.multiregexmatch;
+ 
++import java.util.List;
+ import org.junit.jupiter.api.Test;
+-import java.util.List; // violation 'Wrong lexicographical order'
+ 
+-public class InputMultiRegexMatch {
++public class OutputMultiRegexMatch {
+ 
+     private List<Test> tests;
+ 

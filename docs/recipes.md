@@ -28,6 +28,7 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 
 ### Imports
 - [AvoidStarImport](recipes/imports/AvoidStarImport.md) - Expands star imports into individual ones to avoid star imports.
+- [CustomImportOrder](recipes/imports/CustomImportOrder.md) - Orders and groups import declarations according to CustomImportOrder rules.
 - [RedundantImport](recipes/imports/RedundantImport.md) - Removes duplicate, java.lang, and same-package imports.
 - [UnusedImports](recipes/imports/UnusedImports.md) - Removes unused imports.
 

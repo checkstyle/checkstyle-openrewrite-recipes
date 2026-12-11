@@ -1,0 +1,21 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/leadingcomment/InputLeadingComment.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/leadingcomment/OutputLeadingComment.java
+@@ -12,12 +12,13 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.leadingcomment;
+ 
+-import java.util.List;
+-// Leading comment
+-import java.lang.reflect.Method; // violation 'Wrong lexicographical order'
+-import static java.util.Collections.emptyList; // violation 'wrong order'
++import static java.util.Collections.emptyList;
+ 
+-public class InputLeadingComment {
++// Leading comment
++import java.lang.reflect.Method;
++import java.util.List;
++
++public class OutputLeadingComment {
+ 
+     private List<Method> methods = emptyList();
+ 
