@@ -9,3 +9,4 @@ src/test/resources/org/checkstyle/autofix/recipe/newlineatendoffile/** -text
 
 src/test/resources/org/checkstyle/autofix/recipe/header/headercrlf/** -text
 src/test/resources/org/checkstyle/autofix/recipe/header/header.txt -text
+/mvnw.cmd -text
