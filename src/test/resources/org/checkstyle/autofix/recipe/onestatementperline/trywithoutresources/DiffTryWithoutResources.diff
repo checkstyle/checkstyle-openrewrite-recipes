@@ -1,0 +1,18 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/trywithoutresources/InputTryWithoutResources.java
++++ src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/trywithoutresources/OutputTryWithoutResources.java
+@@ -10,10 +10,13 @@
+ 
+ package org.checkstyle.autofix.recipe.onestatementperline.trywithoutresources;
+ 
+-public class InputTryWithoutResources {
++public class OutputTryWithoutResources {
+ 
+     void test() {
+-        try { int first = 1; int second = 2; } catch (RuntimeException exception) { // violation 'Only one statement per line allowed.'
++        try {
++            int first = 1;
++            int second = 2;
++        } catch (RuntimeException exception) {
+         }
+     }
+ }

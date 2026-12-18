@@ -1,0 +1,22 @@
+/*xml
+<module name="Checker">
+  <module name="TreeWalker">
+    <module name="com.puppycrawl.tools.checkstyle.checks.coding.OneStatementPerLineCheck">
+      <property name="treatTryResourcesAsStatement" value="true"/>
+    </module>
+  </module>
+</module>
+*/
+
+package org.checkstyle.autofix.recipe.onestatementperline.trywithoutresources;
+
+public class OutputTryWithoutResources {
+
+    void test() {
+        try {
+            int first = 1;
+            int second = 2;
+        } catch (RuntimeException exception) {
+        }
+    }
+}
