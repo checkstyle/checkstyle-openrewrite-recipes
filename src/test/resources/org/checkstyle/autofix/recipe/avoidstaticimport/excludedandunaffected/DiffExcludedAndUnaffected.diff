@@ -1,0 +1,22 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/excludedandunaffected/InputExcludedAndUnaffected.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/excludedandunaffected/OutputExcludedAndUnaffected.java
+@@ -10,17 +10,16 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.excludedandunaffected;
+ 
+-import static java.lang.Math.*; // violation 'Using a static member import should be avoided - java.lang.Math.*.'
+ import static java.lang.Math.PI;
+ import static java.util.Collections.*;
+ 
+ import java.util.List;
+ 
+-public class InputExcludedAndUnaffected {
++public class OutputExcludedAndUnaffected {
+ 
+     void test() {
+         final double pi = PI;
+-        final double absVal = abs(-1.0);
++        final double absVal = Math.abs(-1.0);
+         final List<String> list = emptyList();
+         System.out.println(pi + absVal + list.size());
+     }

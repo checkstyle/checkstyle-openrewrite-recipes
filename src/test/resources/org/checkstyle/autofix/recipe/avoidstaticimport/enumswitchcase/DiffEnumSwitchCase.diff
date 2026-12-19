@@ -1,0 +1,29 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/enumswitchcase/InputEnumSwitchCase.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/enumswitchcase/OutputEnumSwitchCase.java
+@@ -8,12 +8,10 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.enumswitchcase;
+ 
+-import static java.lang.Thread.State.*; // violation 'Using a static member import should be avoided - java.lang.Thread.State.*.'
+-import static java.util.Calendar.JANUARY; // violation 'Using a static member import should be avoided - java.util.Calendar.JANUARY.'
+-
+ import java.lang.Thread.State;
++import java.util.Calendar;
+ 
+-public class InputEnumSwitchCase {
++public class OutputEnumSwitchCase {
+ 
+     int classify(State state) {
+         return switch (state) {
+@@ -25,9 +23,9 @@
+     }
+ 
+     State mapMonth(int month) {
+-        final State fallback = WAITING;
++        final State fallback = State.WAITING;
+         return switch (month) {
+-            case JANUARY -> TERMINATED;
++            case Calendar.JANUARY -> State.TERMINATED;
+             default -> fallback;
+         };
+     }

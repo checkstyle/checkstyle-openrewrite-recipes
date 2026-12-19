@@ -46,6 +46,7 @@ import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
 import org.checkstyle.autofix.recipe.design.FinalClass;
 import org.checkstyle.autofix.recipe.header.Header;
 import org.checkstyle.autofix.recipe.imports.AvoidStarImport;
+import org.checkstyle.autofix.recipe.imports.AvoidStaticImport;
 import org.checkstyle.autofix.recipe.imports.RedundantImport;
 import org.checkstyle.autofix.recipe.imports.UnusedImports;
 import org.checkstyle.autofix.recipe.javadoc.JavadocLeadingAsteriskAlign;
@@ -78,6 +79,7 @@ public final class CheckstyleRecipeRegistry {
         RECIPE_MAP.put(CheckFullName.UNUSED_IMPORT, UnusedImports::new);
         RECIPE_MAP.put(CheckFullName.FINAL_CLASS, FinalClass::new);
         RECIPE_MAP.put(CheckFullName.AVOID_STAR_IMPORT, AvoidStarImport::new);
+        RECIPE_MAP.put(CheckFullName.AVOID_STATIC_IMPORT, AvoidStaticImport::new);
         RECIPE_MAP.put(CheckFullName.FINAL_LOCAL_VARIABLE, FinalLocalVariable::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_LOCAL_VARIABLE, UnusedLocalVariable::new);
         RECIPE_MAP.put(CheckFullName.EMPTY_STATEMENT, EmptyStatement::new);
