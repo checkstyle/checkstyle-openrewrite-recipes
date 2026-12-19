@@ -17,6 +17,7 @@
         <module name="AvoidNoArgumentSuperConstructorCall"/>
         <module name="ArrayTrailingComma"/>
         <module name="AvoidStarImport"/>
+        <module name="AvoidStaticImport"/>
         <module name="ConstructorsDeclarationGrouping"/>
         <module name="EmptyForIteratorPad"/>
         <module name="EmptyForInitializerPad"/>

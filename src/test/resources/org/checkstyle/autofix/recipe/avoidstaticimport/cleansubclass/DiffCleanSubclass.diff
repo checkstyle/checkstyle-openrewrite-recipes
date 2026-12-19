@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/cleansubclass/InputCleanSubclass.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/cleansubclass/OutputCleanSubclass.java
+@@ -10,7 +10,7 @@
+ 
+ import org.checkstyle.autofix.recipe.avoidstaticimport.nestedsupport.InputNestedSupport;
+ 
+-public class InputCleanSubclass extends InputNestedSupport {
++public class OutputCleanSubclass extends InputNestedSupport {
+ 
+     int readBaseConst() {
+         return VALUE + BASE_CONST + LABEL.length();
