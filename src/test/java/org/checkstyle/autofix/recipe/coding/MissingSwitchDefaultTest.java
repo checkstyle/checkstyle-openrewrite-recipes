@@ -100,4 +100,9 @@ public class MissingSwitchDefaultTest extends AbstractRecipeTestSupport {
         verify(parser, "KillMutation");
     }
 
+    @RecipeTest
+    void blockReturn(ReportParser parser) throws Exception {
+        verify(parser, "BlockReturn");
+    }
+
 }

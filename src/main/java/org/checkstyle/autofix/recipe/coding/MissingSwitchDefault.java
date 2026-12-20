@@ -169,17 +169,27 @@ public class MissingSwitchDefault extends Recipe {
 
                 if (needsBreak) {
                     final List<Statement> updatedCases = new ArrayList<>(cases);
-                    final J.Break prevBreak = new J.Break(
-                            Tree.randomId(),
-                            Space.build(NEW_LINE, Collections.emptyList()),
-                            Markers.EMPTY,
-                            null);
-                    lastCaseStatements.add(prevBreak);
                     final J.Case updatedLastCase =
-                            lastCase.withStatements(lastCaseStatements);
+                            lastCase.withStatements(addBreak(lastCaseStatements));
                     updatedCases.set(updatedCases.size() - 1, updatedLastCase);
                     result = updatedCases;
                 }
+            }
+            return result;
+        }
+
+        private List<Statement> addBreak(List<Statement> statements) {
+            final List<Statement> result = new ArrayList<>(statements);
+            if (!result.isEmpty() && result.getLast() instanceof final J.Block block) {
+                result.set(result.size() - 1,
+                        block.withStatements(addBreak(block.getStatements())));
+            }
+            else {
+                result.add(new J.Break(
+                        Tree.randomId(),
+                        Space.build(NEW_LINE, Collections.emptyList()),
+                        Markers.EMPTY,
+                        null));
             }
             return result;
         }
@@ -193,7 +203,14 @@ public class MissingSwitchDefault extends Recipe {
         }
 
         private boolean isTerminalStatement(Statement statement) {
-            return TERMINAL_STATEMENTS.contains(statement.getClass());
+            final boolean result;
+            if (statement instanceof final J.Block block && !block.getStatements().isEmpty()) {
+                result = isTerminalStatement(block.getStatements().getLast());
+            }
+            else {
+                result = TERMINAL_STATEMENTS.contains(statement.getClass());
+            }
+            return result;
         }
 
     }

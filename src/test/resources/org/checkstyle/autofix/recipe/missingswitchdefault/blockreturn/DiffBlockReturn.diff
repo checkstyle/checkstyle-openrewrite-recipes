@@ -1,0 +1,43 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/missingswitchdefault/blockreturn/InputBlockReturn.java
++++ src/test/resources/org/checkstyle/autofix/recipe/missingswitchdefault/blockreturn/OutputBlockReturn.java
+@@ -7,28 +7,36 @@
+ */
+ package org.checkstyle.autofix.recipe.missingswitchdefault.blockreturn;
+ 
+-public class InputBlockReturn {
++public class OutputBlockReturn {
+     int endsWithReturn(int value) {
+-        switch (value) { // violation 'switch without "default" clause.'
++        switch (value) {
+             case 1: {
+                 return 1;
+             }
++            default:
++                break;
+         }
+         return 0;
+     }
+ 
+     void endsWithMethodCall(int value) {
+-        switch (value) { // violation 'switch without "default" clause.'
++        switch (value) {
+             case 1: {
+                 doSomething();
++                break;
+             }
++            default:
++                break;
+         }
+     }
+ 
+     void emptyBlock(int value) {
+-        switch (value) { // violation 'switch without "default" clause.'
++        switch (value) {
+             case 1: {
++                break;
+             }
++            default:
++                break;
+         }
+     }
+ 
