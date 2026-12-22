@@ -232,6 +232,11 @@ public class ConstructorsDeclarationGroupingTest extends AbstractRecipeTestSuppo
     }
 
     @RecipeTest
+    void orderWithCompactConstructor(ReportParser parser) throws Exception {
+        verify(parser, "OrderWithCompactConstructor");
+    }
+
+    @RecipeTest
     void killMutation2(ReportParser parser) throws Exception {
         verify(parser, "KillMutation1");
     }

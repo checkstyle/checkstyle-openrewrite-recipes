@@ -244,11 +244,12 @@ public class ConstructorsDeclarationGrouping extends Recipe {
          * Returns the number of parameters of a constructor.
          *
          * @param method the constructor
-         * @return parameter count, 0 for a no-arg constructor
+         * @return parameter count, 0 for a no-arg or a compact constructor
          */
         private static int countParameters(J.MethodDeclaration method) {
             final int parameterCount;
-            if (method.getParameters().get(0) instanceof J.Empty) {
+            if (method.getParameters().isEmpty()
+                    || method.getParameters().get(0) instanceof J.Empty) {
                 parameterCount = 0;
             }
             else {
