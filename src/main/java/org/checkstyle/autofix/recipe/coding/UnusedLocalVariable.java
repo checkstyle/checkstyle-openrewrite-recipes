@@ -357,7 +357,8 @@ public class UnusedLocalVariable extends Recipe {
             Statement result = null;
             if (stmt instanceof final J.Assignment assignment) {
                 final Expression assignedExpression = unwrap(assignment.getAssignment());
-                if (assignedExpression instanceof final Statement assignedStmt) {
+                if (assignedExpression instanceof final Statement assignedStmt
+                        && isStatementExpression(assignedExpression)) {
                     result = assignedStmt.withPrefix(stmt.getPrefix());
                 }
             }
