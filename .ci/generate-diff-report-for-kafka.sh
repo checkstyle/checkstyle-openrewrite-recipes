@@ -4,7 +4,7 @@ set -e
 RECIPES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 WORK_DIR="${RECIPES_DIR}/.ci-temp/diff-report-kafka"
 TARGET_REPO="https://github.com/apache/kafka.git"
-TARGET_SHA="fdc59be8c84af1424b2f51a2df81386927f01a90"
+TARGET_SHA="629651c045a9e53af5d3bf5ffb113d6a7c1b7a52"
 
 function getMavenProperty {
   property="\${$1}"

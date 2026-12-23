@@ -46,6 +46,9 @@
         <module name="UnusedImports"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>
+        <module name="UnnecessarySemicolonInTryWithResources">
+            <property name="allowWhenNoBraceAfterSemicolon" value="false"/>
+        </module>
         <module name="UpperEll"/>
         <module name="UseEnhancedSwitch"/>
     </module>

@@ -1,0 +1,25 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonintrywithresources/parenthesisonnextline/InputParenthesisOnNextLine.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonintrywithresources/parenthesisonnextline/OutputParenthesisOnNextLine.java
+@@ -14,11 +14,11 @@
+ import java.io.Reader;
+ import java.io.StringReader;
+ 
+-public class InputParenthesisOnNextLine {
++public class OutputParenthesisOnNextLine {
+ 
+     void parenthesisOnNextLine() throws IOException {
+         try (Reader first = new StringReader("a");
+-             Reader second = new StringReader("b"); // violation 'Unnecessary semicolon'
++             Reader second = new StringReader("b")
+         ) {
+             first.read();
+             second.read();
+@@ -26,7 +26,7 @@
+     }
+ 
+     void commentIsKept() throws IOException {
+-        try (Reader first = new StringReader("a"); /* keep */ // violation 'Unnecessary semicolon'
++        try (Reader first = new StringReader("a") /* keep */
+         ) {
+             first.read();
+         }

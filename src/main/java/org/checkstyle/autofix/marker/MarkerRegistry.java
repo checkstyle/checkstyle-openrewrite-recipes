@@ -45,6 +45,7 @@ import org.checkstyle.autofix.marker.checks.NoWhitespaceAfterMarker;
 import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesCharacterCaseMarker;
 import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
 import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
+import org.checkstyle.autofix.marker.checks.UnnecessarySemicolonInTryWithResourcesMarker;
 import org.checkstyle.autofix.marker.checks.UnusedImportsMarker;
 import org.checkstyle.autofix.marker.checks.UnusedLocalVariableMarker;
 import org.checkstyle.autofix.marker.checks.UpperEllMarker;
@@ -94,6 +95,9 @@ public final class MarkerRegistry {
         FACTORIES.put(
                 CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
                 JavadocLeadingAsteriskAlignMarker::new);
+        FACTORIES.put(
+                CheckFullName.UNNECESSARY_SEMICOLON_IN_TRY_WITH_RESOURCES,
+                UnnecessarySemicolonInTryWithResourcesMarker::new);
     }
 
     public static CheckstyleViolationMarker create(UUID id, CheckstyleViolation violation) {
