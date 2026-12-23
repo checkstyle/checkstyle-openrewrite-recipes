@@ -1,5 +1,9 @@
 /*xml
 <module name="Checker">
+  <module name="com.puppycrawl.tools.checkstyle.filters.SuppressionXpathSingleFilter">
+    <property name="checks" value="UnusedLocalVariable"/>
+    <property name="files" value="OutputRecipeEnhancements"/>
+  </module>
   <module name="TreeWalker">
     <module name="com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck"/>
   </module>
@@ -27,7 +31,9 @@ public class OutputRecipeEnhancements {
     }
 
     public void nestedBlockAndTypeCast(boolean flag) {
+        Object obj = "test";
         if (flag) {
+            obj = (String) getString();
         }
         System.out.println(flag);
     }

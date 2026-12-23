@@ -1,0 +1,107 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unusedlocalvariable/hiddensideeffect/InputHiddenSideEffect.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unusedlocalvariable/hiddensideeffect/OutputHiddenSideEffect.java
+@@ -12,91 +12,82 @@
+ 
+ package org.checkstyle.autofix.recipe.unusedlocalvariable.hiddensideeffect;
+ 
+-public class InputHiddenSideEffect {
++public class OutputHiddenSideEffect {
+     private int counter;
+     private int field;
+     private final int[] values = new int[4];
+ 
+     {
+-        int inInitializer; // violation 'Unused named local variable'
++        int inInitializer;
+         inInitializer = next().value;
+     }
+ 
+     public void incrementInsideUnary() {
+-        int a; // violation 'Unused named local variable'
++        int a;
+         a = -counter++;
+     }
+ 
+     public void callInsideTernary(boolean flag) {
+-        int b; // violation 'Unused named local variable'
++        int b;
+         b = flag ? doWork() : 0;
+     }
+ 
+     public void fieldOfCallResult() {
+-        int c; // violation 'Unused named local variable'
++        int c;
+         c = next().value;
+     }
+ 
+     public void callInsideBinary() {
+-        int d; // violation 'Unused named local variable'
++        int d;
+         d = doWork() + 1;
+     }
+ 
+     public void compoundAssignmentInsideBinary() {
+-        int e; // violation 'Unused named local variable'
++        int e;
+         e = (counter += 2) * 3;
+     }
+ 
+     public void declarationWithFieldOfCallResult() {
+-        int f = next().value; // violation 'Unused named local variable'
++        int f = next().value;
+     }
+ 
+     public void declarationWithIncrementInIndex() {
+-        int g = values[counter++]; // violation 'Unused named local variable'
++        int g = values[counter++];
+     }
+ 
+     public void declarationWithSwitchExpression() {
+-        int h = switch (counter) { // violation 'Unused named local variable'
++        int h = switch (counter) {
+             case 0 -> doWork();
+             default -> 0;
+         };
+     }
+ 
+     public void multiVariableDeclaration() {
+-        int used = 1, i = doWork() + 1; // violation 'Unused named local variable'
++        int used = 1, i = doWork() + 1;
+         field = used;
+     }
+ 
+     public void lambdaBodyIsNotRun() {
+-        Runnable j; // violation 'Unused named local variable'
+-        j = () -> doWork();
+     }
+ 
+     public void pureExpression() {
+-        int k; // violation 'Unused named local variable'
+-        k = counter + 1;
+     }
+ 
+     public void callAsStatement() {
+-        int m; // violation 'Unused named local variable'
+-        m = doWork();
++        doWork();
+     }
+ 
+     public void otherVariableAssigned() {
+-        int n; // violation 'Unused named local variable'
+-        n = 1;
+         int other;
+         other = next().value;
+         field = other;
+     }
+ 
+     public void sameNameRemoved() {
+-        int reused; // violation 'Unused named local variable'
+-        reused = 1;
+     }
+ 
+     public void sameNameKept() {
+-        int reused; // violation 'Unused named local variable'
++        int reused;
+         reused = next().value;
+     }
+ 

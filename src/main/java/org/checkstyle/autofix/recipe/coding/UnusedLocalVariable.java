@@ -29,6 +29,7 @@ import org.openrewrite.ExecutionContext;
 import org.openrewrite.Recipe;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.JavaIsoVisitor;
+import org.openrewrite.java.JavaVisitor;
 import org.openrewrite.java.tree.Comment;
 import org.openrewrite.java.tree.Expression;
 import org.openrewrite.java.tree.J;
@@ -95,12 +96,32 @@ public class UnusedLocalVariable extends Recipe {
                     super.visitVariableDeclarations(varDecl, executionContext);
 
             for (J.VariableDeclarations.NamedVariable variable : visited.getVariables()) {
-                if (isAtViolationLocation(visited, variable)) {
+                if (isAtViolationLocation(visited, variable) && isSafeToRemove(variable)) {
                     namedVariablesToRemove.add(variable.getId());
                     removedVarNamesInMethod.add(variable.getSimpleName());
                 }
             }
             return visited;
+        }
+
+        private boolean isSafeToRemove(J.VariableDeclarations.NamedVariable variable) {
+            final UnsafeAssignmentVisitor visitor =
+                    new UnsafeAssignmentVisitor(variable.getSimpleName());
+            visitor.visit(getRemovalScope(), null);
+            return !hasHiddenSideEffect(variable.getInitializer()) && !visitor.isFound();
+        }
+
+        private J getRemovalScope() {
+            final J.MethodDeclaration method =
+                    getCursor().firstEnclosing(J.MethodDeclaration.class);
+            final J result;
+            if (method != null) {
+                result = method;
+            }
+            else {
+                result = getCursor().firstEnclosingOrThrow(J.CompilationUnit.class);
+            }
+            return result;
         }
 
         private boolean isAtViolationLocation(J.VariableDeclarations varDecl,
@@ -357,7 +378,8 @@ public class UnusedLocalVariable extends Recipe {
             Statement result = null;
             if (stmt instanceof final J.Assignment assignment) {
                 final Expression assignedExpression = unwrap(assignment.getAssignment());
-                if (assignedExpression instanceof final Statement assignedStmt) {
+                if (assignedExpression instanceof final Statement assignedStmt
+                        && isStatementExpression(assignedExpression)) {
                     result = assignedStmt.withPrefix(stmt.getPrefix());
                 }
             }
@@ -446,6 +468,67 @@ public class UnusedLocalVariable extends Recipe {
                     || expr instanceof J.AssignmentOperation
                     || expr instanceof J.MethodInvocation
                     || expr instanceof J.NewClass;
+        }
+
+        private static boolean hasHiddenSideEffect(Expression expr) {
+            boolean result = false;
+            if (!isStatementExpression(unwrap(expr))) {
+                final SideEffectVisitor visitor = new SideEffectVisitor();
+                visitor.visit(expr, null);
+                result = visitor.hasSideEffect();
+            }
+            return result;
+        }
+
+        private static final class SideEffectVisitor extends JavaVisitor<Void> {
+
+            private boolean hasSideEffect;
+
+            private SideEffectVisitor() {
+            }
+
+            public boolean hasSideEffect() {
+                return hasSideEffect;
+            }
+
+            @Override
+            public J preVisit(J tree, Void unused) {
+                if (tree instanceof J.Lambda) {
+                    stopAfterPreVisit();
+                }
+                else if (tree instanceof final Expression expression
+                        && isStatementExpression(expression)) {
+                    hasSideEffect = true;
+                }
+                return tree;
+            }
+
+        }
+
+        private static final class UnsafeAssignmentVisitor extends JavaVisitor<Void> {
+
+            private final String variableName;
+            private boolean found;
+
+            private UnsafeAssignmentVisitor(String variableName) {
+                this.variableName = variableName;
+            }
+
+            public boolean isFound() {
+                return found;
+            }
+
+            @Override
+            public J preVisit(J tree, Void unused) {
+                if (tree instanceof final J.Assignment assignment
+                        && assignment.getVariable() instanceof final J.Identifier identifier
+                        && identifier.getSimpleName().equals(variableName)
+                        && hasHiddenSideEffect(assignment.getAssignment())) {
+                    found = true;
+                }
+                return tree;
+            }
+
         }
 
         private static final class RewriteResult {

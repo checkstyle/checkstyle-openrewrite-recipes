@@ -1,6 +1,6 @@
 --- src/test/resources/org/checkstyle/autofix/recipe/unusedlocalvariable/recipeenhancements/InputRecipeEnhancements.java
 +++ src/test/resources/org/checkstyle/autofix/recipe/unusedlocalvariable/recipeenhancements/OutputRecipeEnhancements.java
-@@ -12,26 +12,22 @@
+@@ -16,24 +16,22 @@
  import java.util.ArrayList;
  import java.util.List;
  
@@ -25,8 +25,7 @@
  
      public void nestedBlockAndTypeCast(boolean flag) {
 -        Object obj = "test"; // violation 'Unused named local variable'
++        Object obj = "test";
          if (flag) {
--            obj = (String) getString();
+             obj = (String) getString();
          }
-         System.out.println(flag);
-     }
