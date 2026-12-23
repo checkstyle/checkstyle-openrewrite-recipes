@@ -36,6 +36,7 @@
         <module name="MissingDeprecated"/>
         <module name="MissingSwitchDefault"/>
         <module name="MissingOverride"/>
+        <module name="NoArrayTrailingComma"/>
         <module name="NoWhitespaceAfter">
             <property name="tokens"
                       value="ARRAY_INIT, AT, INC, DEC, UNARY_MINUS, UNARY_PLUS, BNOT, LNOT, DOT,

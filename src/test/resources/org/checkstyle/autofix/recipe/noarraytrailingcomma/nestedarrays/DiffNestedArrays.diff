@@ -1,0 +1,35 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/nestedarrays/InputNestedArrays.java
++++ src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/nestedarrays/OutputNestedArrays.java
+@@ -8,25 +8,22 @@
+ 
+ package org.checkstyle.autofix.recipe.noarraytrailingcomma.nestedarrays;
+ 
+-public class InputNestedArrays {
++public class OutputNestedArrays {
+ 
+-    int[][] outer = {{1, 2}, {5, 6},}; // violation 'Array should not contain trailing comma.'
++    int[][] outer = {{1, 2}, {5, 6}};
+ 
+-    int[][] inner = {{1, 2,}, {5, 6}}; // violation 'Array should not contain trailing comma.'
++    int[][] inner = {{1, 2}, {5, 6}};
+ 
+-    int[][] lastInner = {{1, 2}, {5, 6,}}; // violation 'Array should not contain trailing comma.'
++    int[][] lastInner = {{1, 2}, {5, 6}};
+ 
+     int[][] both = {
+         {1, 2},
+-        {5, 6,},
+-        // 2 violations above:
+-        //    'Array should not contain trailing comma.'
+-        //    'Array should not contain trailing comma.'
++        {5, 6}
+     };
+ 
+     Runnable[] lambda = {
+         () -> {
+-            int[] local = {7,}; // violation 'Array should not contain trailing comma.'
+-        }, // violation 'Array should not contain trailing comma.'
++            int[] local = {7};
++        }
+     };
+ }
