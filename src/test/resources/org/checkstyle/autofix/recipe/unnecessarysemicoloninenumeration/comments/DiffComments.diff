@@ -1,0 +1,79 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/comments/InputComments.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/comments/OutputComments.java
+@@ -8,68 +8,57 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicoloninenumeration.comments;
+ 
+-public class InputComments {
++public class OutputComments {
+ 
+     enum AfterConstant {
+         A, // first
+         B  // second
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum AfterComma {
+         A, // first
+         B, // second
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum SameLine {
+-        // violation below 'Unnecessary semicolon'
+-        A /* before */; /* after */
++        A /* before */ /* after */
+     }
+ 
+     enum SameLineAfterComma {
+-        // violation below 'Unnecessary semicolon'
+-        A, /* before */; /* after */
++        A, /* before */ /* after */
+     }
+ 
+     enum BraceOnSameLine {
+         A // first
+-        // violation below 'Unnecessary semicolon'
+-        ; }
++        }
+ 
+     enum OwnLine {
+         A
+-        // violation below 'Unnecessary semicolon'
+-        ; // after
++        // after
+     }
+ 
+     enum BeforeBrace {
+         A
+-        // violation below 'Unnecessary semicolon'
+-        ;
+     }
+ 
+     enum BeforeEachSemicolon {
+-        A /* one */; // violation 'Unnecessary semicolon'
+-        /* two */; // violation 'Unnecessary semicolon'
++        A /* one */
++        /* two */
+     }
+ 
+     enum NoConstants {
+         // before
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum BetweenSemicolons {
+-        A; // violation 'Unnecessary semicolon'
++        A
+         // between
+-        ; // violation 'Unnecessary semicolon'
+         // after
+     }
+ 
+     enum BeforeMember {
+         A;
+         /* between */
+-        ; // violation 'Unnecessary semicolon'
+ 
+         // method comment
+         void method() {

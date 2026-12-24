@@ -1,0 +1,15 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/suppressed/InputSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/suppressed/OutputSuppressed.java
+@@ -12,10 +12,10 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicoloninenumeration.suppressed;
+ 
+-public class InputSuppressed {
++public class OutputSuppressed {
+ 
+     enum Reported {
+-        A; // violation 'Unnecessary semicolon'
++        A
+     }
+ 
+     enum NotReported {
