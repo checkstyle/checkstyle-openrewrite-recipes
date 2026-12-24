@@ -53,6 +53,7 @@ import org.checkstyle.autofix.recipe.misc.HexLiteralCase;
 import org.checkstyle.autofix.recipe.misc.NewlineAtEndOfFile;
 import org.checkstyle.autofix.recipe.misc.NumericalPrefixesInfixesSuffixesCharacterCase;
 import org.checkstyle.autofix.recipe.misc.UpperEll;
+import org.checkstyle.autofix.recipe.modifier.RedundantModifier;
 import org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPad;
 import org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPad;
 import org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfter;
@@ -98,6 +99,7 @@ public final class CheckstyleRecipeRegistry {
             EmptyForIteratorPad::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
             JavadocLeadingAsteriskAlign::new);
+        RECIPE_MAP.put(CheckFullName.REDUNDANT_MODIFIER, RedundantModifier::new);
     }
 
     private CheckstyleRecipeRegistry() {

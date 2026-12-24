@@ -55,6 +55,11 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
     private static final Map<CheckFullName, Class<? extends Tree>> TARGET_TYPES =
             new EnumMap<>(CheckFullName.class);
 
+    // Modifiers are printed as a part of these nodes, they have no position of their own.
+    private static final Set<Class<? extends Tree>> MODIFIER_OWNERS = Set.of(
+            J.ClassDeclaration.class, J.MethodDeclaration.class,
+            J.VariableDeclarations.class, J.InstanceOf.class);
+
     static {
 
         TARGET_TYPES.put(CheckFullName.AVOID_NO_ARGUMENT_SUPER_CONSTRUCTOR_CALL,
@@ -221,20 +226,28 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                                        Map<UUID, UUID> parentMap, Map<UUID, Tree> treeNodes) {
             UUID resultId = startNodeId;
             final CheckFullName checkFullName = violation.getSource().checkName();
-            final Class<? extends Tree> targetType = TARGET_TYPES.get(checkFullName);
-
-            if (targetType != null) {
-                UUID currentId = startNodeId;
-                boolean found = false;
-                while (currentId != null && !found) {
-                    if (targetType.isInstance(treeNodes.get(currentId))) {
-                        resultId = currentId;
-                        found = true;
-                    }
-                    currentId = parentMap.get(currentId);
+            UUID currentId = startNodeId;
+            boolean found = false;
+            while (currentId != null && !found) {
+                if (isTarget(checkFullName, treeNodes.get(currentId))) {
+                    resultId = currentId;
+                    found = true;
                 }
+                currentId = parentMap.get(currentId);
             }
             return resultId;
+        }
+
+        private boolean isTarget(CheckFullName checkFullName, Tree node) {
+            final boolean result;
+            if (checkFullName == CheckFullName.REDUNDANT_MODIFIER) {
+                result = MODIFIER_OWNERS.stream().anyMatch(owner -> owner.isInstance(node));
+            }
+            else {
+                final Class<? extends Tree> targetType = TARGET_TYPES.get(checkFullName);
+                result = targetType != null && targetType.isInstance(node);
+            }
+            return result;
         }
 
         private boolean encloses(Range range, CheckstyleViolation violation) {

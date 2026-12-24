@@ -309,7 +309,7 @@ This table tracks the auto-fix support status of OpenRewrite recipes for each Ch
 | 🔵     | [`ClassMemberImpliedModifier`](https://checkstyle.sourceforge.io/checks/modifier/classmemberimpliedmodifier.html#ClassMemberImpliedModifier) |                |
 | 🔵     | [`InterfaceMemberImpliedModifier`](https://checkstyle.sourceforge.io/checks/modifier/interfacememberimpliedmodifier.html#InterfaceMemberImpliedModifier) |                |
 | 🔵     | [`ModifierOrder`](https://checkstyle.sourceforge.io/checks/modifier/modifierorder.html#ModifierOrder)                       |                |
-| 🔵     | [`RedundantModifier`](https://checkstyle.sourceforge.io/checks/modifier/redundantmodifier.html#RedundantModifier)           |                |
+| 🟡     | [`RedundantModifier`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/modifier/RedundantModifier.java) | `public` is kept on constructors that other packages, subclasses or deserialization may need. |
 | 🔵     | [`RedundantModifierCompactSource`](https://checkstyle.org/checks/modifier/redundantmodifiercompactsource.html#RedundantModifierCompactSource) | |
 
 ### Naming Conventions

@@ -1,0 +1,60 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/annotationsandcomments/InputAnnotationsAndComments.java
++++ src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/annotationsandcomments/OutputAnnotationsAndComments.java
+@@ -15,46 +15,35 @@
+ import java.lang.annotation.ElementType;
+ import java.lang.annotation.Target;
+ 
+-public interface InputAnnotationsAndComments {
++public interface OutputAnnotationsAndComments {
+ 
+     @Target(ElementType.TYPE_USE)
+     @interface Mark {
+     }
+ 
+     @Deprecated
+-    public int onPreviousLine(); // violation 'Redundant 'public' modifier.'
++    int onPreviousLine();
+ 
+-    @Deprecated public int onSameLine(); // violation 'Redundant 'public' modifier.'
++    @Deprecated int onSameLine();
+ 
+-    public @Mark String typeAnnotation(); // violation 'Redundant 'public' modifier.'
++    @Mark String typeAnnotation();
+ 
+-    public static final @Mark String FIELD = "a";
+-    // 3 violations above:
+-    //   'Redundant 'public' modifier.'
+-    //   'Redundant 'static' modifier.'
+-    //   'Redundant 'final' modifier.'
++    @Mark String FIELD = "a";
+ 
+-    public @Deprecated <T> T typeParameters(); // violation 'Redundant 'public' modifier.'
++    @Deprecated <T> T typeParameters();
+ 
+-    public @Deprecated enum Kind { // violation 'Redundant 'public' modifier.'
++    @Deprecated enum Kind {
+         ONE;
+ 
+-        private @Deprecated Kind() { // violation 'Redundant 'private' modifier.'
++        @Deprecated Kind() {
+         }
+     }
+ 
+-    public @Deprecated abstract int betweenModifiers();
+-    // 2 violations above:
+-    //   'Redundant 'public' modifier.'
+-    //   'Redundant 'abstract' modifier.'
++    @Deprecated abstract int betweenModifiers();
+ 
+-    /* first */ public /* second */ abstract /* third */ int comments();
+-    // 2 violations above:
+-    //   'Redundant 'public' modifier.'
+-    //   'Redundant 'abstract' modifier.'
++    /* first */ /* second */ /* third */ int comments();
+ 
+     int plain();
+-    // violation below 'Redundant 'public' modifier.'
+-    public // kept
++    // kept
+         int lineComment();
+ }

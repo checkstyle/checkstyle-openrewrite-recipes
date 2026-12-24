@@ -1,0 +1,43 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/enumsandrecords/InputEnumsAndRecords.java
++++ src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/enumsandrecords/OutputEnumsAndRecords.java
+@@ -8,34 +8,31 @@
+ 
+ package org.checkstyle.autofix.recipe.redundantmodifier.enumsandrecords;
+ 
+-public enum InputEnumsAndRecords {
++public enum OutputEnumsAndRecords {
+ 
+     FIRST {
+         @Override
+-        public final int number() { // violation 'Redundant 'final' modifier.'
++        public int number() {
+             return 1;
+         }
+     },
+     SECOND;
+ 
+-    private InputEnumsAndRecords() { // violation 'Redundant 'private' modifier.'
++    OutputEnumsAndRecords() {
+     }
+ 
+     public int number() {
+         return 2;
+     }
+ 
+-    public static final int total() { // violation 'Redundant 'final' modifier.'
++    public static int total() {
+         return 3;
+     }
+ 
+-    static enum Nested { // violation 'Redundant 'static' modifier.'
++    enum Nested {
+         ONLY,
+     }
+ 
+-    private static final record Point(int left, int top) {
+-        // 2 violations above:
+-        //   'Redundant 'static' modifier.'
+-        //   'Redundant 'final' modifier.'
++    private record Point(int left, int top) {
+     }
+ }
