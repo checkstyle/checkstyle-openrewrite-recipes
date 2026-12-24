@@ -1,0 +1,63 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessaryparentheses/parenthesesafterkeyword/InputParenthesesAfterKeyword.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessaryparentheses/parenthesesafterkeyword/OutputParenthesesAfterKeyword.java
+@@ -8,39 +8,39 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessaryparentheses.parenthesesafterkeyword;
+ 
+-public class InputParenthesesAfterKeyword {
++public class OutputParenthesesAfterKeyword {
+     int returnIdentifier(int value) {
+-        return(value); // violation 'Unnecessary parentheses around identifier'
++        return value;
+     }
+ 
+     int returnExpression(int value) {
+-        return(value + 1); // violation 'Unnecessary parentheses around return value'
++        return value + 1;
+     }
+ 
+     int returnLeftOperand(int value) {
+-        return(value) + 1; // violation 'Unnecessary parentheses around identifier'
++        return value + 1;
+     }
+ 
+     int returnNeededParentheses(int value) {
+-        return(value + 1) * (value); // violation 'Unnecessary parentheses around identifier'
++        return(value + 1) * value;
+     }
+ 
+     int returnWithSpace(int value) {
+-        return  (value); // violation 'Unnecessary parentheses around identifier'
++        return  value;
+     }
+ 
+     void throwIdentifier(RuntimeException exception) {
+-        throw(exception); // violation 'Unnecessary parentheses around identifier'
++        throw exception;
+     }
+ 
+     void assertIdentifier(boolean condition) {
+-        assert(condition); // violation 'Unnecessary parentheses around identifier'
++        assert condition;
+     }
+ 
+     int yieldIdentifier(int value) {
+         return switch (value) {
+-            case(1): // violation 'Unnecessary parentheses around literal'
+-                yield(value); // violation 'Unnecessary parentheses around identifier'
++            case 1:
++                yield value;
+             default:
+                 yield 0;
+         };
+@@ -59,8 +59,8 @@
+ 
+     int guard(Object value, boolean flag) {
+         return switch (value) {
+-            case Integer i when(flag) -> 1; // violation 'Unnecessary parentheses around identifier'
+-            case String s when (flag) -> 2; // violation 'Unnecessary parentheses around identifier'
++            case Integer i when flag -> 1;
++            case String s when flag -> 2;
+             case Long l when flag -> 3;
+             default -> 0;
+         };

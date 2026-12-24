@@ -21,6 +21,15 @@ import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.openrewrite.ExecutionContext;
+import org.openrewrite.InMemoryExecutionContext;
+import org.openrewrite.SourceFile;
+import org.openrewrite.Tree;
+import org.openrewrite.java.JavaParser;
+import org.openrewrite.java.JavaVisitor;
+import org.openrewrite.java.tree.J;
+import org.openrewrite.java.tree.Space;
 
 public class UnnecessaryParenthesesTest extends AbstractRecipeTestSupport {
 
@@ -55,8 +64,57 @@ public class UnnecessaryParenthesesTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void parenthesesAfterKeyword(ReportParser parser) throws Exception {
+        verify(parser, "ParenthesesAfterKeyword");
+    }
+
+    @RecipeTest
     void multiFile(ReportParser parser) throws Exception {
         verify(parser, "MultiFile1", "MultiFile2");
+    }
+
+    /**
+     * In Groovy the last expression of a block is a return without the keyword, so there is
+     * no space before it. The same tree is created here by removing the spaces.
+     */
+    @Test
+    public void unchangedExpressionWithoutSpace() {
+        final String source =
+                """
+                class A {
+                    int method(Object value, boolean flag, RuntimeException exception) {
+                        assert flag;
+                        if (flag) {
+                            throw exception;
+                        }
+                        int result = switch (value) {
+                            case Integer i when flag: yield i;
+                            default: yield 0;
+                        };
+                        return result;
+                    }
+                }
+                """;
+        final ExecutionContext context = new InMemoryExecutionContext();
+        final SourceFile sourceFile = JavaParser.fromJavaVersion().build()
+                .parse(context, source).findFirst().orElseThrow();
+        final Tree joined = new IdentifierSpaceRemover().visit(sourceFile, context);
+
+        Assertions.assertSame(joined,
+                new UnnecessaryParentheses().getVisitor().visit(joined, context),
+                "Unchanged expressions should not be separated");
+    }
+
+    private static final class IdentifierSpaceRemover extends JavaVisitor<ExecutionContext> {
+
+        private IdentifierSpaceRemover() {
+        }
+
+        @Override
+        public J visitIdentifier(J.Identifier identifier, ExecutionContext executionContext) {
+            return identifier.withPrefix(Space.EMPTY);
+        }
+
     }
 
 }
