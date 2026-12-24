@@ -446,6 +446,7 @@
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImportTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverrideTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGroupingTest</param>
+                                <param>org.checkstyle.autofix.recipe.modifier.RedundantModifierTest</param>
                             </targetTests>
 
                             <mutators>
@@ -588,6 +589,7 @@
                                 <param>org.checkstyle.autofix.recipe.coding.MissingSwitchDefault*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationLocation*</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfter*</param>
+                                <param>org.checkstyle.autofix.recipe.modifier.RedundantModifier*</param>
                             </targetClasses>
                             <targetTests>
                                 <param>org.checkstyle.autofix.recipe.coding.EmptyStatementTest</param>
@@ -605,6 +607,7 @@
                                 <param>org.checkstyle.autofix.recipe.coding.MissingSwitchDefaultTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationLocationTest</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfterTest</param>
+                                <param>org.checkstyle.autofix.recipe.modifier.RedundantModifierTest</param>
                             </targetTests>
 
                             <mutators>
