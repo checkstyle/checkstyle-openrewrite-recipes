@@ -1,0 +1,78 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/fields/InputFields.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/fields/OutputFields.java
+@@ -13,7 +13,7 @@
+ import java.util.function.IntSupplier;
+ import java.util.function.Supplier;
+ 
+-public class InputFields {
++public class OutputFields {
+ 
+     private static int counter;
+ 
+@@ -22,48 +22,42 @@
+     private String name = "a";
+     private final StringBuilder builder = new StringBuilder();
+ 
+-    InputFields(int start) {
+-        count = start; // violation 'Reference to instance variable 'count' needs "this.".'
++    OutputFields(int start) {
++        this.count = start;
+         this.name = "b";
+     }
+ 
+     int operators() {
+-        count++; // violation 'Reference to instance variable 'count' needs "this.".'
+-        count += 2; // violation 'Reference to instance variable 'count' needs "this.".'
+-        int result = -count; // violation 'Reference to instance variable 'count' needs "this.".'
+-        result += count + 1; // violation 'Reference to instance variable 'count' needs "this.".'
+-        // violation below 'Reference to instance variable 'count' needs "this.".'
+-        result += (int) count;
++        this.count++;
++        this.count += 2;
++        int result = -this.count;
++        result += this.count + 1;
++        result += (int) this.count;
+         counter = 5;
+-        // violation below 'Reference to instance variable 'count' needs "this.".'
+-        return result * (count - 1);
++        return result * (this.count - 1);
+     }
+ 
+     int nested() {
+-        if (name.isEmpty()) { // violation 'Reference to instance variable 'name' needs "this.".'
+-            values[0] = 1; // violation 'Reference to instance variable 'values' needs "this.".'
++        if (this.name.isEmpty()) {
++            this.values[0] = 1;
+         }
+-        // violation below 'Reference to instance variable 'values' needs "this.".'
+-        for (int value : values) {
+-            // violation below 'Reference to instance variable 'count' needs "this.".'
+-            Math.abs(count + value);
++        for (int value : this.values) {
++            Math.abs(this.count + value);
+         }
+-        final int copy = count; // violation 'Reference to instance variable 'count' needs "this.".'
+-        final int length = values.length; // violation 'Reference to instance variable 'values' needs "this.".'
+-        return /* keep */ name // violation 'Reference to instance variable 'name' needs "this.".'
++        final int copy = this.count;
++        final int length = this.values.length;
++        return /* keep */ this.name
+                 .length();
+     }
+ 
+     void lambdas() {
+-        // violation below 'Reference to instance variable 'count' needs "this.".'
+-        final IntSupplier supplier = () -> count;
+-        // violation below 'Reference to instance variable 'builder' needs "this.".'
+-        final Supplier<String> text = builder::toString;
++        final IntSupplier supplier = () -> this.count;
++        final Supplier<String> text = this.builder::toString;
+     }
+ 
+     record Point(int x) {
+         int doubled() {
+-            return x * 2; // violation 'Reference to instance variable 'x' needs "this.".'
++            return this.x * 2;
+         }
+     }
+ }

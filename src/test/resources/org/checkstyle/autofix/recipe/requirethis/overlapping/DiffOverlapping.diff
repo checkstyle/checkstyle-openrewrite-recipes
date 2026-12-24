@@ -1,0 +1,23 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/overlapping/InputOverlapping.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/overlapping/OutputOverlapping.java
+@@ -12,17 +12,17 @@
+ 
+ package org.checkstyle.autofix.recipe.requirethis.overlapping;
+ 
+-public class InputOverlapping {
++public class OutputOverlapping {
+ 
+     private int size;
+     private String name = "a";
+ 
+     void parameter(int size) {
+-        size = size + 1; // violation 'Reference to instance variable 'size' needs "this.".'
++        size = size + 1;
+         this.name = "b";
+     }
+ 
+     void compound(String name) {
+-        name += "c"; // violation 'Reference to instance variable 'name' needs "this.".'
++        name += "c";
+     }
+ }

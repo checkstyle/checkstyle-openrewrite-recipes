@@ -1,0 +1,43 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/methods/InputMethods.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/methods/OutputMethods.java
+@@ -10,7 +10,7 @@
+ 
+ package org.checkstyle.autofix.recipe.requirethis.methods;
+ 
+-public class InputMethods {
++public class OutputMethods {
+ 
+     private int size;
+ 
+@@ -27,25 +27,21 @@
+     }
+ 
+     int calls() {
+-        next(1); // violation 'Method call to 'next' needs "this.".'
++        this.next(1);
+         this.next(2);
+-        final int total = 3 + next(4); // violation 'Method call to 'next' needs "this.".'
+-        // violation below 'Method call to 'same' needs "this.".'
+-        final String text = /* keep */ same("a").trim();
+-        if (next(5) > total) { // violation 'Method call to 'next' needs "this.".'
++        final int total = 3 + this.next(4);
++        final String text = /* keep */ this.same("a").trim();
++        if (this.next(5) > total) {
+             return hashCode();
+         }
+-        // 2 violations 3 lines below:
+-        //  'Method call to 'next' needs "this.".'
+-        //  'Reference to instance variable 'size' needs "this.".'
+-        return next(size);
++        return this.next(this.size);
+     }
+ 
+     interface Shape {
+         int sides();
+ 
+         default int doubled() {
+-            return sides() * 2; // violation 'Method call to 'sides' needs "this.".'
++            return this.sides() * 2;
+         }
+     }
+ }
