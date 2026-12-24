@@ -1,0 +1,34 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/partiallysuppressed/InputPartiallySuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/partiallysuppressed/OutputPartiallySuppressed.java
+@@ -12,29 +12,26 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicoloninenumeration.partiallysuppressed;
+ 
+-public class InputPartiallySuppressed {
++public class OutputPartiallySuppressed {
+ 
+     enum BeforeMember {
+         A;
+         ; // suppressed
+-        ; // violation 'Unnecessary semicolon'
+ 
+         void method() {
+         }
+     }
+ 
+     enum AfterConstant {
+-        A; // violation 'Unnecessary semicolon'
++        A
+         ; // suppressed
+     }
+ 
+     enum AfterSuppressed {
+         A; // suppressed
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum NoConstants {
+-        ; // violation 'Unnecessary semicolon'
+         ; // suppressed
+     }
+ 

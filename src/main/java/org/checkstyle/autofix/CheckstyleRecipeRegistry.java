@@ -41,6 +41,7 @@ import org.checkstyle.autofix.recipe.coding.EmptyStatement;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
+import org.checkstyle.autofix.recipe.coding.UnnecessarySemicolonInEnumeration;
 import org.checkstyle.autofix.recipe.coding.UnusedLocalVariable;
 import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
 import org.checkstyle.autofix.recipe.design.FinalClass;
@@ -74,6 +75,8 @@ public final class CheckstyleRecipeRegistry {
                 AvoidNoArgumentSuperConstructorCall::new);
         RECIPE_MAP.put(CheckFullName.USE_ENHANCED_SWITCH, UseEnhancedSwitch::new);
         RECIPE_MAP.put(CheckFullName.ARRAY_TRAILING_COMMA, ArrayTrailingComma::new);
+        RECIPE_MAP.put(CheckFullName.UNNECESSARY_SEMICOLON_IN_ENUMERATION,
+                UnnecessarySemicolonInEnumeration::new);
         RECIPE_MAP.put(CheckFullName.ANNOTATION_ON_SAME_LINE, AnnotationOnSameLine::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_IMPORT, UnusedImports::new);
         RECIPE_MAP.put(CheckFullName.FINAL_CLASS, FinalClass::new);

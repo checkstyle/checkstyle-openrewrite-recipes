@@ -1,0 +1,70 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/onlyconstants/InputOnlyConstants.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/onlyconstants/OutputOnlyConstants.java
+@@ -8,26 +8,24 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicoloninenumeration.onlyconstants;
+ 
+-public class InputOnlyConstants {
++public class OutputOnlyConstants {
+ 
+     enum Plain {
+-        A, B; // violation 'Unnecessary semicolon'
++        A, B
+     }
+ 
+     enum Comma {
+-        A, B,; // violation 'Unnecessary semicolon'
++        A, B,
+     }
+ 
+     enum SemicolonOnNextLine {
+         A,
+         B
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum SemicolonAfterCommaOnNextLine {
+         A,
+         B,
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum ConstantWithBody {
+@@ -36,7 +34,7 @@
+             public String toString() {
+                 return "a";
+             }
+-        }; // violation 'Unnecessary semicolon'
++        }
+     }
+ 
+     enum ConstantWithNestedTypes {
+@@ -45,25 +43,19 @@
+             }
+ 
+             enum InnerEnum {
+-                B; // violation 'Unnecessary semicolon'
+-                ; // violation 'Unnecessary semicolon'
++                B
+             }
+-        }; // violation 'Unnecessary semicolon'
++        }
+     }
+ 
+     enum SeveralSemicolons {
+-        A; // violation 'Unnecessary semicolon'
+-        ; // violation 'Unnecessary semicolon'
+-        ; // violation 'Unnecessary semicolon'
++        A
+     }
+ 
+     enum NoConstants {
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum SeveralSemicolonsNoConstants {
+-        ; // violation 'Unnecessary semicolon'
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum Correct {

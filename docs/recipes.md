@@ -17,6 +17,7 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [FinalLocalVariable](recipes/coding/FinalLocalVariable.md) - Adds `final` modifier to local variables that are never reassigned.
 - [MissingSwitchDefault](recipes/coding/MissingSwitchDefault.md) - Ensures that switch statements contain a `default` clause.
 - [UnnecessaryParentheses](recipes/coding/UnnecessaryParentheses.md) - Removes unnecessary parentheses around expressions and identifiers.
+- [UnnecessarySemicolonInEnumeration](recipes/coding/UnnecessarySemicolonInEnumeration.md) - Removes unnecessary semicolons from enum definitions.
 - [UnusedLocalVariable](recipes/coding/UnusedLocalVariable.md) - Removes unused local variable declarations.
 - [UseEnhancedSwitch](recipes/coding/UseEnhancedSwitch.md) - Converts traditional colon switch statements to enhanced switch with arrow syntax.
 

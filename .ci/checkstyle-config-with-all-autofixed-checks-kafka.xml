@@ -46,6 +46,7 @@
         <module name="UnusedImports"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>
+        <module name="UnnecessarySemicolonInEnumeration"/>
         <module name="UpperEll"/>
         <module name="UseEnhancedSwitch"/>
     </module>
