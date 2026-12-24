@@ -58,6 +58,11 @@ public class UnnecessaryParenthesesTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void parenthesesAfterKeyword(ReportParser parser) throws Exception {
+        verify(parser, "ParenthesesAfterKeyword");
+    }
+
+    @RecipeTest
     void multiFile(ReportParser parser) throws Exception {
         verify(parser, "MultiFile1", "MultiFile2");
     }

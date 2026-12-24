@@ -17,12 +17,16 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Recipe;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.JavaVisitor;
 import org.openrewrite.java.tree.J;
+import org.openrewrite.java.tree.Space;
 
 public class UnnecessaryParentheses extends Recipe {
 
@@ -57,6 +61,59 @@ public class UnnecessaryParentheses extends Recipe {
             J result = parensNode;
             if (isAtViolationLocation(parensNode)) {
                 result = parensNode.getTree().withPrefix(parensNode.getPrefix());
+            }
+            return result;
+        }
+
+        @Override
+        public J visitReturn(J.Return returnStatement, ExecutionContext executionContext) {
+            final J.Return result = (J.Return) super.visitReturn(returnStatement, executionContext);
+            return result.withExpression(separateFromKeyword(result.getExpression()));
+        }
+
+        @Override
+        public J visitThrow(J.Throw throwStatement, ExecutionContext executionContext) {
+            final J.Throw result = (J.Throw) super.visitThrow(throwStatement, executionContext);
+            return result.withException(separateFromKeyword(result.getException()));
+        }
+
+        @Override
+        public J visitAssert(J.Assert assertStatement, ExecutionContext executionContext) {
+            final J.Assert result = (J.Assert) super.visitAssert(assertStatement, executionContext);
+            return result.withCondition(separateFromKeyword(result.getCondition()));
+        }
+
+        @Override
+        public J visitYield(J.Yield yieldStatement, ExecutionContext executionContext) {
+            final J.Yield result = (J.Yield) super.visitYield(yieldStatement, executionContext);
+            return result.withValue(separateFromKeyword(result.getValue()));
+        }
+
+        @Override
+        public J visitCase(J.Case caseStatement, ExecutionContext executionContext) {
+            J.Case result = (J.Case) super.visitCase(caseStatement, executionContext);
+            final List<J> labels = new ArrayList<>(result.getCaseLabels());
+            // label 'default' is a keyword itself, so only changed labels are separated
+            if (labels.getFirst() != caseStatement.getCaseLabels().getFirst()) {
+                labels.set(0, separateFromKeyword(labels.getFirst()));
+                result = result.withCaseLabels(labels);
+            }
+            return result;
+        }
+
+        /**
+         * Adds a space before the tree if it is joined to the keyword it follows. This happens
+         * when parentheses are removed, for example {@code return(value)} to {@code returnvalue}.
+         *
+         * @param <T> the type of the tree
+         * @param tree the tree that follows the keyword, or null if there is none
+         * @return the tree, separated from the keyword
+         */
+        private <T extends J> T separateFromKeyword(T tree) {
+            T result = tree;
+            if (tree != null
+                    && Character.isJavaIdentifierPart(tree.print(getCursor()).charAt(0))) {
+                result = tree.withPrefix(Space.SINGLE_SPACE);
             }
             return result;
         }
