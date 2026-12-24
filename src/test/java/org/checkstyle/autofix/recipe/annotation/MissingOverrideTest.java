@@ -78,4 +78,9 @@ public class MissingOverrideTest extends AbstractRecipeTestSupport {
         verify(parser, "KillMutation");
     }
 
+    @RecipeTest
+    void testTypeParameters(ReportParser parser) throws Exception {
+        verify(parser, "OverrideTypeParameters");
+    }
+
 }

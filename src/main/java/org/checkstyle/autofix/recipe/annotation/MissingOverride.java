@@ -102,12 +102,18 @@ public class MissingOverride extends Recipe {
 
                 annotations.add(overrideAnnotation);
                 final List<J.Modifier> modifiers = new ArrayList<>(newMethod.getModifiers());
+                final J.TypeParameters typeParameters =
+                    newMethod.getPadding().getTypeParameters();
 
                 if (!modifiers.isEmpty()) {
                     final J.Modifier newModifier = modifiers.get(0)
                                                 .withPrefix(Space.format(newIndent));
                     modifiers.set(0, newModifier);
                     newMethod = newMethod.withModifiers(modifiers);
+                }
+                else if (typeParameters != null) {
+                    newMethod = newMethod.getPadding().withTypeParameters(
+                        typeParameters.withPrefix(Space.format(newIndent)));
                 }
                 else {
                     TypeTree typeTree = newMethod.getReturnTypeExpression();
