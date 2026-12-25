@@ -1,0 +1,19 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/edgecases/InputEdgeCases.java
++++ src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/edgecases/OutputEdgeCases.java
+@@ -9,10 +9,10 @@
+ 
+ package org.checkstyle.autofix.recipe.explicitinitialization.edgecases;
+ 
+-public class InputEdgeCases {
+-    private int a = 0, b = 1; // violation 'Variable 'a' explicitly initialized to '0''
+-    private int[] numbers = null; // violation 'Variable 'numbers' explicitly initialized to 'null''
+-    private int old[] = null; // violation 'Variable 'old' explicitly initialized to 'null''
+-    private double price = 0.0; // violation 'Variable 'price' explicitly initialized to '0''
+-    private char letter = '\0'; // violation 'Variable 'letter' explicitly initialized to '\\0''
++public class OutputEdgeCases {
++    private int a, b = 1;
++    private int[] numbers;
++    private int old[];
++    private double price;
++    private char letter;
+ }

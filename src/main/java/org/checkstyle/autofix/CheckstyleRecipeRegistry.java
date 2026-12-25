@@ -38,6 +38,7 @@ import org.checkstyle.autofix.recipe.coding.ArrayTrailingComma;
 import org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall;
 import org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping;
 import org.checkstyle.autofix.recipe.coding.EmptyStatement;
+import org.checkstyle.autofix.recipe.coding.ExplicitInitialization;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
@@ -98,6 +99,7 @@ public final class CheckstyleRecipeRegistry {
             EmptyForIteratorPad::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
             JavadocLeadingAsteriskAlign::new);
+        RECIPE_MAP.put(CheckFullName.EXPLICIT_INITIALIZATION, ExplicitInitialization::new);
     }
 
     private CheckstyleRecipeRegistry() {
