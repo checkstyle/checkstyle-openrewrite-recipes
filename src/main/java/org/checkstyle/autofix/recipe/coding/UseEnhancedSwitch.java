@@ -206,44 +206,53 @@ public class UseEnhancedSwitch extends Recipe {
             return casesBlock.withStatements(newStatements);
         }
 
-        private J.Case convertAssignmentCase(J.Case caseStmt, String varName) {
-            return convertArrowAssignmentCase(caseStmt, varName);
-        }
-
-        private J.Case convertArrowAssignmentCase(final J.Case caseStmt, final String varName) {
+        private J.Case convertAssignmentCase(final J.Case caseStmt, final String varName) {
             final J body = caseStmt.getBody();
-            final J.Case result;
+            final J convertedBody;
             if (body instanceof final J.Block block) {
-                final List<Statement> adjusted =
-                        adjustForAssignment(block.getStatements(), varName);
-                result = caseStmt.withBody(block.withStatements(adjusted));
+                convertedBody = convertAssignmentBlock(block, varName);
             }
             else {
-                final J newBody;
-                if (body instanceof final J.Assignment asgn) {
-                    newBody = asgn.getAssignment();
-                }
-                else {
-                    newBody = body;
-                }
-                final J prefixed = newBody;
-                result = caseStmt.withBody(prefixed);
+                convertedBody = convertAssignmentStatement(body, varName);
+            }
+            return caseStmt.withBody(convertedBody);
+        }
+
+        private J.Block convertAssignmentBlock(final J.Block block, final String varName) {
+            final List<Statement> adjusted = new ArrayList<>(block.getStatements());
+            final int lastIndex = adjusted.size() - 1;
+            final Statement last = adjusted.get(lastIndex);
+            if (isAssignmentTo(last, varName)) {
+                adjusted.set(lastIndex, toYield(last));
+            }
+            return block.withStatements(adjusted);
+        }
+
+        private J convertAssignmentStatement(final J body, final String varName) {
+            final J result;
+            if (isAssignmentTo(body, varName)) {
+                result = ((J.Assignment) body).getAssignment();
+            }
+            else {
+                result = body;
             }
             return result;
         }
 
-        private List<Statement> adjustForAssignment(
-                final List<Statement> statements, final String varName) {
-            final List<Statement> newStatements = new ArrayList<>(statements);
-            final Statement last = newStatements.getLast();
-            final J.Assignment asgn = (J.Assignment) last;
-            newStatements.set(newStatements.size() - 1, new J.Yield(
+        private J.Yield toYield(final Statement assignment) {
+            final J.Assignment asgn = (J.Assignment) assignment;
+            return new J.Yield(
                     Tree.randomId(),
                     asgn.getPrefix(),
                     Markers.EMPTY,
                     false,
-                    asgn.getAssignment()));
-            return newStatements;
+                    asgn.getAssignment());
+        }
+
+        private static boolean isAssignmentTo(final J statement, final String varName) {
+            return statement instanceof final J.Assignment assignment
+                    && assignment.getVariable() instanceof final J.Identifier identifier
+                    && identifier.getSimpleName().equals(varName);
         }
 
         @Override
@@ -280,7 +289,7 @@ public class UseEnhancedSwitch extends Recipe {
                     possible = false;
                     break;
                 }
-                if (meaningful.getLast() instanceof J.Assignment) {
+                if (isAssignmentTo(meaningful.getLast(), varName)) {
                     hasAssignment = true;
                 }
                 if (hasDisallowedControlFlow(meaningful)) {
@@ -294,9 +303,7 @@ public class UseEnhancedSwitch extends Recipe {
         private boolean isValidAssignment(final List<Statement> meaningful,
                                           final String varName) {
             final Statement last = meaningful.getLast();
-            return last instanceof J.Throw || last instanceof final J.Assignment asgn
-                    && asgn.getVariable() instanceof J.Identifier
-                    && ((J.Identifier) asgn.getVariable()).getSimpleName().equals(varName);
+            return last instanceof J.Throw || isAssignmentTo(last, varName);
         }
 
         private boolean canConvertToReturnSwitchExpression(
