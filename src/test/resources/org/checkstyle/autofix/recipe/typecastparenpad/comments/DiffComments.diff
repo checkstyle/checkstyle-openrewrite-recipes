@@ -1,0 +1,17 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/comments/InputComments.java
++++ src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/comments/OutputComments.java
+@@ -9,11 +9,9 @@
+ */
+ package org.checkstyle.autofix.recipe.typecastparenpad.comments;
+ 
+-public class InputComments {
++public class OutputComments {
+     public void test(double total) {
+-        // violation below ''(' is followed by whitespace.'
+-        int before = ( /* first */ int) total;
+-        // violation below '')' is preceded with whitespace.'
+-        int after = (int /* one */ /* two */ ) total;
++        int before = (/* first */ int) total;
++        int after = (int /* one */ /* two */) total;
+     }
+ }

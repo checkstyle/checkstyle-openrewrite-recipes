@@ -44,3 +44,4 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [EmptyForInitializerPad](recipes/whitespace/EmptyForInitializerPad.md) - Fixes padding around empty for-loop initializers.
 - [EmptyForIteratorPad](recipes/whitespace/EmptyForIteratorPad.md) - Fixes padding around empty for-loop iterators.
 - [NoWhitespaceAfter](recipes/whitespace/NoWhitespaceAfter.md) - Removes forbidden whitespace following specific tokens.
+- [TypecastParenPad](recipes/whitespace/TypecastParenPad.md) - Fixes padding inside type cast parentheses.
