@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/nestedsupport/InputNestedSupport.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/nestedsupport/OutputNestedSupport.java
+@@ -8,7 +8,7 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.nestedsupport;
+ 
+-public class InputNestedSupport {
++public class OutputNestedSupport {
+ 
+     public static final int BASE_CONST = 7;
+     public static final String LABEL = "abc";
