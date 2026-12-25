@@ -271,6 +271,11 @@ public class UseEnhancedSwitchTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void assignmentBlockWithThrow(ReportParser parser) throws Exception {
+        verify(parser, "AssignmentBlockWithThrow");
+    }
+
+    @RecipeTest
     void killMutation1(ReportParser parser) throws Exception {
         verify(parser, "KillMutation1");
     }
