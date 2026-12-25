@@ -43,6 +43,9 @@
         </module>
         <module name="NumericalPrefixesInfixesSuffixesCharacterCase"/>
         <module name="RedundantImport"/>
+        <module name="TypecastParenPad">
+            <property name="option" value="space"/>
+        </module>
         <module name="UnusedImports"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>

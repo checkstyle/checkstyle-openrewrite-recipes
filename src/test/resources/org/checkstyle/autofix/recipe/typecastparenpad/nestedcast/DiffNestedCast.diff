@@ -1,0 +1,21 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/nestedcast/InputNestedCast.java
++++ src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/nestedcast/OutputNestedCast.java
+@@ -9,15 +9,9 @@
+ */
+ package org.checkstyle.autofix.recipe.typecastparenpad.nestedcast;
+ 
+-public class InputNestedCast {
++public class OutputNestedCast {
+     public void test(double total) {
+-        // 2 violations 3 lines below:
+-        // ''(' is followed by whitespace.'
+-        // '')' is preceded with whitespace.'
+-        int outer = ( int ) (long) total;
+-        // 2 violations 3 lines below:
+-        // ''(' is followed by whitespace.'
+-        // '')' is preceded with whitespace.'
+-        int inner = (int) ( long ) total;
++        int outer = (int) (long) total;
++        int inner = (int) (long) total;
+     }
+ }

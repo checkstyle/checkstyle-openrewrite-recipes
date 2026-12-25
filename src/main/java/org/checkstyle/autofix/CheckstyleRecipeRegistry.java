@@ -56,6 +56,7 @@ import org.checkstyle.autofix.recipe.misc.UpperEll;
 import org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPad;
 import org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPad;
 import org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfter;
+import org.checkstyle.autofix.recipe.whitespace.TypecastParenPad;
 import org.openrewrite.Recipe;
 
 public final class CheckstyleRecipeRegistry {
@@ -98,6 +99,7 @@ public final class CheckstyleRecipeRegistry {
             EmptyForIteratorPad::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
             JavadocLeadingAsteriskAlign::new);
+        RECIPE_MAP_WITH_CONFIG.put(CheckFullName.TYPECAST_PAREN_PAD, TypecastParenPad::new);
     }
 
     private CheckstyleRecipeRegistry() {
