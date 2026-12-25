@@ -1,0 +1,41 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/missingoverride/overridetypeparameters/InputOverrideTypeParameters.java
++++ src/test/resources/org/checkstyle/autofix/recipe/missingoverride/overridetypeparameters/OutputOverrideTypeParameters.java
+@@ -9,7 +9,7 @@
+ 
+ package org.checkstyle.autofix.recipe.missingoverride.overridetypeparameters;
+ 
+-public class InputOverrideTypeParameters {
++public class OutputOverrideTypeParameters {
+ 
+     static class Parent {
+         <T> void second(T val) {
+@@ -28,22 +28,26 @@
+         /**
+          * {@inheritDoc}
+          */
+-        @Deprecated // violation 'include.*@java.lang.Override.*when.*'@inheritDoc''
++        @Deprecated
++        @Override
+         <T> void second(T val) {
+         }
+ 
+         /**
+          * {@inheritDoc}
+          */
+-        @Deprecated // violation 'include.*@java.lang.Override.*when.*'@inheritDoc''
++        @Deprecated
+         @SuppressWarnings("unchecked")
++        @Override
+         <T> void third(T val) {
+         }
+ 
+         /**
+          * {@inheritDoc}
+          */
+-        @Deprecated <T> T getValue(T value) { // violation 'include.*@java.lang.Override.*when.*'@inheritDoc''
++        @Deprecated
++        @Override
++        <T> T getValue(T value) {
+             return value;
+         }
+     }
