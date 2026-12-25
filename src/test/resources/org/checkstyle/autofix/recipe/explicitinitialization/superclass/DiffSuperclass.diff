@@ -1,0 +1,45 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/superclass/InputSuperclass.java
++++ src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/superclass/OutputSuperclass.java
+@@ -15,10 +15,10 @@
+ 
+ import java.io.Serializable;
+ 
+-public class InputSuperclass {
++public class OutputSuperclass {
+ 
+     static class Parent {
+-        private int count = 0; // violation 'Variable 'count' explicitly initialized to '0''
++        private int count;
+ 
+         Parent() {
+             init();
+@@ -30,7 +30,7 @@
+     }
+ 
+     static class Child extends Parent {
+-        private String name = null; // violation 'Variable 'name' explicitly initialized to 'null''
++        private String name = null;
+ 
+         @Override
+         void init() {
+@@ -39,17 +39,17 @@
+     }
+ 
+     static class Data implements Serializable {
+-        private int size = 0; // violation 'Variable 'size' explicitly initialized to '0''
++        private int size;
+     }
+ 
+     enum Color {
+         RED;
+ 
+-        private boolean used = false; // violation 'Variable 'used' explicitly initialized to 'false''
++        private boolean used;
+     }
+ 
+     private final Parent anonymous = new Parent() {
+-        private int calls = 0; // violation 'Variable 'calls' explicitly initialized to '0''
++        private int calls = 0;
+ 
+         @Override
+         void init() {

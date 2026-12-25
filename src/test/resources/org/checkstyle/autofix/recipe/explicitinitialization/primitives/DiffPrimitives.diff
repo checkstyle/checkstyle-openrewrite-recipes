@@ -1,0 +1,17 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/primitives/InputPrimitives.java
++++ src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/primitives/OutputPrimitives.java
+@@ -9,10 +9,10 @@
+ 
+ package org.checkstyle.autofix.recipe.explicitinitialization.primitives;
+ 
+-public class InputPrimitives {
+-    private int count = 0; // violation 'Variable 'count' explicitly initialized to '0''
+-    private boolean ready = false; // violation 'Variable 'ready' explicitly initialized to 'false''
+-    private String name = null; // violation 'Variable 'name' explicitly initialized to 'null''
++public class OutputPrimitives {
++    private int count;
++    private boolean ready;
++    private String name;
+     private int start = 1;
+     private final int limit = 0;
+ 

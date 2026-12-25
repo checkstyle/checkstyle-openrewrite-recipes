@@ -14,6 +14,7 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [AvoidNoArgumentSuperConstructorCall](recipes/coding/AvoidNoArgumentSuperConstructorCall.md) - Removes unnecessary no-argument super constructor calls.
 - [ConstructorsDeclarationGrouping](recipes/coding/ConstructorsDeclarationGrouping.md) - Groups all constructors together in a class.
 - [EmptyStatement](recipes/coding/EmptyStatement.md) - Removes empty statements (standalone semicolons) from code.
+- [ExplicitInitialization](recipes/coding/ExplicitInitialization.md) - Removes explicit initialization of fields to their default values.
 - [FinalLocalVariable](recipes/coding/FinalLocalVariable.md) - Adds `final` modifier to local variables that are never reassigned.
 - [MissingSwitchDefault](recipes/coding/MissingSwitchDefault.md) - Ensures that switch statements contain a `default` clause.
 - [UnnecessaryParentheses](recipes/coding/UnnecessaryParentheses.md) - Removes unnecessary parentheses around expressions and identifiers.
