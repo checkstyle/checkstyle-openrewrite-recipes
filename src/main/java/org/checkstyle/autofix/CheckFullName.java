@@ -52,6 +52,7 @@ public enum CheckFullName {
         "com.puppycrawl.tools.checkstyle.checks.coding.ConstructorsDeclarationGroupingCheck"),
     EMPTY_FOR_ITERATOR_PAD(
         "com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyForIteratorPadCheck"),
+    TYPECAST_PAREN_PAD("com.puppycrawl.tools.checkstyle.checks.whitespace.TypecastParenPadCheck"),
     EMPTY_FOR_INITIALIZER_PAD(
         "com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyForInitializerPadCheck"),
     UNUSED_IMPORT("com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"),

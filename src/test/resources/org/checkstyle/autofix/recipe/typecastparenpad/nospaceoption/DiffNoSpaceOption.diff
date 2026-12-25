@@ -1,0 +1,27 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/nospaceoption/InputNoSpaceOption.java
++++ src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/nospaceoption/OutputNoSpaceOption.java
+@@ -9,19 +9,11 @@
+ */
+ package org.checkstyle.autofix.recipe.typecastparenpad.nospaceoption;
+ 
+-public class InputNoSpaceOption {
++public class OutputNoSpaceOption {
+     public void test(double total) {
+-        // 2 violations 3 lines below:
+-        // ''(' is followed by whitespace.'
+-        // '')' is preceded with whitespace.'
+-        int both = ( int ) total;
+-        // violation below ''(' is followed by whitespace.'
+-        int left = ( int) total;
+-        // violation below '')' is preceded with whitespace.'
+-        int right = (int ) total;
+-        // 2 violations 3 lines below:
+-        // ''(' is followed by whitespace.'
+-        // '')' is preceded with whitespace.'
+-        Runnable task = ( Runnable & java.io.Serializable ) () -> { };
++        int both = (int) total;
++        int left = (int) total;
++        int right = (int) total;
++        Runnable task = (Runnable & java.io.Serializable) () -> { };
+     }
+ }

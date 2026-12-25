@@ -1,0 +1,19 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/multiline/InputMultiLine.java
++++ src/test/resources/org/checkstyle/autofix/recipe/typecastparenpad/multiline/OutputMultiLine.java
+@@ -9,13 +9,11 @@
+ */
+ package org.checkstyle.autofix.recipe.typecastparenpad.multiline;
+ 
+-public class InputMultiLine {
++public class OutputMultiLine {
+     public void test(double total) {
+-        // violation below ''(' is followed by whitespace.'
+-        int comment = ( int // keep
++        int comment = (int // keep
+                 ) total;
+-        // violation 2 lines below '')' is preceded with whitespace.'
+         int newLine = (
+-                int ) total;
++                int) total;
+     }
+ }
