@@ -36,6 +36,8 @@ public class GenerateDiffFilesTest {
 
     private static final Logger LOGGER = Logger.getLogger(GenerateDiffFilesTest.class.getName());
     private static final String RESOURCES_DIR = "src/test/resources/org/checkstyle/autofix/recipe";
+    private static final String NON_COMPILABLE_DIR =
+        "src/test/resources-noncompilable/org/checkstyle/autofix/recipe";
 
     public GenerateDiffFilesTest() {
     }
@@ -44,14 +46,16 @@ public class GenerateDiffFilesTest {
     void generateDiffs() throws IOException, InterruptedException {
         LOGGER.info("Generating diffs for recipe tests....");
 
-        try (Stream<Path> pathStream = Files.walk(Paths.get(RESOURCES_DIR))) {
-            final List<Path> inputFiles = pathStream
-                    .filter(Files::isRegularFile)
-                    .filter(path -> path.getFileName().toString().startsWith("Input"))
-                    .toList();
+        for (String directory : List.of(RESOURCES_DIR, NON_COMPILABLE_DIR)) {
+            try (Stream<Path> pathStream = Files.walk(Paths.get(directory))) {
+                final List<Path> inputFiles = pathStream
+                        .filter(Files::isRegularFile)
+                        .filter(path -> path.getFileName().toString().startsWith("Input"))
+                        .toList();
 
-            for (Path inputFile : inputFiles) {
-                createDiff(inputFile);
+                for (Path inputFile : inputFiles) {
+                    createDiff(inputFile);
+                }
             }
         }
         LOGGER.info("Files generated successfully.");
