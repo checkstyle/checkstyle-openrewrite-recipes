@@ -265,6 +265,7 @@
                             <includeTestSourceDirectory>false</includeTestSourceDirectory>
                             <sourceDirectories>
                                 <sourceDirectory>src/test/resources</sourceDirectory>
+                                <sourceDirectory>src/test/resources-noncompilable</sourceDirectory>
                             </sourceDirectories>
                             <includes>**/Input*.java</includes>
                             <outputFile>
@@ -289,6 +290,7 @@
                     </activeRecipes>
                     <exclusions>
                         <exclusion>src/test/resources/**</exclusion>
+                        <exclusion>src/test/resources-noncompilable/**</exclusion>
                         <exclusion>**/*.groovy</exclusion>
                         <exclusion>mvnw</exclusion>
                         <exclusion>mvnw.cmd</exclusion>
