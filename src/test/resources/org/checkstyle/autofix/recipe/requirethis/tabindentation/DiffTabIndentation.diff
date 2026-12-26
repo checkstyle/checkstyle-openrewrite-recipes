@@ -1,0 +1,21 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/tabindentation/InputTabIndentation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/tabindentation/OutputTabIndentation.java
+@@ -14,15 +14,15 @@
+ 
+ package org.checkstyle.autofix.recipe.requirethis.tabindentation;
+ 
+-public class InputTabIndentation {
++public class OutputTabIndentation {
+ 
+ 	static class Item {
+ 
+ 		int first;
+-		int second = first, third = 2; // violation 'Reference to instance variable 'first' needs "this.".'
++		int second = first, third = 2;
+ 
+ 		int sum(Item other) {
+-			return first + other.first; // violation 'Reference to instance variable 'first' needs "this.".'
++			return first + other.first;
+ 		}
+ 	}
+ }

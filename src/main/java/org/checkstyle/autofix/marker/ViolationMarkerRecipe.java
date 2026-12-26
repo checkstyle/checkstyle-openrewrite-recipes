@@ -75,6 +75,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                 J.MethodDeclaration.class);
         TARGET_TYPES.put(CheckFullName.UNNECESSARY_PARENTHESES, J.Parentheses.class);
         TARGET_TYPES.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN, J.CompilationUnit.class);
+        TARGET_TYPES.put(CheckFullName.REQUIRE_THIS, J.Identifier.class);
     }
 
     private final List<CheckstyleViolation> violations;
@@ -167,7 +168,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                 CheckstyleViolation violation, Map<UUID, Range> nodeRanges,
                 Map<UUID, UUID> parentMap, Map<UUID, Tree> treeNodes) {
 
-            return findEnclosingNodeId(violation, nodeRanges)
+            return findEnclosingNodeId(violation, nodeRanges, treeNodes)
                     .map(smallestNodeId -> {
                         final UUID targetId = resolveTargetNode(smallestNodeId, violation,
                                 parentMap, treeNodes);
@@ -184,18 +185,25 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
         }
 
         private Optional<UUID> findEnclosingNodeId(CheckstyleViolation violation,
-                                                   Map<UUID, Range> nodeRanges) {
-            return Optional.ofNullable(findEnclosingNode(violation, nodeRanges, false))
-                    .or(() -> Optional.ofNullable(findEnclosingNode(violation, nodeRanges, true)));
+                                                   Map<UUID, Range> nodeRanges,
+                                                   Map<UUID, Tree> treeNodes) {
+            return findEnclosingNode(violation, nodeRanges, treeNodes, false)
+                    .or(() -> findEnclosingNode(violation, nodeRanges, treeNodes, true));
         }
 
-        private UUID findEnclosingNode(CheckstyleViolation violation,
-                                       Map<UUID, Range> nodeRanges,
-                                       boolean lineOnly) {
+        private Optional<UUID> findEnclosingNode(CheckstyleViolation violation,
+                                                 Map<UUID, Range> nodeRanges,
+                                                 Map<UUID, Tree> treeNodes,
+                                                 boolean lineOnly) {
+            final Class<? extends Tree> targetType = TARGET_TYPES.getOrDefault(
+                    violation.getSource().checkName(), Tree.class);
             final Comparator<Range> rangeCmp = Comparator.comparingInt(Range::startLine)
                     .thenComparingInt(Range::startCol)
                     .reversed();
-            final Comparator<Map.Entry<UUID, Range>> cmp = Map.Entry.comparingByValue(rangeCmp);
+            // Nested nodes can start at the same position, for example "a + b" and "a".
+            final Comparator<Map.Entry<UUID, Range>> cmp = Map.Entry
+                    .<UUID, Range>comparingByValue(rangeCmp)
+                    .thenComparing(entry -> !targetType.isInstance(treeNodes.get(entry.getKey())));
 
             return nodeRanges.entrySet().stream()
                     .filter(entry -> {
@@ -209,8 +217,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                         return matches;
                     })
                     .min(cmp)
-                    .map(Map.Entry::getKey)
-                    .orElse(null);
+                    .map(Map.Entry::getKey);
         }
 
         private boolean startsBeforeOrAtLine(Range range, CheckstyleViolation violation) {

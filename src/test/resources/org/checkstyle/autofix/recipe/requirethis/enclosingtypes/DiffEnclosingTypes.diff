@@ -1,0 +1,83 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/enclosingtypes/InputEnclosingTypes.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/enclosingtypes/OutputEnclosingTypes.java
+@@ -10,7 +10,7 @@
+ 
+ package org.checkstyle.autofix.recipe.requirethis.enclosingtypes;
+ 
+-public class InputEnclosingTypes {
++public class OutputEnclosingTypes {
+ 
+     static class Outer {
+ 
+@@ -18,8 +18,7 @@
+         private int hidden;
+ 
+         int compute() {
+-            // violation below 'Reference to instance variable 'shared' needs "this.".'
+-            return shared + 1;
++            return this.shared + 1;
+         }
+ 
+         private int secret() {
+@@ -30,30 +29,22 @@
+             int own;
+ 
+             int sum() {
+-                // violation below 'Reference to instance variable 'own' needs "this.".'
+-                int result = own;
+-                // violation below 'Reference to instance variable 'shared' needs "Outer.this.".'
+-                result += shared;
+-                // violation below 'Reference to instance variable 'hidden' needs "Outer.this.".'
+-                result += hidden;
+-                // violation below 'Method call to 'compute' needs "Outer.this.".'
+-                return result + compute();
++                int result = this.own;
++                result += Outer.this.shared;
++                result += Outer.this.hidden;
++                return result + Outer.this.compute();
+             }
+         }
+ 
+         class Child extends Outer {
+             int privateMethod() {
+-                // violation below 'Method call to 'secret' needs "Outer.this.".'
+-                return secret();
++                return Outer.this.secret();
+             }
+ 
+             int inherited() {
+-                // violation below 'Reference to instance variable 'shared' needs "Outer.this.".'
+-                int result = shared;
+-                // violation below 'Reference to instance variable 'hidden' needs "Outer.this.".'
+-                result += hidden;
+-                // violation below 'Method call to 'compute' needs "Outer.this.".'
+-                return result + compute();
++                int result = this.shared;
++                result += Outer.this.hidden;
++                return result + this.compute();
+             }
+         }
+ 
+@@ -61,10 +52,8 @@
+             int own;
+ 
+             int sum() {
+-                // violation below 'Reference to instance variable 'own' needs "this.".'
+-                int result = own;
+-                // violation below 'Reference to instance variable 'shared' needs "Outer.this.".'
+-                result += shared;
++                int result = this.own;
++                result += Outer.this.shared;
+                 return result;
+             }
+ 
+@@ -81,8 +70,7 @@
+ 
+         class Reader {
+             T read() {
+-                // violation below 'Reference to instance variable 'value' needs "Generic.this.".'
+-                return value;
++                return Generic.this.value;
+             }
+         }
+     }
