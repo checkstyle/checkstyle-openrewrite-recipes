@@ -1,0 +1,48 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/publicconstructors/InputPublicConstructors.java
++++ src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/publicconstructors/OutputPublicConstructors.java
+@@ -16,38 +16,38 @@
+ import java.io.ObjectInput;
+ import java.io.ObjectOutput;
+ 
+-class InputPublicConstructors {
++class OutputPublicConstructors {
+ 
+-    public InputPublicConstructors() { // violation 'Redundant 'public' modifier.'
++    OutputPublicConstructors() {
+     }
+ 
+     public static class PublicNested {
+-        public PublicNested() { // violation 'Redundant 'public' modifier.'
++        public PublicNested() {
+         }
+     }
+ 
+     public record PublicRecord(int value) {
+-        public PublicRecord(int value) { // violation 'Redundant 'public' modifier.'
++        public PublicRecord(int value) {
+             this.value = value;
+         }
+     }
+ 
+     interface Shape {
+         class Square {
+-            public Square() { // violation 'Redundant 'public' modifier.'
++            public Square() {
+             }
+         }
+     }
+ 
+     @interface Marker {
+         class Holder {
+-            public Holder() { // violation 'Redundant 'public' modifier.'
++            public Holder() {
+             }
+         }
+     }
+ 
+     static class Saved implements Externalizable {
+-        public Saved() { // violation 'Redundant 'public' modifier.'
++        public Saved() {
+         }
+ 
+         @Override
