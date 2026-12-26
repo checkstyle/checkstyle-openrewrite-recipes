@@ -246,4 +246,9 @@ public class UnusedLocalVariableTest extends AbstractRecipeTestSupport {
         verify(parser, "OrphanedSideEffectWithComments");
     }
 
+    @RecipeTest
+    void orphanedNonStatement(ReportParser parser) throws Exception {
+        verify(parser, "OrphanedNonStatement");
+    }
+
 }
