@@ -1,0 +1,50 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/concatenation/InputConcatenation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/concatenation/OutputConcatenation.java
+@@ -7,38 +7,38 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.concatenation;
+ 
+-public class InputConcatenation {
++public class OutputConcatenation {
+ 
+     boolean concatRight(String name) {
+-        return name == "a" + "b"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a" + "b").equals(name);
+     }
+ 
+     boolean concatRightNotEqual(String name, String other) {
+-        return name != "a" + other; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !("a" + other).equals(name);
+     }
+ 
+     boolean concatRightNumberFirst(String name) {
+-        return name == 1 + "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return (1 + "a").equals(name);
+     }
+ 
+     boolean concatRightChain(String name) {
+-        return name == "a" + 1 + 2; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a" + 1 + 2).equals(name);
+     }
+ 
+     boolean concatRightNumberChain(String name) {
+-        return name == 1 + 2 + "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return (1 + 2 + "a").equals(name);
+     }
+ 
+     boolean concatRightWithParens(String name) {
+-        return name == (1 + 2) + "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ((1 + 2) + "a").equals(name);
+     }
+ 
+     boolean concatRightVarFirst(String name, String other) {
+-        return name == other + "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return (other + "a").equals(name);
+     }
+ 
+     boolean concatRightLiteralOnLeft(String name) {
+-        return "a" == name + "b"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(name + "b");
+     }
+ 
+ }

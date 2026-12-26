@@ -1,0 +1,55 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/basic/InputBasic.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/basic/OutputBasic.java
+@@ -7,42 +7,42 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.basic;
+ 
+-public class InputBasic {
++public class OutputBasic {
+ 
+     boolean equalLiteralRight(String name) {
+-        return name == "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(name);
+     }
+ 
+     boolean notEqualLiteralRight(String name) {
+-        return name != "a"; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !"a".equals(name);
+     }
+ 
+     boolean equalLiteralLeft(String name) {
+-        return "a" == name; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(name);
+     }
+ 
+     boolean notEqualLiteralLeft(String name) {
+-        return "a" != name; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !"a".equals(name);
+     }
+ 
+     boolean bothLiteralsEqual() {
+-        return "a" == "b"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals("b");
+     }
+ 
+     boolean bothLiteralsNotEqual() {
+-        return "a" != "b"; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !"a".equals("b");
+     }
+ 
+     boolean emptyLiteral(String name) {
+-        return name == ""; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "".equals(name);
+     }
+ 
+     boolean objectOperand(Object obj) {
+-        return obj == "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(obj);
+     }
+ 
+     boolean charSequenceOperand(CharSequence seq) {
+-        return seq != "a"; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !"a".equals(seq);
+     }
+ 
+ }

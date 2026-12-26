@@ -1,0 +1,92 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/expressions/InputExpressions.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/expressions/OutputExpressions.java
+@@ -7,74 +7,62 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.expressions;
+ 
+-public class InputExpressions {
++public class OutputExpressions {
+ 
+     boolean parenthesized(String name) {
+-        return (name == "a"); // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a".equals(name));
+     }
+ 
+     boolean negatedEqual(String name) {
+-        return !(name == "a"); // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return !("a".equals(name));
+     }
+ 
+     boolean negatedNotEqual(String name) {
+-        return !(name != "a"); // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !(!"a".equals(name));
+     }
+ 
+     boolean parenthesizedOperand(String name) {
+-        return (name) == "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals((name));
+     }
+ 
+     boolean parenthesizedLiteralRight(String name) {
+-        return name == ("a"); // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a").equals(name);
+     }
+ 
+     boolean parenthesizedLiteralLeft(String name) {
+-        return ("a") == name; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a").equals(name);
+     }
+ 
+     boolean parenthesizedConcatRight(String name) {
+-        return name == ("a" + "b"); // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return ("a" + "b").equals(name);
+     }
+ 
+     boolean methodCallLeft() {
+-        return getName() == "a"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(getName());
+     }
+ 
+     boolean chainedMethodCall() {
+-        return getName().trim() != "a"; // violation 'Literal Strings should be compared using equals(), not '!='.'
++        return !"a".equals(getName().trim());
+     }
+ 
+     boolean logicalAnd(String first, String second) {
+-        return first == "x" && second == "y";
+-        // 2 violations above:
+-        //    'Literal Strings should be compared using equals(), not '=='.'
+-        //    'Literal Strings should be compared using equals(), not '=='.'
++        return "x".equals(first) && "y".equals(second);
+     }
+ 
+     boolean logicalOr(String first, String second) {
+-        return first != "x" || second != "y";
+-        // 2 violations above:
+-        //    'Literal Strings should be compared using equals(), not '!='.'
+-        //    'Literal Strings should be compared using equals(), not '!='.'
++        return !"x".equals(first) || !"y".equals(second);
+     }
+ 
+     boolean mixedLogical(String first, String second) {
+-        return first == "x" && second != "y";
+-        // 2 violations above:
+-        //    'Literal Strings should be compared using equals(), not '=='.'
+-        //    'Literal Strings should be compared using equals(), not '!='.'
++        return "x".equals(first) && !"y".equals(second);
+     }
+ 
+     boolean twoViolationsInCall(String first, String second) {
+-        return combine(first == "x", second == "y");
+-        // 2 violations above:
+-        //    'Literal Strings should be compared using equals(), not '=='.'
+-        //    'Literal Strings should be compared using equals(), not '=='.'
++        return combine("x".equals(first), "y".equals(second));
+     }
+ 
+     int ternaryCondition(String name) {
+-        return name == "a" ? 1 : 2; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "a".equals(name) ? 1 : 2;
+     }
+ 
+     String getName() {

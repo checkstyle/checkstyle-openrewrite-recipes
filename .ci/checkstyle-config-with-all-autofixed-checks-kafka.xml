@@ -43,6 +43,7 @@
         </module>
         <module name="NumericalPrefixesInfixesSuffixesCharacterCase"/>
         <module name="RedundantImport"/>
+        <module name="StringLiteralEquality"/>
         <module name="UnusedImports"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>

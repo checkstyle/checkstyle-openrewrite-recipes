@@ -1,0 +1,20 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/suppressed/InputSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/suppressed/OutputSuppressed.java
+@@ -8,7 +8,7 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.suppressed;
+ 
+-public class InputSuppressed {
++public class OutputSuppressed {
+ 
+     boolean suppressed(String name) {
+         // CHECKSTYLE:OFF
+@@ -17,7 +17,7 @@
+     }
+ 
+     boolean reported(String name) {
+-        return name == "b"; // violation 'Literal Strings should be compared using equals(), not '=='.'
++        return "b".equals(name);
+     }
+ 
+ }

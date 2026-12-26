@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/noviolation/InputNoViolation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/noviolation/OutputNoViolation.java
+@@ -7,7 +7,7 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.noviolation;
+ 
+-public class InputNoViolation {
++public class OutputNoViolation {
+ 
+     boolean alreadyEquals(String name) {
+         return name.equals("a");
