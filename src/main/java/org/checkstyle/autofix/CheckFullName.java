@@ -60,7 +60,9 @@ public enum CheckFullName {
     UNNECESSARY_PARENTHESES(
         "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck"),
     JAVADOC_LEADING_ASTERISK_ALIGN(
-        "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocLeadingAsteriskAlignCheck");
+        "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocLeadingAsteriskAlignCheck"),
+    EXPLICIT_INITIALIZATION(
+        "com.puppycrawl.tools.checkstyle.checks.coding.ExplicitInitializationCheck");
 
     private final String id;
 

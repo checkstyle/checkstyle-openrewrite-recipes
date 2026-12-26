@@ -1,0 +1,14 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/nested/InputNested.java
++++ src/test/resources/org/checkstyle/autofix/recipe/explicitinitialization/nested/OutputNested.java
+@@ -9,9 +9,9 @@
+ 
+ package org.checkstyle.autofix.recipe.explicitinitialization.nested;
+ 
+-public class InputNested {
++public class OutputNested {
+     private final Runnable task = new Runnable() {
+-        private int runs = 0; // violation 'Variable 'runs' explicitly initialized to '0''
++        private int runs;
+ 
+         @Override
+         public void run() {

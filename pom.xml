@@ -579,6 +579,7 @@
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPad</param>
                                 <param>org.checkstyle.autofix.recipe.design.FinalClass*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.FinalLocalVariable*</param>
+                                <param>org.checkstyle.autofix.recipe.coding.ExplicitInitialization*</param>
                                 <param>org.checkstyle.autofix.recipe.header.Header*</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPad*</param>
                                 <param>org.checkstyle.autofix.recipe.misc.HexLiteralCase*</param>
@@ -594,6 +595,7 @@
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPadTest</param>
                                 <param>org.checkstyle.autofix.recipe.design.FinalClassTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.FinalLocalVariableTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.ExplicitInitializationTest</param>
                                 <param>org.checkstyle.autofix.recipe.header.HeaderTest</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPadTest</param>
                                 <param>org.checkstyle.autofix.recipe.misc.HexLiteralCaseTest</param>

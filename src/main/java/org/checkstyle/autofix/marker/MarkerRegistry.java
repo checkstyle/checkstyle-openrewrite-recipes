@@ -32,6 +32,7 @@ import org.checkstyle.autofix.marker.checks.ConstructorsDeclarationGroupingMarke
 import org.checkstyle.autofix.marker.checks.EmptyForInitializerPadMarker;
 import org.checkstyle.autofix.marker.checks.EmptyForIteratorPadMarker;
 import org.checkstyle.autofix.marker.checks.EmptyStatementMarker;
+import org.checkstyle.autofix.marker.checks.ExplicitInitializationMarker;
 import org.checkstyle.autofix.marker.checks.FinalClassMarker;
 import org.checkstyle.autofix.marker.checks.FinalLocalVariableMarker;
 import org.checkstyle.autofix.marker.checks.HeaderMarker;
@@ -94,6 +95,7 @@ public final class MarkerRegistry {
         FACTORIES.put(
                 CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
                 JavadocLeadingAsteriskAlignMarker::new);
+        FACTORIES.put(CheckFullName.EXPLICIT_INITIALIZATION, ExplicitInitializationMarker::new);
     }
 
     public static CheckstyleViolationMarker create(UUID id, CheckstyleViolation violation) {
