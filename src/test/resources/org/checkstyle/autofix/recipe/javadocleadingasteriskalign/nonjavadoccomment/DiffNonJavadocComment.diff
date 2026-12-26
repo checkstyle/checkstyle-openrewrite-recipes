@@ -1,0 +1,20 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/javadocleadingasteriskalign/nonjavadoccomment/InputNonJavadocComment.java
++++ src/test/resources/org/checkstyle/autofix/recipe/javadocleadingasteriskalign/nonjavadoccomment/OutputNonJavadocComment.java
+@@ -8,15 +8,14 @@
+ 
+ package org.checkstyle.autofix.recipe.javadocleadingasteriskalign.nonjavadoccomment;
+ 
+-public class InputNonJavadocComment {
++public class OutputNonJavadocComment {
+ 
+     /* Plain block comment
+       * is not a Javadoc and stays untouched
+      */
+-    // violation 3 lines below 'Leading asterisk has incorrect indentation level 2, expected is 1.'
+     /**
+      * First line
+-      * Misaligned line
++     * Misaligned line
+      */
+     public void method() {
+     }
