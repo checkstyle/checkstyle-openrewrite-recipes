@@ -54,6 +54,7 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.marker.Marker;
 import org.openrewrite.test.RewriteTest;
 import org.openrewrite.test.SourceSpecs;
+import org.openrewrite.test.TypeValidation;
 
 import com.puppycrawl.tools.checkstyle.AbstractXmlTestSupport;
 import com.puppycrawl.tools.checkstyle.Checker;
@@ -81,61 +82,28 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
         });
     }
 
+    protected void verifyNonCompilable(ReportParser parser, String... testNames)
+            throws Exception {
+        verifyTestCases(parser, true, testNames);
+    }
+
+    protected void verifyNonCompilable(ReportParser parser, Configuration config,
+                                       String... testNames)
+            throws Exception {
+        verifyTestCasesWithConfig(parser, config, true, testNames);
+    }
+
     protected void verify(ReportParser parser, String... testNames) throws Exception {
-        final List<String> testCaseNames = Arrays.asList(testNames);
-        final Configuration config = getCheckConfigurations(getInputFilePath(testCaseNames.get(0)));
-
-        final List<String> inputPaths = new ArrayList<>();
-        final List<String> outputPaths = new ArrayList<>();
-
-        for (String testCaseName : testCaseNames) {
-            inputPaths.add(getInputFilePath(testCaseName));
-            outputPaths.add(getOutputFilePath(testCaseName));
-        }
-
-        for (String outputPath : outputPaths) {
-            verifyOutputFile(outputPath, config);
-        }
-
-        final ReportType reportType = ReportType.fromParser(parser);
-        final Path reportPath = runCheckstyleOnMultipleFiles(inputPaths, config, reportType);
-
-        final List<CheckstyleViolation> allViolations = parser.parse(reportPath);
-        for (String inputPath : inputPaths) {
-            final String fullPath = getPath(inputPath);
-            final List<CheckstyleViolation> fileViolations = allViolations.stream()
-                    .filter(violation -> violation.getFilePath().endsWith(fullPath))
-                    .toList();
-            verifyWithInlineConfigParser(fullPath,
-                    convertToExpectedMessages(fileViolations));
-        }
-
-        verify(config, reportPath, inputPaths, outputPaths);
+        verifyTestCases(parser, false, testNames);
     }
 
     protected void verify(ReportParser parser, Configuration config, String... testNames)
             throws Exception {
-        final List<String> testCaseNames = Arrays.asList(testNames);
-
-        final List<String> inputPaths = new ArrayList<>();
-        final List<String> outputPaths = new ArrayList<>();
-
-        for (String testCaseName : testCaseNames) {
-            inputPaths.add(getInputFilePath(testCaseName));
-            outputPaths.add(getOutputFilePath(testCaseName));
-        }
-
-        for (String outputPath : outputPaths) {
-            verifyOutputFile(outputPath, config);
-        }
-
-        final ReportType reportType = ReportType.fromParser(parser);
-        final Path reportPath = runCheckstyleOnMultipleFiles(inputPaths, config, reportType);
-        verify(config, reportPath, inputPaths, outputPaths);
+        verifyTestCasesWithConfig(parser, config, false, testNames);
     }
 
     private void verify(Configuration config, Path reportPath, List<String> inputPaths,
-                        List<String> outputPaths)
+                        List<String> outputPaths, boolean nonCompilable)
             throws Exception {
         final Path configPath = createConfigFile(config);
 
@@ -156,8 +124,8 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
             final List<SourceSpecs> sources = new ArrayList<>();
 
             for (int index = 0; index < inputPaths.size(); index++) {
-                final String inputPath = getPath(inputPaths.get(index));
-                final String outputPath = getPath(outputPaths.get(index));
+                final String inputPath = inputPaths.get(index);
+                final String outputPath = outputPaths.get(index);
 
                 final String beforeCode = Files.readString(Path.of(inputPath));
                 final String expectedAfterCode = Files.readString(Path.of(outputPath));
@@ -166,13 +134,67 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
                         spec -> spec.path(inputPath).noTrim()));
             }
 
-            testRecipeOnMultipleFiles(sources, new InputClassRenamer(),
+            testRecipeOnMultipleFiles(sources, nonCompilable, new InputClassRenamer(),
                     mainRecipe, new RemoveViolationComments());
         }
         finally {
             Files.deleteIfExists(configPath);
             Files.deleteIfExists(reportPath);
         }
+    }
+
+    private void verifyTestCases(ReportParser parser, boolean nonCompilable,
+                                 String... testNames)
+            throws Exception {
+        final List<String> testCaseNames = Arrays.asList(testNames);
+        final Configuration config = getCheckConfigurations(
+                resolvePath(getInputFilePath(testCaseNames.get(0)), nonCompilable));
+
+        final List<String> inputPaths = new ArrayList<>();
+        final List<String> outputPaths = new ArrayList<>();
+
+        for (String testCaseName : testCaseNames) {
+            inputPaths.add(resolvePath(getInputFilePath(testCaseName), nonCompilable));
+            outputPaths.add(resolvePath(getOutputFilePath(testCaseName), nonCompilable));
+        }
+
+        for (String outputPath : outputPaths) {
+            verifyOutputFile(outputPath, config);
+        }
+
+        final ReportType reportType = ReportType.fromParser(parser);
+        final Path reportPath = runCheckstyleOnMultipleFiles(inputPaths, config, reportType);
+
+        final List<CheckstyleViolation> allViolations = parser.parse(reportPath);
+        for (String inputPath : inputPaths) {
+            final List<CheckstyleViolation> fileViolations = allViolations.stream()
+                    .filter(violation -> violation.getFilePath().endsWith(inputPath))
+                    .toList();
+            verifyWithInlineConfigParser(inputPath,
+                    convertToExpectedMessages(fileViolations));
+        }
+
+        verify(config, reportPath, inputPaths, outputPaths, nonCompilable);
+    }
+
+    private void verifyTestCasesWithConfig(ReportParser parser, Configuration config,
+                                           boolean nonCompilable, String... testNames)
+            throws Exception {
+        final List<String> inputPaths = new ArrayList<>();
+        final List<String> outputPaths = new ArrayList<>();
+
+        for (String testCaseName : testNames) {
+            inputPaths.add(resolvePath(getInputFilePath(testCaseName), nonCompilable));
+            outputPaths.add(resolvePath(getOutputFilePath(testCaseName), nonCompilable));
+        }
+
+        for (String outputPath : outputPaths) {
+            verifyOutputFile(outputPath, config);
+        }
+
+        final ReportType reportType = ReportType.fromParser(parser);
+        final Path reportPath = runCheckstyleOnMultipleFiles(inputPaths, config, reportType);
+        verify(config, reportPath, inputPaths, outputPaths, nonCompilable);
     }
 
     private Path runCheckstyleOnMultipleFiles(List<String> inputPaths, Configuration config,
@@ -186,7 +208,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
 
             final List<File> filesToCheck = new ArrayList<>();
             for (String inputPath : inputPaths) {
-                filesToCheck.add(new File(getPath(inputPath)));
+                filesToCheck.add(new File(inputPath));
             }
             checker.process(filesToCheck);
 
@@ -252,9 +274,8 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
     }
 
     private Configuration getCheckConfigurations(String inputPath) throws Exception {
-        final String configFilePath = getPath(inputPath);
         final TestInputConfiguration testInputConfiguration =
-                InlineConfigParser.parse(configFilePath);
+                InlineConfigParser.parse(inputPath);
         return testInputConfiguration.createConfiguration();
     }
 
@@ -273,18 +294,26 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
                 .toArray(String[]::new);
     }
 
-    private void testRecipeOnMultipleFiles(List<SourceSpecs> sources, Recipe... recipes) {
+    private void testRecipeOnMultipleFiles(List<SourceSpecs> sources, boolean nonCompilable,
+                                           Recipe... recipes) {
 
         assertDoesNotThrow(() -> {
-            runMultiFileRecipe(sources, recipes);
+            runMultiFileRecipe(sources, nonCompilable, recipes);
         });
     }
 
-    private void runMultiFileRecipe(List<SourceSpecs> sources,
+    private void runMultiFileRecipe(List<SourceSpecs> sources, boolean nonCompilable,
                                     Recipe... recipes) {
 
         rewriteRun(
-                spec -> spec.recipes(recipes).afterRecipe(this::validateRecipeRun),
+                spec -> {
+                    spec.recipes(recipes).afterRecipe(this::validateRecipeRun);
+                    if (nonCompilable) {
+                        spec.typeValidationOptions(TypeValidation.builder()
+                                .erroneous(false)
+                                .build());
+                    }
+                },
                 sources.toArray(SourceSpecs[]::new));
     }
 
@@ -301,6 +330,17 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
         }
     }
 
+    private String resolvePath(String fileName, boolean nonCompilable) throws IOException {
+        final String result;
+        if (nonCompilable) {
+            result = getNonCompilablePath(fileName);
+        }
+        else {
+            result = getPath(fileName);
+        }
+        return result;
+    }
+
     private String getInputFilePath(String testCaseName) {
         final String inputFileName = "Input" + testCaseName + ".java";
         return testCaseName.toLowerCase() + "/" + inputFileName;
@@ -312,7 +352,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
     }
 
     private void verifyOutputFile(String outputPath, Configuration config) throws Exception {
-        verify(config, getPath(outputPath));
+        verify(config, outputPath);
     }
 
     private enum ReportType {

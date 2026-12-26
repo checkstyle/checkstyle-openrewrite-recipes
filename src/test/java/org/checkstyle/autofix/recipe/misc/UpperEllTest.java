@@ -19,10 +19,16 @@ package org.checkstyle.autofix.recipe.misc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Properties;
+
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
 import org.junit.jupiter.api.Test;
+
+import com.puppycrawl.tools.checkstyle.ConfigurationLoader;
+import com.puppycrawl.tools.checkstyle.PropertiesExpander;
+import com.puppycrawl.tools.checkstyle.api.Configuration;
 
 public class UpperEllTest extends AbstractRecipeTestSupport {
 
@@ -79,6 +85,19 @@ public class UpperEllTest extends AbstractRecipeTestSupport {
     @RecipeTest
     void multiFile(ReportParser parser) throws Exception {
         verify(parser, "MultiFileA", "MultiFileB");
+    }
+
+    @RecipeTest
+    void unnamedVariable(ReportParser parser) throws Exception {
+        verifyNonCompilable(parser, "UnnamedVariable");
+    }
+
+    @RecipeTest
+    void unnamedVariableWithConfig(ReportParser parser) throws Exception {
+        final Configuration config = ConfigurationLoader.loadConfiguration(
+                getNonCompilablePath("unnamedvariable/checkstyle.xml"),
+                new PropertiesExpander(new Properties()));
+        verifyNonCompilable(parser, config, "UnnamedVariable");
     }
 
     @RecipeTest
