@@ -1,0 +1,23 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/samepackage/InputSamePackage.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/samepackage/OutputSamePackage.java
+@@ -11,12 +11,15 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.samepackage;
+ 
+-import java.util.List;
+-import org.checkstyle.autofix.recipe.imports.CustomImportOrder; // violation 'should be separated'
+-import org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper; // violation 'wrong order'
+-import static org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper.SAMPLE_CONSTANT; // violation 'wrong order'
++import static org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper.SAMPLE_CONSTANT;
+ 
+-public class InputSamePackage {
++import org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper;
++
++import java.util.List;
++
++import org.checkstyle.autofix.recipe.imports.CustomImportOrder;
++
++public class OutputSamePackage {
+ 
+     private List<SamePackageHelper> helpers;
+     private CustomImportOrder recipe;

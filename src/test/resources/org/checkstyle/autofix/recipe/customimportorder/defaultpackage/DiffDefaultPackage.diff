@@ -1,0 +1,17 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/defaultpackage/InputDefaultPackage.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/defaultpackage/OutputDefaultPackage.java
+@@ -9,10 +9,11 @@
+ </module>
+ */
+ 
+-import org.junit.jupiter.api.Test;
+-import java.util.List; // violation 'wrong order'
++import java.util.List;
+ 
+-public class InputDefaultPackage {
++import org.junit.jupiter.api.Test;
++
++public class OutputDefaultPackage {
+ 
+     private List<Test> tests;
+ 
