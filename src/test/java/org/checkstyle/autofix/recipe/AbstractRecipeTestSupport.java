@@ -54,6 +54,7 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.marker.Marker;
 import org.openrewrite.test.RewriteTest;
 import org.openrewrite.test.SourceSpecs;
+import org.openrewrite.test.TypeValidation;
 
 import com.puppycrawl.tools.checkstyle.AbstractXmlTestSupport;
 import com.puppycrawl.tools.checkstyle.Checker;
@@ -102,7 +103,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
 
         final List<CheckstyleViolation> allViolations = parser.parse(reportPath);
         for (String inputPath : inputPaths) {
-            final String fullPath = getPath(inputPath);
+            final String fullPath = resolvePath(inputPath);
             final List<CheckstyleViolation> fileViolations = allViolations.stream()
                     .filter(violation -> violation.getFilePath().endsWith(fullPath))
                     .toList();
@@ -155,18 +156,21 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
 
             final List<SourceSpecs> sources = new ArrayList<>();
 
+            boolean nonCompilable = false;
+
             for (int index = 0; index < inputPaths.size(); index++) {
-                final String inputPath = getPath(inputPaths.get(index));
-                final String outputPath = getPath(outputPaths.get(index));
+                final String inputPath = resolvePath(inputPaths.get(index));
+                final String outputPath = resolvePath(outputPaths.get(index));
 
                 final String beforeCode = Files.readString(Path.of(inputPath));
                 final String expectedAfterCode = Files.readString(Path.of(outputPath));
 
                 sources.add(java(beforeCode, expectedAfterCode,
                         spec -> spec.path(inputPath).noTrim()));
+                nonCompilable |= inputPath.contains("resources-noncompilable");
             }
 
-            testRecipeOnMultipleFiles(sources, new InputClassRenamer(),
+            testRecipeOnMultipleFiles(sources, nonCompilable, new InputClassRenamer(),
                     mainRecipe, new RemoveViolationComments());
         }
         finally {
@@ -186,7 +190,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
 
             final List<File> filesToCheck = new ArrayList<>();
             for (String inputPath : inputPaths) {
-                filesToCheck.add(new File(getPath(inputPath)));
+                filesToCheck.add(new File(resolvePath(inputPath)));
             }
             checker.process(filesToCheck);
 
@@ -252,7 +256,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
     }
 
     private Configuration getCheckConfigurations(String inputPath) throws Exception {
-        final String configFilePath = getPath(inputPath);
+        final String configFilePath = resolvePath(inputPath);
         final TestInputConfiguration testInputConfiguration =
                 InlineConfigParser.parse(configFilePath);
         return testInputConfiguration.createConfiguration();
@@ -273,18 +277,27 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
                 .toArray(String[]::new);
     }
 
-    private void testRecipeOnMultipleFiles(List<SourceSpecs> sources, Recipe... recipes) {
+    private void testRecipeOnMultipleFiles(List<SourceSpecs> sources, boolean nonCompilable,
+                                           Recipe... recipes) {
 
         assertDoesNotThrow(() -> {
-            runMultiFileRecipe(sources, recipes);
+            runMultiFileRecipe(sources, nonCompilable, recipes);
         });
     }
 
-    private void runMultiFileRecipe(List<SourceSpecs> sources,
+    private void runMultiFileRecipe(List<SourceSpecs> sources, boolean nonCompilable,
                                     Recipe... recipes) {
 
         rewriteRun(
-                spec -> spec.recipes(recipes).afterRecipe(this::validateRecipeRun),
+                spec -> {
+                    spec.recipes(recipes).afterRecipe(this::validateRecipeRun);
+                    if (nonCompilable) {
+                        // The Java 21 parser marks newer syntax, such as "_", as erroneous
+                        spec.typeValidationOptions(TypeValidation.builder()
+                                .erroneous(false)
+                                .build());
+                    }
+                },
                 sources.toArray(SourceSpecs[]::new));
     }
 
@@ -301,6 +314,14 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
         }
     }
 
+    private String resolvePath(String fileName) throws IOException {
+        String result = getPath(fileName);
+        if (Files.notExists(Path.of(result))) {
+            result = getNonCompilablePath(fileName);
+        }
+        return result;
+    }
+
     private String getInputFilePath(String testCaseName) {
         final String inputFileName = "Input" + testCaseName + ".java";
         return testCaseName.toLowerCase() + "/" + inputFileName;
@@ -312,7 +333,7 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
     }
 
     private void verifyOutputFile(String outputPath, Configuration config) throws Exception {
-        verify(config, getPath(outputPath));
+        verify(config, resolvePath(outputPath));
     }
 
     private enum ReportType {

@@ -82,6 +82,11 @@ public class UpperEllTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void unnamedVariable(ReportParser parser) throws Exception {
+        verify(parser, "UnnamedVariable");
+    }
+
+    @RecipeTest
     void killMutation(ReportParser parser) throws Exception {
         verify(parser, "KillMutation");
     }
