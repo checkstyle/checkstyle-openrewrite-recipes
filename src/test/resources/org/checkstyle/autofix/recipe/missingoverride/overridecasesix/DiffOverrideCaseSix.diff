@@ -1,0 +1,53 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/missingoverride/overridecasesix/InputOverrideCaseSix.java
++++ src/test/resources/org/checkstyle/autofix/recipe/missingoverride/overridecasesix/OutputOverrideCaseSix.java
+@@ -9,7 +9,7 @@
+ 
+ package org.checkstyle.autofix.recipe.missingoverride.overridecasesix;
+ 
+-public class InputOverrideCaseSix {
++public class OutputOverrideCaseSix {
+     static class Parent {
+         public void m1() {}
+         <T> void m2(T val) {}
+@@ -21,33 +21,34 @@
+ 
+     static class Child extends Parent {
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+         @Deprecated // comment before modifier
++        @Override
+         public void m1() {}
+ 
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+         @Deprecated // comment before type parameter
++        @Override
+         <T> void m2(T val) {}
+ 
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+         @Deprecated // comment before return type
++        @Override
+         void m3() {}
+ 
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+-        @Deprecated /* block comment */ public void m4() {}
++        @Deprecated /* block comment */
++        @Override
++        public void m4() {}
+ 
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+         @Deprecated
+         // comment on its own line
++        @Override
+         public void m5() {}
+ 
+         /** {@inheritDoc} */
+-        // violation below 'include.*@java.lang.Override.*when.*'@inheritDoc''
+         @Deprecated
++        @Override
+         public void m6() {}
+     }
+ }
