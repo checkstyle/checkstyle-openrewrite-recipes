@@ -74,6 +74,8 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
         TARGET_TYPES.put(CheckFullName.CONSTRUCTORS_DECLARATION_GROUPING,
                 J.MethodDeclaration.class);
         TARGET_TYPES.put(CheckFullName.UNNECESSARY_PARENTHESES, J.Parentheses.class);
+        TARGET_TYPES.put(CheckFullName.UNNECESSARY_SEMICOLON_IN_ENUMERATION,
+                J.ClassDeclaration.class);
         TARGET_TYPES.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN, J.CompilationUnit.class);
     }
 

@@ -1,0 +1,52 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/withmembers/InputWithMembers.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicoloninenumeration/withmembers/OutputWithMembers.java
+@@ -8,7 +8,7 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicoloninenumeration.withmembers;
+ 
+-public class InputWithMembers {
++public class OutputWithMembers {
+ 
+     enum Needed {
+         A, B;
+@@ -19,8 +19,6 @@
+ 
+     enum Duplicate {
+         A, B;
+-        ; // violation 'Unnecessary semicolon'
+-        ; // violation 'Unnecessary semicolon'
+ 
+         void method() {
+         }
+@@ -31,7 +29,6 @@
+ 
+         void method() {
+         };
+-        ; // violation 'Unnecessary semicolon'
+     }
+ 
+     enum AfterField {
+@@ -42,7 +39,6 @@
+ 
+     enum NoConstants {
+         ;
+-        ; // violation 'Unnecessary semicolon'
+         static final int VALUE = 1;
+     }
+ 
+@@ -50,13 +46,13 @@
+         A;
+ 
+         enum Inner {
+-            B; // violation 'Unnecessary semicolon'
++            B
+         }
+     }
+ 
+     class NotEnum {
+         enum Nested {
+-            A; // violation 'Unnecessary semicolon'
++            A
+         }
+         ;
+         ;
