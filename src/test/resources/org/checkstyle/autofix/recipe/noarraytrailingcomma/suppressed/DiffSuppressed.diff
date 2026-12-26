@@ -1,0 +1,15 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/suppressed/InputSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/suppressed/OutputSuppressed.java
+@@ -10,10 +10,10 @@
+ 
+ package org.checkstyle.autofix.recipe.noarraytrailingcomma.suppressed;
+ 
+-public class InputSuppressed {
++public class OutputSuppressed {
+ 
+     @SuppressWarnings("checkstyle:NoArrayTrailingComma")
+     int[] suppressed = {1, 2,};
+ 
+-    int[] fixed = {1, 2,}; // violation 'Array should not contain trailing comma.'
++    int[] fixed = {1, 2};
+ }
