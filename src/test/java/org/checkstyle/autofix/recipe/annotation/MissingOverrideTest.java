@@ -74,6 +74,11 @@ public class MissingOverrideTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void testCommentsBeforeMethodHeader(ReportParser parser) throws Exception {
+        verify(parser, "OverrideCaseSix");
+    }
+
+    @RecipeTest
     void testKillMutation(ReportParser parser) throws Exception {
         verify(parser, "KillMutation");
     }

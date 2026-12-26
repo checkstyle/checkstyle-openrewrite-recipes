@@ -26,6 +26,7 @@ import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.JavaIsoVisitor;
+import org.openrewrite.java.tree.Comment;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.Space;
@@ -95,29 +96,59 @@ public class MissingOverride extends Recipe {
                 final String newIndent = "\n" + newMethod.getPrefix().getIndent();
                 final List<J.Annotation> annotations =
                     new ArrayList<>(newMethod.getLeadingAnnotations());
-                if (!annotations.isEmpty()) {
-                    overrideAnnotation = overrideAnnotation
-                            .withPrefix(Space.format(newIndent));
-                }
-
-                annotations.add(overrideAnnotation);
                 final List<J.Modifier> modifiers = new ArrayList<>(newMethod.getModifiers());
+                final J.TypeParameters typeParameters =
+                    newMethod.getAnnotations().getTypeParameters();
+                final Space headerPrefix;
 
                 if (!modifiers.isEmpty()) {
-                    final J.Modifier newModifier = modifiers.get(0)
-                                                .withPrefix(Space.format(newIndent));
-                    modifiers.set(0, newModifier);
+                    headerPrefix = modifiers.get(0).getPrefix();
+                    modifiers.set(0, modifiers.get(0).withPrefix(Space.format(newIndent)));
                     newMethod = newMethod.withModifiers(modifiers);
                 }
-                else {
-                    TypeTree typeTree = newMethod.getReturnTypeExpression();
-                    typeTree = typeTree.withPrefix(Space.format(newIndent));
-                    newMethod = newMethod.withReturnTypeExpression(typeTree);
+                else if (typeParameters != null) {
+                    headerPrefix = typeParameters.getPrefix();
+                    newMethod = newMethod.getAnnotations().withTypeParameters(
+                            typeParameters.withPrefix(Space.format(newIndent)));
                 }
+                else {
+                    final TypeTree typeTree = newMethod.getReturnTypeExpression();
+                    headerPrefix = typeTree.getPrefix();
+                    newMethod = newMethod.withReturnTypeExpression(
+                            typeTree.withPrefix(Space.format(newIndent)));
+                }
+
+                if (!annotations.isEmpty()) {
+                    overrideAnnotation = overrideAnnotation
+                            .withPrefix(getOverridePrefix(headerPrefix, newIndent));
+                }
+                annotations.add(overrideAnnotation);
 
                 newMethod = newMethod.withLeadingAnnotations(annotations);
             }
             return super.visitMethodDeclaration(newMethod, executionContext);
+        }
+
+        /**
+         * Builds the prefix of the new annotation. Comments which preceded the method
+         * header are moved here, so that they stay right after the existing annotations.
+         *
+         * @param headerPrefix original prefix of the method header
+         * @param newIndent line break followed by the method indentation
+         * @return prefix for the Override annotation
+         */
+        private Space getOverridePrefix(Space headerPrefix, String newIndent) {
+            final Space result;
+            if (headerPrefix.getComments().isEmpty()) {
+                result = Space.format(newIndent);
+            }
+            else {
+                final List<Comment> comments = new ArrayList<>(headerPrefix.getComments());
+                final int lastIndex = comments.size() - 1;
+                comments.set(lastIndex, comments.get(lastIndex).withSuffix(newIndent));
+                result = headerPrefix.withComments(comments);
+            }
+            return result;
         }
 
         private boolean isViolationMarked(J.MethodDeclaration methodDeclaration) {
