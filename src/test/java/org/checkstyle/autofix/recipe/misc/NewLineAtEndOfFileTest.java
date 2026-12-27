@@ -17,8 +17,6 @@
 
 package org.checkstyle.autofix.recipe.misc;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import java.util.Map;
 
 import org.checkstyle.autofix.CheckFullName;
@@ -26,6 +24,7 @@ import org.checkstyle.autofix.parser.CheckConfiguration;
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class NewLineAtEndOfFileTest extends AbstractRecipeTestSupport {
@@ -45,9 +44,8 @@ public class NewLineAtEndOfFileTest extends AbstractRecipeTestSupport {
 
         final String expectedDisplayName = "End files with a single newline";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -58,9 +56,8 @@ public class NewLineAtEndOfFileTest extends AbstractRecipeTestSupport {
         final String expectedDescription =
                 "Some tools work better when files end with an empty line.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.annotation;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class MissingDeprecatedTest extends AbstractRecipeTestSupport {
@@ -40,18 +39,16 @@ public class MissingDeprecatedTest extends AbstractRecipeTestSupport {
             new MissingDeprecated();
         final String expectedDescription = "Add @Deprecated annotation or {@code @deprecated} "
                 + "Javadoc tag when either is missing.";
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
     public void checkDisplayName() {
         final MissingDeprecated recipe = new MissingDeprecated();
         final String expectedDisplayName = "Missing Deprecated annotation or Javadoc tag";
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

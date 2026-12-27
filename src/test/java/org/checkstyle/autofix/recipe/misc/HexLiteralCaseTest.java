@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.misc;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class HexLiteralCaseTest extends AbstractRecipeTestSupport {
@@ -54,9 +53,8 @@ public class HexLiteralCaseTest extends AbstractRecipeTestSupport {
         final HexLiteralCase recipe = new HexLiteralCase();
         final String expectedDisplayName = "HexLiteralCase Recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -65,9 +63,8 @@ public class HexLiteralCaseTest extends AbstractRecipeTestSupport {
         final String expectedDescription =
                 "Replace HexLiteral lowercase (a-f) with UpperCase (A-F) to improve readability.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

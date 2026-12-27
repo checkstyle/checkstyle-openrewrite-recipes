@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.annotation;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class MissingOverrideTest extends AbstractRecipeTestSupport {
@@ -39,18 +38,16 @@ public class MissingOverrideTest extends AbstractRecipeTestSupport {
         final MissingOverride recipe = new MissingOverride();
         final String expectedDescription = "Add @Override annotation to methods "
                 + "that override a method from a superclass or interface.";
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
     public void checkDisplayName() {
         final MissingOverride recipe = new MissingOverride();
         final String expectedDisplayName = "Missing Override annotation";
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

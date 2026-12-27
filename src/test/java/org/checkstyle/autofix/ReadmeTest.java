@@ -25,10 +25,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import com.google.common.truth.Truth;
 import com.puppycrawl.tools.checkstyle.internal.utils.CheckUtil;
 
 public class ReadmeTest {
@@ -69,9 +69,9 @@ public class ReadmeTest {
         final Set<String> missingChecks = new TreeSet<>(checkstyleChecks);
         missingChecks.removeAll(readmeChecks);
 
-        Truth.assertWithMessage("The following checks from Checkstyle are missing in the README:")
-                .that(missingChecks)
-                .isEmpty();
+        Assertions.assertTrue(missingChecks.isEmpty(),
+                "The following checks from Checkstyle are missing in the README: "
+                        + missingChecks);
     }
 
 }

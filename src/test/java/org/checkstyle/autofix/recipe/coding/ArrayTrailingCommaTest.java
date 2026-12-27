@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class ArrayTrailingCommaTest extends AbstractRecipeTestSupport {
@@ -43,9 +42,8 @@ public class ArrayTrailingCommaTest extends AbstractRecipeTestSupport {
             "Add trailing comma to array initializers"
                 + " to satisfy the ArrayTrailingComma check.";
 
-        assertWithMessage("Invalid description")
-            .that(recipe.getDescription())
-            .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
@@ -56,9 +54,8 @@ public class ArrayTrailingCommaTest extends AbstractRecipeTestSupport {
         final String expectedDisplayName =
             "ArrayTrailingComma recipe";
 
-        assertWithMessage("Invalid display name")
-            .that(recipe.getDisplayName())
-            .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

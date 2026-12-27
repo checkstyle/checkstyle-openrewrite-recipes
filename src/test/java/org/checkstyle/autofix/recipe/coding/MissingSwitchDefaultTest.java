@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class MissingSwitchDefaultTest extends AbstractRecipeTestSupport {
@@ -39,9 +38,8 @@ public class MissingSwitchDefaultTest extends AbstractRecipeTestSupport {
         final MissingSwitchDefault recipe = new MissingSwitchDefault();
         final String expectedDisplayName = "MissingSwitchDefault recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -50,9 +48,8 @@ public class MissingSwitchDefaultTest extends AbstractRecipeTestSupport {
         final String expectedDescription = "Adds a default case to switch statements "
                 + "if it is missing.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

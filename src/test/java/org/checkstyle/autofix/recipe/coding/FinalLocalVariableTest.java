@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class FinalLocalVariableTest extends AbstractRecipeTestSupport {
@@ -36,9 +35,8 @@ public class FinalLocalVariableTest extends AbstractRecipeTestSupport {
         final String expectedDisplayName =
                 "FinalLocalVariable recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -48,9 +46,8 @@ public class FinalLocalVariableTest extends AbstractRecipeTestSupport {
         final String expectedDescription =
                 "Adds 'final' modifier to local variables that never have their values changed.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Override

@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.design;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class FinalClassTest extends AbstractRecipeTestSupport {
@@ -39,9 +38,8 @@ public class FinalClassTest extends AbstractRecipeTestSupport {
         final FinalClass recipe = new FinalClass();
         final String expectedDisplayName = "FinalClass recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -50,9 +48,8 @@ public class FinalClassTest extends AbstractRecipeTestSupport {
         final String expectedDescription =
                 "Add 'final' modifier to classes that have only private constructors.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

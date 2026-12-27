@@ -27,9 +27,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import com.google.common.truth.Truth;
 
 public class KafkaConfigTest {
 
@@ -63,10 +62,9 @@ public class KafkaConfigTest {
         final Set<String> missingInConfig = new TreeSet<>(recipes);
         missingInConfig.removeAll(modulesInConfig);
 
-        Truth.assertWithMessage(
-            "The following recipes are missing in " + configPath + ":")
-                .that(missingInConfig)
-                .isEmpty();
+        Assertions.assertTrue(missingInConfig.isEmpty(),
+                "The following recipes are missing in " + configPath + ": "
+                        + missingInConfig);
     }
 
     @Test
