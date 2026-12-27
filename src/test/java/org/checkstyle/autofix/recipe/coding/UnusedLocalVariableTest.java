@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class UnusedLocalVariableTest extends AbstractRecipeTestSupport {
@@ -37,18 +36,16 @@ public class UnusedLocalVariableTest extends AbstractRecipeTestSupport {
     @Test
     public void checkDisplayName() {
         final UnusedLocalVariable recipe = new UnusedLocalVariable();
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo("UnusedLocalVariable recipe");
+        Assertions.assertEquals("UnusedLocalVariable recipe",
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
     public void checkDescription() {
         final UnusedLocalVariable recipe = new UnusedLocalVariable();
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo("Removes pure unused variables while keeping statements with "
-                        + "side effects unchanged to ensure maximum code safety.");
+        Assertions.assertEquals("Removes pure unused variables while keeping statements with "
+                + "side effects unchanged to ensure maximum code safety.",
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

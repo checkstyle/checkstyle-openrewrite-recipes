@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 
 public class UnnecessaryParenthesesTest extends AbstractRecipeTestSupport {
 
@@ -38,18 +37,16 @@ public class UnnecessaryParenthesesTest extends AbstractRecipeTestSupport {
         final UnnecessaryParentheses recipe = new UnnecessaryParentheses();
         final String expectedDescription =
             "Removes unnecessary parentheses at Checkstyle violation locations.";
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest
     public void checkDisplayName(ReportParser parser) {
         final UnnecessaryParentheses recipe = new UnnecessaryParentheses();
         final String expectedDisplayName = "UnnecessaryParentheses Recipe";
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

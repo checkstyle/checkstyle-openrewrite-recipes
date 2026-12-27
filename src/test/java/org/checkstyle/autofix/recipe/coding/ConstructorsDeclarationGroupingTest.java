@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class ConstructorsDeclarationGroupingTest extends AbstractRecipeTestSupport {
@@ -42,9 +41,8 @@ public class ConstructorsDeclarationGroupingTest extends AbstractRecipeTestSuppo
         final String expectedDescription =
                 "Groups all constructors together in a class.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
@@ -55,9 +53,8 @@ public class ConstructorsDeclarationGroupingTest extends AbstractRecipeTestSuppo
         final String expectedDisplayName =
                 "ConstructorsDeclarationGrouping recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

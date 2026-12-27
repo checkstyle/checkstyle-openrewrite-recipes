@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.imports;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class RedundantImportTest extends AbstractRecipeTestSupport {
@@ -41,9 +40,8 @@ public class RedundantImportTest extends AbstractRecipeTestSupport {
         final String expectedDisplayName =
                 "Remove redundant imports";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -53,9 +51,8 @@ public class RedundantImportTest extends AbstractRecipeTestSupport {
         final String expectedDescription =
                 "Remove duplicate imports, java.lang imports, and same package imports";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

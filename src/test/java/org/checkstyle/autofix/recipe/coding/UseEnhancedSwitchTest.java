@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.coding;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openrewrite.Tree;
 import org.openrewrite.java.marker.JavaVersion;
@@ -50,8 +49,8 @@ public class UseEnhancedSwitchTest extends AbstractRecipeTestSupport {
         final UseEnhancedSwitch recipe = new UseEnhancedSwitch();
         final String expectedDisplayName = "UseEnhancedSwitch recipe";
 
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName()).isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @Test
@@ -60,8 +59,8 @@ public class UseEnhancedSwitchTest extends AbstractRecipeTestSupport {
         final String expectedDescription = "Convert switch statements using "
                 + "colon syntax to enhanced switch using arrow syntax.";
 
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription()).isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @RecipeTest

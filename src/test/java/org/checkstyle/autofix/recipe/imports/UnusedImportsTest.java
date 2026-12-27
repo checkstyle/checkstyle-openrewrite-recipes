@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.imports;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class UnusedImportsTest extends AbstractRecipeTestSupport {
@@ -38,18 +37,16 @@ public class UnusedImportsTest extends AbstractRecipeTestSupport {
     public void checkDescription() {
         final UnusedImports recipe = new UnusedImports();
         final String expectedDescription = "Remove unused imports";
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
     public void checkDisplayName() {
         final UnusedImports recipe = new UnusedImports();
         final String expectedDisplayName = "UnusedImports Recipe";
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest

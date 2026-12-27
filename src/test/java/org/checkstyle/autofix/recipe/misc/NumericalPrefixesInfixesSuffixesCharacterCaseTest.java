@@ -17,11 +17,10 @@
 
 package org.checkstyle.autofix.recipe.misc;
 
-import static com.google.common.truth.Truth.assertWithMessage;
-
 import org.checkstyle.autofix.parser.ReportParser;
 import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
 import org.checkstyle.autofix.recipe.RecipeTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class NumericalPrefixesInfixesSuffixesCharacterCaseTest extends AbstractRecipeTestSupport {
@@ -40,9 +39,8 @@ public class NumericalPrefixesInfixesSuffixesCharacterCaseTest extends AbstractR
             new NumericalPrefixesInfixesSuffixesCharacterCase();
         final String expectedDescription = "Replace Uppercase numerical prefixes, infixes "
                 + "and suffixes with lowercase literals to improve readability.";
-        assertWithMessage("Invalid description")
-                .that(recipe.getDescription())
-                .isEqualTo(expectedDescription);
+        Assertions.assertEquals(expectedDescription,
+                recipe.getDescription(), "Invalid description");
     }
 
     @Test
@@ -50,9 +48,8 @@ public class NumericalPrefixesInfixesSuffixesCharacterCaseTest extends AbstractR
         final NumericalPrefixesInfixesSuffixesCharacterCase recipe =
             new NumericalPrefixesInfixesSuffixesCharacterCase();
         final String expectedDisplayName = "NumericalPrefixesInfixesSuffixesCharacterCase Recipe";
-        assertWithMessage("Invalid display name")
-                .that(recipe.getDisplayName())
-                .isEqualTo(expectedDisplayName);
+        Assertions.assertEquals(expectedDisplayName,
+                recipe.getDisplayName(), "Invalid display name");
     }
 
     @RecipeTest
