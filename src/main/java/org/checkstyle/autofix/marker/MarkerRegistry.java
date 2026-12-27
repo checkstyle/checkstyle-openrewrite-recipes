@@ -26,6 +26,7 @@ import org.checkstyle.autofix.CheckFullName;
 import org.checkstyle.autofix.marker.checks.AnnotationLocationMarker;
 import org.checkstyle.autofix.marker.checks.AnnotationOnSameLineMarker;
 import org.checkstyle.autofix.marker.checks.ArrayTrailingCommaMarker;
+import org.checkstyle.autofix.marker.checks.ArrayTypeStyleMarker;
 import org.checkstyle.autofix.marker.checks.AvoidNoArgumentSuperConstructorCallMarker;
 import org.checkstyle.autofix.marker.checks.AvoidStarImportMarker;
 import org.checkstyle.autofix.marker.checks.ConstructorsDeclarationGroupingMarker;
@@ -60,6 +61,7 @@ public final class MarkerRegistry {
     }
 
     static {
+        FACTORIES.put(CheckFullName.ARRAY_TYPE_STYLE, ArrayTypeStyleMarker::new);
         FACTORIES.put(CheckFullName.ARRAY_TRAILING_COMMA, ArrayTrailingCommaMarker::new);
         FACTORIES.put(CheckFullName.FINAL_LOCAL_VARIABLE, FinalLocalVariableMarker::new);
         FACTORIES.put(CheckFullName.AVOID_STAR_IMPORT, AvoidStarImportMarker::new);

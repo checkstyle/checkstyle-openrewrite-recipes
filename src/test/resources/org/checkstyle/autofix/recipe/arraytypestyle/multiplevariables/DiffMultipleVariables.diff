@@ -1,0 +1,24 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/multiplevariables/InputMultipleVariables.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/multiplevariables/OutputMultipleVariables.java
+@@ -9,18 +9,12 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytypestyle.multiplevariables;
+ 
+-public class InputMultipleVariables {
+-    int first[], second[];
+-    // 2 violations above:
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
++public class OutputMultipleVariables {
++    int[] first, second;
+ 
+     int[] alreadyCorrect, alsoCorrect;
+ 
+     void local() {
+-        String names[] = {"a"}, others[];
+-        // 2 violations above:
+-        //    'Array brackets at illegal position.'
+-        //    'Array brackets at illegal position.'
++        String[] names = {"a"}, others;
+     }
+ }

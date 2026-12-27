@@ -1,0 +1,29 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/simple/InputSimple.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/simple/OutputSimple.java
+@@ -9,20 +9,17 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytypestyle.simple;
+ 
+-public class InputSimple {
+-    int field[]; // violation 'Array brackets at illegal position.'
++public class OutputSimple {
++    int[] field;
+ 
+-    int initialised[] = {1, 2, 3}; // violation 'Array brackets at illegal position.'
++    int[] initialised = {1, 2, 3};
+ 
+     int[] alreadyCorrect;
+ 
+-    // violation below 'Array brackets at illegal position.'
+-    public static void main(String args[]) {
+-        // violation below 'Array brackets at illegal position.'
+-        String local[] = new String[2];
++    public static void main(String[] args) {
++        String[] local = new String[2];
+     }
+ 
+-    // violation below 'Array brackets at illegal position.'
+-    void parameter(int values[]) {
++    void parameter(int[] values) {
+     }
+ }

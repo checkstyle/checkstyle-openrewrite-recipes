@@ -22,6 +22,7 @@ import java.util.Optional;
 
 public enum CheckFullName {
 
+    ARRAY_TYPE_STYLE("com.puppycrawl.tools.checkstyle.checks.ArrayTypeStyleCheck"),
     ARRAY_TRAILING_COMMA(
         "com.puppycrawl.tools.checkstyle.checks.coding.ArrayTrailingCommaCheck"),
 

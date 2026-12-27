@@ -1,0 +1,13 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/nested/InputNested.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/nested/OutputNested.java
+@@ -9,8 +9,8 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytypestyle.nested;
+ 
+-public class InputNested {
++public class OutputNested {
+     Runnable task = () -> {
+-        int inner[] = {1}; // violation 'Array brackets at illegal position.'
++        int[] inner = {1};
+     };
+ }
