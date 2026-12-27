@@ -1,0 +1,19 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstarimport/samepackagenestedtype/InputSamePackageNestedType.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstarimport/samepackagenestedtype/OutputSamePackageNestedType.java
+@@ -9,13 +9,13 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstarimport.samepackagenestedtype;
+ 
+-import org.checkstyle.autofix.recipe.avoidstarimport.samepackagenestedtype.InputShape.*; // violation 'Using the .* form of import should be avoided'
++import org.checkstyle.autofix.recipe.avoidstarimport.samepackagenestedtype.InputShape.Circle;
+ 
+-public class InputSamePackageNestedType {
++public class OutputSamePackageNestedType {
+     Circle circle;
+ }
+ 
+-class InputShape {
++class OutputShape {
+     static class Circle {
+     }
+ }

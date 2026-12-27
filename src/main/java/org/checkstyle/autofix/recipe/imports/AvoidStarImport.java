@@ -96,11 +96,12 @@ public class AvoidStarImport extends Recipe {
         private void addImportForType(JavaType type) {
             if (type instanceof final JavaType.FullyQualified fullyQualified) {
                 final String fullyQualifiedName = fullyQualified.getFullyQualifiedName();
-                final int lastDot = fullyQualifiedName.lastIndexOf('.');
+                final String sourceName = fullyQualifiedName.replace('$', '.');
+                final int lastDot = sourceName.lastIndexOf('.');
                 if (lastDot != -1) {
-                    final String packageName = fullyQualifiedName.substring(0, lastDot);
+                    final String packageName = sourceName.substring(0, lastDot);
                     if (packagesToExpand.contains(packageName)) {
-                        maybeAddImport(fullyQualifiedName);
+                        maybeAddImport(sourceName);
                     }
                 }
             }
@@ -118,7 +119,7 @@ public class AvoidStarImport extends Recipe {
                     .filter(type -> type.hasFlags(Flag.Static))
                     .map(JavaType.Method::getDeclaringType)
                     .map(JavaType.FullyQualified::getFullyQualifiedName)
-                    .filter(packagesToExpand::contains)
+                    .filter(ownerFqn -> packagesToExpand.contains(ownerFqn.replace('$', '.')))
                     .ifPresent(ownerFqn -> maybeAddImport(ownerFqn, method.getSimpleName(), false));
         }
 
@@ -127,7 +128,7 @@ public class AvoidStarImport extends Recipe {
             if (fieldType != null && fieldType.hasFlags(Flag.Static)
                     && fieldType.getOwner() instanceof final JavaType.FullyQualified fqOwner) {
                 final String ownerFqn = fqOwner.getFullyQualifiedName();
-                if (packagesToExpand.contains(ownerFqn)) {
+                if (packagesToExpand.contains(ownerFqn.replace('$', '.'))) {
                     maybeAddImport(ownerFqn, identifier.getSimpleName(), false);
                 }
             }
