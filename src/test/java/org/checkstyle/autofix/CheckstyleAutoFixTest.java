@@ -64,12 +64,15 @@ class CheckstyleAutoFixTest {
         Files.writeString(propsPath, "my.severity=warning");
 
         final Path configPath = tempDir.resolve("checkstyle.xml");
-        final String configXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                + "<!DOCTYPE module PUBLIC \"-//Checkstyle//DTD Checkstyle Configuration 1.3//EN\" "
-                + "\"https://checkstyle.org/dtds/configuration_1_3.dtd\">\n"
-                + "<module name=\"Checker\">\n"
-                + "  <property name=\"severity\" value=\"${my.severity}\"/>\n"
-                + "</module>";
+        final String configXml =
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" \
+                "https://checkstyle.org/dtds/configuration_1_3.dtd">
+                <module name="Checker">
+                  <property name="severity" value="${my.severity}"/>
+                </module>\
+                """;
         Files.writeString(configPath, configXml);
 
         final String reportPath = "src/test/resources/org/checkstyle/autofix/parser/"
