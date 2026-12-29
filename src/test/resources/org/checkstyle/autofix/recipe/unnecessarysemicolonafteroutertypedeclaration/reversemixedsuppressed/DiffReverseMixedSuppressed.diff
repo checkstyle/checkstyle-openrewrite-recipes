@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/reversemixedsuppressed/InputReverseMixedSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/reversemixedsuppressed/OutputReverseMixedSuppressed.java
+@@ -16,6 +16,6 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.reversemixedsuppressed;
+ 
+-public class InputReverseMixedSuppressed {}; /* keep */ // violation 'Unnecessary semicolon'
++public class OutputReverseMixedSuppressed {} /* keep */
+ 
+-class InputSecondReverseMixedSuppressed {};
++class OutputSecondReverseMixedSuppressed {};

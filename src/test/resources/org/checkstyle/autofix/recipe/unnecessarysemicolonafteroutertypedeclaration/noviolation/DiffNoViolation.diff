@@ -1,0 +1,8 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/noviolation/InputNoViolation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/noviolation/OutputNoViolation.java
+@@ -8,4 +8,4 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.noviolation;
+ 
+-public class InputNoViolation {}
++public class OutputNoViolation {}

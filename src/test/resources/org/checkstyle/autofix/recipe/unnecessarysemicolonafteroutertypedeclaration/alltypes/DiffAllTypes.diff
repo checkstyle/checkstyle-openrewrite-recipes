@@ -1,0 +1,20 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/alltypes/InputAllTypes.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/alltypes/OutputAllTypes.java
+@@ -8,12 +8,12 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.alltypes;
+ 
+-public class InputAllTypes {}; /* keep */ // violation 'Unnecessary semicolon'
++public class OutputAllTypes {} /* keep */
+ 
+-interface InputSecondInterface {}; /* keep */ // violation 'Unnecessary semicolon'
++interface OutputSecondInterface {} /* keep */
+ 
+-enum InputSecondEnum {}; /* keep */ // violation 'Unnecessary semicolon'
++enum OutputSecondEnum {} /* keep */
+ 
+-@interface InputSecondAnnotation {}; /* keep */ // violation 'Unnecessary semicolon'
++@interface OutputSecondAnnotation {} /* keep */
+ 
+-record InputSecondRecord() {}; /* keep */ // violation 'Unnecessary semicolon'
++record OutputSecondRecord() {} /* keep */

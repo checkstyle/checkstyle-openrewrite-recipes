@@ -54,6 +54,7 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.marker.Marker;
 import org.openrewrite.test.RewriteTest;
 import org.openrewrite.test.SourceSpecs;
+import org.openrewrite.test.TypeValidation;
 
 import com.puppycrawl.tools.checkstyle.AbstractXmlTestSupport;
 import com.puppycrawl.tools.checkstyle.Checker;
@@ -69,6 +70,10 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
         implements RewriteTest {
 
     protected abstract String getSubpackage();
+
+    protected boolean allowNonWhitespaceInWhitespace() {
+        return false;
+    }
 
     @Override
     public String getPackageLocation() {
@@ -284,7 +289,13 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
                                     Recipe... recipes) {
 
         rewriteRun(
-                spec -> spec.recipes(recipes).afterRecipe(this::validateRecipeRun),
+            spec -> {
+                spec.recipes(recipes)
+                    .typeValidationOptions(TypeValidation.all()
+                        .allowNonWhitespaceInWhitespace(
+                            allowNonWhitespaceInWhitespace()))
+                    .afterRecipe(this::validateRecipeRun);
+            },
                 sources.toArray(SourceSpecs[]::new));
     }
 
