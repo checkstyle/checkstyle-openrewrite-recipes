@@ -18,7 +18,6 @@
 package org.checkstyle.autofix.recipe.coding;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import org.checkstyle.autofix.marker.checks.FinalLocalVariableMarker;
@@ -110,26 +109,36 @@ public class FinalLocalVariable extends Recipe {
 
         private void handleMultiVariableDeclaration(J.VariableDeclarations varDecl,
                                                        List<Statement> newStatements) {
-            final List<J.VariableDeclarations.NamedVariable> violationsList = new ArrayList<>();
-            final List<J.VariableDeclarations.NamedVariable> nonViolations = new ArrayList<>();
-
-            for (J.VariableDeclarations.NamedVariable variable : varDecl.getVariables()) {
-                if (isViolationMarked(variable)) {
-                    violationsList.add(variable.withPrefix(Space.SINGLE_SPACE));
-                }
-                else {
-                    nonViolations.add(variable);
-                }
-            }
-            if (violationsList.size() == varDecl.getVariables().size()) {
-                newStatements.add(addFinalModifier(varDecl));
+            final boolean hasViolation = varDecl.getVariables().stream()
+                    .anyMatch(this::isViolationMarked);
+            if (!hasViolation) {
+                newStatements.add(varDecl);
             }
             else {
-                newStatements.add(varDecl.withVariables(nonViolations));
-                for (J.VariableDeclarations.NamedVariable variable : violationsList) {
-                    newStatements.add(addFinalModifier(varDecl
-                            .withVariables(Collections.singletonList(variable))));
+                List<J.VariableDeclarations.NamedVariable> group = new ArrayList<>();
+                boolean groupMarked = isViolationMarked(varDecl.getVariables().get(0));
+                for (J.VariableDeclarations.NamedVariable variable : varDecl.getVariables()) {
+                    final boolean marked = isViolationMarked(variable);
+                    if (marked != groupMarked) {
+                        addGroup(varDecl, group, groupMarked, newStatements);
+                        group = new ArrayList<>();
+                        groupMarked = marked;
+                    }
+                    group.add(variable.withPrefix(Space.SINGLE_SPACE));
                 }
+                addGroup(varDecl, group, groupMarked, newStatements);
+            }
+        }
+
+        private void addGroup(J.VariableDeclarations varDecl,
+                              List<J.VariableDeclarations.NamedVariable> group,
+                              boolean marked, List<Statement> newStatements) {
+            final J.VariableDeclarations declaration = varDecl.withVariables(group);
+            if (marked) {
+                newStatements.add(addFinalModifier(declaration));
+            }
+            else {
+                newStatements.add(declaration);
             }
         }
 

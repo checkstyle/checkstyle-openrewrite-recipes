@@ -16,9 +16,9 @@ public class OutputMultipleVariable {
 
         final String name = "John", city = "NYC";
 
-        double tax = 0.08;
-
         final double price = 19.99;
+
+        double tax = 0.08;
 
         tax = 50;
         System.out.println("Sum: " + (x + y + z));
