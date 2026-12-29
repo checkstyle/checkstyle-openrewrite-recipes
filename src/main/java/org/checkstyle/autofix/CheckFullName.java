@@ -55,6 +55,7 @@ public enum CheckFullName {
     EMPTY_FOR_INITIALIZER_PAD(
         "com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyForInitializerPadCheck"),
     UNUSED_IMPORT("com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"),
+    EQUALS_AVOID_NULL("com.puppycrawl.tools.checkstyle.checks.coding.EqualsAvoidNullCheck"),
     MISSING_SWITCH_DEFAULT(
         "com.puppycrawl.tools.checkstyle.checks.coding.MissingSwitchDefaultCheck"),
     UNNECESSARY_PARENTHESES(

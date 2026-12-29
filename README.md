@@ -129,7 +129,7 @@ This table tracks the auto-fix support status of OpenRewrite recipes for each Ch
 | 🔵     | [`DeclarationOrder`](https://checkstyle.sourceforge.io/checks/coding/declarationorder.html#DeclarationOrder)               |                |
 | 🔵     | [`DefaultComesLast`](https://checkstyle.sourceforge.io/checks/coding/defaultcomeslast.html#DefaultComesLast)               |                |
 | 🟢     | [`EmptyStatement`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/coding/EmptyStatement.java)                     |                |
-| 🔵     | [`EqualsAvoidNull`](https://checkstyle.sourceforge.io/checks/coding/equalsavoidnull.html#EqualsAvoidNull)                 |                |
+| 🟢     | [`EqualsAvoidNull`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/coding/EqualsAvoidNull.java) |                |
 | 🔴     | [`EqualsHashCode`](https://checkstyle.sourceforge.io/checks/coding/equalshashcode.html#EqualsHashCode)                     | Implement proper equals/hashCode pair |
 | 🔴     | [`ExceptionThrowShouldUseContext`](https://checkstyle.org/checks/coding/exceptionthrowshouldusecontext.html#ExceptionThrowShouldUseContext) | Requires adding contextual exception message |
 | 🔵     | [`ExplicitInitialization`](https://checkstyle.sourceforge.io/checks/coding/explicitinitialization.html#ExplicitInitialization) |                |

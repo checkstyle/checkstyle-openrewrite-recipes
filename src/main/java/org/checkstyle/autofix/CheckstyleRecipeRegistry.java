@@ -38,6 +38,7 @@ import org.checkstyle.autofix.recipe.coding.ArrayTrailingComma;
 import org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall;
 import org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping;
 import org.checkstyle.autofix.recipe.coding.EmptyStatement;
+import org.checkstyle.autofix.recipe.coding.EqualsAvoidNull;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
@@ -73,6 +74,7 @@ public final class CheckstyleRecipeRegistry {
         RECIPE_MAP.put(CheckFullName.AVOID_NO_ARGUMENT_SUPER_CONSTRUCTOR_CALL,
                 AvoidNoArgumentSuperConstructorCall::new);
         RECIPE_MAP.put(CheckFullName.USE_ENHANCED_SWITCH, UseEnhancedSwitch::new);
+        RECIPE_MAP.put(CheckFullName.EQUALS_AVOID_NULL, EqualsAvoidNull::new);
         RECIPE_MAP.put(CheckFullName.ARRAY_TRAILING_COMMA, ArrayTrailingComma::new);
         RECIPE_MAP.put(CheckFullName.ANNOTATION_ON_SAME_LINE, AnnotationOnSameLine::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_IMPORT, UnusedImports::new);
