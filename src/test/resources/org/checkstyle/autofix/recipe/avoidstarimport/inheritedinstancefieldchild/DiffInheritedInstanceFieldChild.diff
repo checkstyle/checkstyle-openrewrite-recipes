@@ -6,13 +6,13 @@
  
 -import java.util.*; // violation 'Using the .* form of import should be avoided'
 -import org.checkstyle.autofix.recipe.avoidstarimport.inheritedinstancefieldparent.*; // violation 'Using the .* form of import should be avoided'
-+import org.checkstyle.autofix.recipe.avoidstarimport.inheritedinstancefieldparent.InputInheritedInstanceFieldParent;
++import org.checkstyle.autofix.recipe.avoidstarimport.inheritedinstancefieldparent.OutputInheritedInstanceFieldParent;
  
 -public class InputInheritedInstanceFieldChild extends InputInheritedInstanceFieldParent {
 +import java.util.ArrayList;
 +import java.util.List;
 +
-+public class OutputInheritedInstanceFieldChild extends InputInheritedInstanceFieldParent {
++public class OutputInheritedInstanceFieldChild extends OutputInheritedInstanceFieldParent {
      private final List<String> values = new ArrayList<>();
  
      int size() {
