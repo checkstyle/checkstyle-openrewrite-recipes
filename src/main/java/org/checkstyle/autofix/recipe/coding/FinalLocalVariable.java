@@ -109,25 +109,18 @@ public class FinalLocalVariable extends Recipe {
 
         private void handleMultiVariableDeclaration(J.VariableDeclarations varDecl,
                                                        List<Statement> newStatements) {
-            final boolean hasViolation = varDecl.getVariables().stream()
-                    .anyMatch(this::isViolationMarked);
-            if (!hasViolation) {
-                newStatements.add(varDecl);
-            }
-            else {
-                List<J.VariableDeclarations.NamedVariable> group = new ArrayList<>();
-                boolean groupMarked = isViolationMarked(varDecl.getVariables().get(0));
-                for (J.VariableDeclarations.NamedVariable variable : varDecl.getVariables()) {
-                    final boolean marked = isViolationMarked(variable);
-                    if (marked != groupMarked) {
-                        addGroup(varDecl, group, groupMarked, newStatements);
-                        group = new ArrayList<>();
-                        groupMarked = marked;
-                    }
-                    group.add(variable.withPrefix(Space.SINGLE_SPACE));
+            List<J.VariableDeclarations.NamedVariable> group = new ArrayList<>();
+            boolean groupMarked = isViolationMarked(varDecl.getVariables().get(0));
+            for (J.VariableDeclarations.NamedVariable variable : varDecl.getVariables()) {
+                final boolean marked = isViolationMarked(variable);
+                if (marked != groupMarked) {
+                    addGroup(varDecl, group, groupMarked, newStatements);
+                    group = new ArrayList<>();
+                    groupMarked = marked;
                 }
-                addGroup(varDecl, group, groupMarked, newStatements);
+                group.add(variable.withPrefix(Space.SINGLE_SPACE));
             }
+            addGroup(varDecl, group, groupMarked, newStatements);
         }
 
         private void addGroup(J.VariableDeclarations varDecl,
