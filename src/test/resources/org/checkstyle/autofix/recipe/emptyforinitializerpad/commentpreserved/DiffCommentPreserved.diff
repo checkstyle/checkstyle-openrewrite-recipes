@@ -1,0 +1,14 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/emptyforinitializerpad/commentpreserved/InputCommentPreserved.java
++++ src/test/resources/org/checkstyle/autofix/recipe/emptyforinitializerpad/commentpreserved/OutputCommentPreserved.java
+@@ -9,9 +9,9 @@
+ */
+ package org.checkstyle.autofix.recipe.emptyforinitializerpad.commentpreserved;
+ 
+-public class InputCommentPreserved {
++public class OutputCommentPreserved {
+     public void test() {
+-        for ( /* keep */ ; true; ) { // violation "';' is preceded with whitespace."
++        for (/* keep */; true; ) {
+         }
+     }
+ }
