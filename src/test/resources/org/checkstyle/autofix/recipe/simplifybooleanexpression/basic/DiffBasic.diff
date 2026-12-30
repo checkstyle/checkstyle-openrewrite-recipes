@@ -1,0 +1,19 @@
+--- a/src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanexpression/basic/InputBasic.java
++++ b/src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanexpression/basic/OutputBasic.java
+@@ -11,11 +11,11 @@
+ public class InputBasic {
+ 
+     public void test(boolean flag) {
+-        boolean a = flag == true;
+-        boolean b = flag != false;
+-        boolean c = flag == false;
+-        boolean d = !true;
+-        boolean e = !false;
++        boolean a = flag;
++        boolean b = flag;
++        boolean c = !flag;
++        boolean d = false;
++        boolean e = true;
+     }
+ 
+ }

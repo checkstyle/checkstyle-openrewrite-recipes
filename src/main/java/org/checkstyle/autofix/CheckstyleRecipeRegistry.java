@@ -38,6 +38,7 @@ import org.checkstyle.autofix.recipe.coding.ArrayTrailingComma;
 import org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall;
 import org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping;
 import org.checkstyle.autofix.recipe.coding.EmptyStatement;
+import org.checkstyle.autofix.recipe.coding.SimplifyBooleanExpression;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
@@ -81,6 +82,7 @@ public final class CheckstyleRecipeRegistry {
         RECIPE_MAP.put(CheckFullName.FINAL_LOCAL_VARIABLE, FinalLocalVariable::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_LOCAL_VARIABLE, UnusedLocalVariable::new);
         RECIPE_MAP.put(CheckFullName.EMPTY_STATEMENT, EmptyStatement::new);
+        RECIPE_MAP.put(CheckFullName.SIMPLIFY_BOOLEAN_EXPRESSION, SimplifyBooleanExpression::new);
         RECIPE_MAP.put(CheckFullName.HEX_LITERAL_CASE, HexLiteralCase::new);
         RECIPE_MAP.put(CheckFullName.NUMERICAL_PREFIXES_INF_SUF_CASE,
             NumericalPrefixesInfixesSuffixesCharacterCase::new);
