@@ -1,0 +1,12 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/nestedtype/InputNestedType.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/nestedtype/OutputNestedType.java
+@@ -8,6 +8,6 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.nestedtype;
+ 
+-public class InputNestedType {
+-    static class InputInner {};
+-}; /* keep */ // violation 'Unnecessary semicolon'
++public class OutputNestedType {
++    static class OutputInner {};
++} /* keep */

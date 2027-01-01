@@ -41,6 +41,7 @@ import org.checkstyle.autofix.recipe.coding.EmptyStatement;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
+import org.checkstyle.autofix.recipe.coding.UnnecessarySemicolonAfterOuterTypeDeclaration;
 import org.checkstyle.autofix.recipe.coding.UnusedLocalVariable;
 import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
 import org.checkstyle.autofix.recipe.design.FinalClass;
@@ -98,6 +99,8 @@ public final class CheckstyleRecipeRegistry {
             EmptyForIteratorPad::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
             JavadocLeadingAsteriskAlign::new);
+        RECIPE_MAP.put(CheckFullName.UNNECESSARY_SEMICOLON_AFTER_OUTER_TYPE_DECLARATION,
+            UnnecessarySemicolonAfterOuterTypeDeclaration::new);
     }
 
     private CheckstyleRecipeRegistry() {

@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/mixedsuppressed/InputMixedSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/mixedsuppressed/OutputMixedSuppressed.java
+@@ -16,6 +16,6 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.mixedsuppressed;
+ 
+-public class InputMixedSuppressed {};
++public class OutputMixedSuppressed {};
+ 
+-class InputSecondMixedSuppressed {}; /* keep */ // violation 'Unnecessary semicolon'
++class OutputSecondMixedSuppressed {} /* keep */

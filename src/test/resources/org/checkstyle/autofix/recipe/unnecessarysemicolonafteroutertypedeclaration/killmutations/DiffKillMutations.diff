@@ -1,0 +1,21 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/killmutations/InputKillMutations.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/killmutations/OutputKillMutations.java
+@@ -24,12 +24,12 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.killmutations;
+ 
+-public class InputKillMutations {};
++public class OutputKillMutations {};
+ 
+-class InputSecondKillMutations {}
+-; /* keep */ // violation 'Unnecessary semicolon'
++class OutputSecondKillMutations {}
++ /* keep */
+ 
+-class InputThirdKillMutations {};
++class OutputThirdKillMutations {};
+ 
+-class InputFourthKillMutations {}
+-; /* keep */ // violation 'Unnecessary semicolon'
++class OutputFourthKillMutations {}
++ /* keep */

@@ -1,0 +1,10 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/simplesemicolon/InputSimpleSemicolon.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/simplesemicolon/OutputSimpleSemicolon.java
+@@ -8,6 +8,6 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.simplesemicolon;
+ 
+-public class InputSimpleSemicolon {}; /* keep */ // violation 'Unnecessary semicolon'
++public class OutputSimpleSemicolon {} /* keep */
+ 
+ // end of file

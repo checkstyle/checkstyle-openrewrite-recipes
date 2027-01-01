@@ -1,0 +1,8 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/commentpreserved/InputCommentPreserved.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/commentpreserved/OutputCommentPreserved.java
+@@ -8,4 +8,4 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.commentpreserved;
+ 
+-public class InputCommentPreserved {}; /* keep this comment */ // violation 'Unnecessary semicolon'
++public class OutputCommentPreserved {} /* keep this comment */

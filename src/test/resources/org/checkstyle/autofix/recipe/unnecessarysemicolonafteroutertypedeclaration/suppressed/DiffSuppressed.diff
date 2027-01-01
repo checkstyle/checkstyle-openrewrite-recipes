@@ -1,0 +1,8 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/suppressed/InputSuppressed.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonafteroutertypedeclaration/suppressed/OutputSuppressed.java
+@@ -16,4 +16,4 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarysemicolonafteroutertypedeclaration.suppressed;
+ 
+-public class InputSuppressed {};
++public class OutputSuppressed {};
