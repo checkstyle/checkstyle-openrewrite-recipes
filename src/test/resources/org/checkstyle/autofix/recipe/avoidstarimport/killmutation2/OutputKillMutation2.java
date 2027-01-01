@@ -9,15 +9,15 @@
 
 package org.checkstyle.autofix.recipe.avoidstarimport.killmutation2;
 
-import org.checkstyle.autofix.recipe.avoidstarimport.killmutation2supportclass.InputKillMutation2SupportClass;
+import org.checkstyle.autofix.recipe.avoidstarimport.killmutation2supportclass.OutputKillMutation2SupportClass;
 
-import static org.checkstyle.autofix.recipe.avoidstarimport.killmutation2supportclass.InputKillMutation2SupportClass.STATIC_CONSTANT;
+import static org.checkstyle.autofix.recipe.avoidstarimport.killmutation2supportclass.OutputKillMutation2SupportClass.STATIC_CONSTANT;
 
 public class OutputKillMutation2 {
 
     int value = STATIC_CONSTANT;
 
-    InputKillMutation2SupportClass obj;
+    OutputKillMutation2SupportClass obj;
 
     int instanceValue() {
         return obj.instanceField;

@@ -26,7 +26,7 @@ import static java.io.File.listRoots;
 import static javax.swing.WindowConstants.*;
 import static java.io.File.createTempFile;
 import static java.io.File.pathSeparator;
-import static org.checkstyle.autofix.recipe.redundantimport.complexcase.InputComplexCase.myStaticMethod;
+import static org.checkstyle.autofix.recipe.redundantimport.complexcase.OutputComplexCase.myStaticMethod;
 
 import java.awt.Component;
 import java.awt.Graphics2D;
