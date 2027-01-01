@@ -1,0 +1,70 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonintrywithresources/defaultoption/InputDefaultOption.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarysemicolonintrywithresources/defaultoption/OutputDefaultOption.java
+@@ -13,31 +13,31 @@
+ import java.io.Reader;
+ import java.io.StringReader;
+ 
+-public class InputDefaultOption {
++public class OutputDefaultOption {
+ 
+     void oneResource() throws IOException {
+-        try (Reader first = new StringReader("a");) { // violation 'Unnecessary semicolon'
++        try (Reader first = new StringReader("a")) {
+             first.read();
+         }
+     }
+ 
+     void severalResources() throws IOException {
+         try (Reader first = new StringReader("a");
+-             Reader second = new StringReader("b");) { // violation 'Unnecessary semicolon'
++             Reader second = new StringReader("b")) {
+             first.read();
+             second.read();
+         }
+     }
+ 
+     void existingVariable(Reader first) throws IOException {
+-        try (first;) { // violation 'Unnecessary semicolon'
++        try (first) {
+             first.read();
+         }
+     }
+ 
+     void nestedInBody() throws IOException {
+         try (Reader first = new StringReader("a")) {
+-            try (Reader second = new StringReader("b");) { // violation 'Unnecessary semicolon'
++            try (Reader second = new StringReader("b")) {
+                 second.read();
+             }
+             first.read();
+@@ -46,7 +46,7 @@
+ 
+     void nestedInResource() throws IOException {
+         try (Closeable first = () -> {
+-            try (Reader second = new StringReader("b");) { // violation 'Unnecessary semicolon'
++            try (Reader second = new StringReader("b")) {
+                 second.read();
+             }
+         }) {
+@@ -55,7 +55,7 @@
+     }
+ 
+     void withCatchAndFinally() {
+-        try (Reader first = new StringReader("a");) { // violation 'Unnecessary semicolon'
++        try (Reader first = new StringReader("a")) {
+             first.read();
+         }
+         catch (IOException exception) {
+@@ -67,10 +67,10 @@
+     }
+ 
+     void commentsAreKept() throws IOException {
+-        try (Reader first = new StringReader("a"); /* after */) { // violation 'Unnecessary semicolon'
++        try (Reader first = new StringReader("a") /* after */) {
+             first.read();
+         }
+-        try (Reader first = new StringReader("a") /* before */;) { // violation 'Unnecessary semicolon'
++        try (Reader first = new StringReader("a") /* before */) {
+             first.read();
+         }
+     }
