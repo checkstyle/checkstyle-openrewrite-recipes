@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/defaulttrywithresources/InputDefaultTryWithResources.java
++++ src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/defaulttrywithresources/OutputDefaultTryWithResources.java
+@@ -11,7 +11,7 @@
+ import java.io.ByteArrayInputStream;
+ import java.io.InputStream;
+ 
+-public class InputDefaultTryWithResources {
++public class OutputDefaultTryWithResources {
+ 
+     void test() throws Exception {
+         try (InputStream in1 = new ByteArrayInputStream(new byte[0]); InputStream in2 = new ByteArrayInputStream(new byte[0])) {

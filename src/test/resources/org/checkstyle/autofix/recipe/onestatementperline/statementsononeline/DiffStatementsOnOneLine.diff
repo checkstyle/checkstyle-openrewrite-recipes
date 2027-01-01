@@ -1,0 +1,32 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/statementsononeline/InputStatementsOnOneLine.java
++++ src/test/resources/org/checkstyle/autofix/recipe/onestatementperline/statementsononeline/OutputStatementsOnOneLine.java
+@@ -8,20 +8,25 @@
+ 
+ package org.checkstyle.autofix.recipe.onestatementperline.statementsononeline;
+ 
+-public class InputStatementsOnOneLine {
++public class OutputStatementsOnOneLine {
+ 
+     void declarations() {
+-        int first = 1; int second = 2; // violation 'Only one statement per line allowed.'
++        int first = 1;
++        int second = 2;
+     }
+ 
+     void commentSuffix() {
+-        int first = 1; int second = 2; // violation 'Only one statement per line allowed.'
++        int first = 1;
++        int second = 2;
+         // The next statement already starts on a new line.
+         int third = 3;
+     }
+ 
+     void nestedBlock() {
+-        if (true) { int first = 1; int second = 2; } // violation 'Only one statement per line allowed.'
++        if (true) {
++            int first = 1;
++            int second = 2;
++        }
+     }
+ 
+     void loopHeader() {

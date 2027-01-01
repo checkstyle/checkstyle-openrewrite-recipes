@@ -48,5 +48,8 @@
         <module name="UnnecessaryParentheses"/>
         <module name="UpperEll"/>
         <module name="UseEnhancedSwitch"/>
+        <module name="OneStatementPerLine">
+            <property name="treatTryResourcesAsStatement" value="true"/>
+        </module>
     </module>
 </module>
