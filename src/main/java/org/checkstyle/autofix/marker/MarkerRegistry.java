@@ -44,6 +44,7 @@ import org.checkstyle.autofix.marker.checks.NewlineAtEndOfFileMarker;
 import org.checkstyle.autofix.marker.checks.NoWhitespaceAfterMarker;
 import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesCharacterCaseMarker;
 import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
+import org.checkstyle.autofix.marker.checks.TypecastParenPadMarker;
 import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
 import org.checkstyle.autofix.marker.checks.UnusedImportsMarker;
 import org.checkstyle.autofix.marker.checks.UnusedLocalVariableMarker;
@@ -72,6 +73,7 @@ public final class MarkerRegistry {
         FACTORIES.put(CheckFullName.HEADER, HeaderMarker::new);
         FACTORIES.put(CheckFullName.NEWLINE_AT_END_OF_FILE, NewlineAtEndOfFileMarker::new);
         FACTORIES.put(CheckFullName.NO_WHITESPACE_AFTER, NoWhitespaceAfterMarker::new);
+        FACTORIES.put(CheckFullName.TYPECAST_PAREN_PAD, TypecastParenPadMarker::new);
         FACTORIES.put(CheckFullName.UPPER_ELL, UpperEllMarker::new);
         FACTORIES.put(CheckFullName.HEX_LITERAL_CASE, HexLiteralCaseMarker::new);
         FACTORIES.put(

@@ -386,7 +386,7 @@ This table tracks the auto-fix support status of OpenRewrite recipes for each Ch
 | 🔵     | [`SeparatorWrap`](https://checkstyle.sourceforge.io/checks/whitespace/separatorwrap.html#SeparatorWrap)                   |                |
 | 🔵     | [`SingleSpaceSeparator`](https://checkstyle.sourceforge.io/checks/whitespace/singlespaceseparator.html#SingleSpaceSeparator) |                |
 | 🔵     | [`TypeBodyPadding`](https://checkstyle.sourceforge.io/checks/whitespace/typebodypadding.html#TypeBodyPadding)                 |                |
-| 🔵     | [`TypecastParenPad`](https://checkstyle.sourceforge.io/checks/whitespace/typecastparenpad.html#TypecastParenPad)         |                |
+| 🟢     | [`TypecastParenPad`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/whitespace/TypecastParenPad.java) |                |
 | 🔵     | [`WhitespaceAfter`](https://checkstyle.sourceforge.io/checks/whitespace/whitespaceafter.html#WhitespaceAfter)             |                |
 | 🔵     | [`WhitespaceAround`](https://checkstyle.sourceforge.io/checks/whitespace/whitespacearound.html#WhitespaceAround)           |                |
 | 🔵     | [`WhitespaceBeforeEmptyBody`](https://checkstyle.sourceforge.io/checks/whitespace/whitespacebeforeemptybody.html#WhitespaceBeforeEmptyBody)                 |                |

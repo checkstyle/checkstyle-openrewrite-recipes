@@ -35,6 +35,7 @@
         </module>
         <module name="NumericalPrefixesInfixesSuffixesCharacterCase"/>
         <module name="RedundantImport"/>
+        <module name="TypecastParenPad"/>
         <module name="UnusedImports"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>
