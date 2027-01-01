@@ -57,6 +57,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
 
     static {
 
+        TARGET_TYPES.put(CheckFullName.ARRAY_TYPE_STYLE, J.VariableDeclarations.class);
         TARGET_TYPES.put(CheckFullName.AVOID_NO_ARGUMENT_SUPER_CONSTRUCTOR_CALL,
                 J.MethodInvocation.class);
         TARGET_TYPES.put(CheckFullName.HEADER, J.CompilationUnit.class);

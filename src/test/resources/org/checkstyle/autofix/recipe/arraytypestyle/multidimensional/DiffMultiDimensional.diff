@@ -1,0 +1,33 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/multidimensional/InputMultiDimensional.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/multidimensional/OutputMultiDimensional.java
+@@ -9,25 +9,15 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytypestyle.multidimensional;
+ 
+-public class InputMultiDimensional {
+-    int matrix[][];
+-    // 2 violations above:
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
++public class OutputMultiDimensional {
++    int[][] matrix;
+ 
+-    int[] mixed[]; // violation 'Array brackets at illegal position.'
++    int[][] mixed;
+ 
+-    String cube[][][] = new String[1][2][3];
+-    // 3 violations above:
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
++    String[][][] cube = new String[1][2][3];
+ 
+     int[][] alreadyCorrect;
+ 
+-    void parameter(int grid[][]) {
+-        // 2 violations above:
+-        //    'Array brackets at illegal position.'
+-        //    'Array brackets at illegal position.'
++    void parameter(int[][] grid) {
+     }
+ }

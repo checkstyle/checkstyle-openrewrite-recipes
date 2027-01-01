@@ -35,6 +35,7 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [JavadocLeadingAsteriskAlign](recipes/javadoc/JavadocLeadingAsteriskAlign.md) - Fixes Checkstyle JavadocLeadingAsteriskAlign violations by aligning leading asterisks in Javadoc comments.
 
 ### Miscellaneous
+- [ArrayTypeStyle](recipes/misc/ArrayTypeStyle.md) - Moves array brackets from the variable name to its type.
 - [HexLiteralCase](recipes/misc/HexLiteralCase.md) - Replaces lowercase hexadecimal letters (`a-f`) with uppercase letters (`A-F`).
 - [NewlineAtEndOfFile](recipes/misc/NewlineAtEndOfFile.md) - Ensures that files end with a trailing newline.
 - [NumericalPrefixesInfixesSuffixesCharacterCase](recipes/misc/NumericalPrefixesInfixesSuffixesCharacterCase.md) - Replaces uppercase numerical prefixes, infixes, and suffixes with lowercase characters.

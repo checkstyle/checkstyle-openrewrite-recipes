@@ -16,6 +16,7 @@
         <module name="AnnotationOnSameLine"/>
         <module name="AvoidNoArgumentSuperConstructorCall"/>
         <module name="ArrayTrailingComma"/>
+        <module name="ArrayTypeStyle"/>
         <module name="AvoidStarImport"/>
         <module name="ConstructorsDeclarationGrouping"/>
         <module name="EmptyForIteratorPad"/>

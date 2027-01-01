@@ -277,7 +277,7 @@ This table tracks the auto-fix support status of OpenRewrite recipes for each Ch
 
 | Status | Check                                                                                                          | Coverage Notes |
 |--------|----------------------------------------------------------------------------------------------------------------|----------------|
-| 🔵     | [`ArrayTypeStyle`](https://checkstyle.sourceforge.io/checks/misc/arraytypestyle.html#ArrayTypeStyle)         |                |
+| 🟢     | [`ArrayTypeStyle`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/misc/ArrayTypeStyle.java)         |                |
 | 🔴     | [`AvoidEscapedUnicodeCharacters`](https://checkstyle.sourceforge.io/checks/misc/avoidescapedunicodecharacters.html#AvoidEscapedUnicodeCharacters) | Need to determine appropriate replacements |
 | 🔵     | [`ClassHeaderWrapOpenjdk`](https://checkstyle.org/checks/misc/classheaderwrapopenjdk.html#ClassHeaderWrapOpenjdk) | |
 | 🔵     | [`CommentsIndentation`](https://checkstyle.sourceforge.io/checks/misc/commentsindentation.html#CommentsIndentation) |                |

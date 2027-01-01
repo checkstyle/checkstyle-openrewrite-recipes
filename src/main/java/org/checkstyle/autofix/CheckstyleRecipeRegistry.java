@@ -49,6 +49,7 @@ import org.checkstyle.autofix.recipe.imports.AvoidStarImport;
 import org.checkstyle.autofix.recipe.imports.RedundantImport;
 import org.checkstyle.autofix.recipe.imports.UnusedImports;
 import org.checkstyle.autofix.recipe.javadoc.JavadocLeadingAsteriskAlign;
+import org.checkstyle.autofix.recipe.misc.ArrayTypeStyle;
 import org.checkstyle.autofix.recipe.misc.HexLiteralCase;
 import org.checkstyle.autofix.recipe.misc.NewlineAtEndOfFile;
 import org.checkstyle.autofix.recipe.misc.NumericalPrefixesInfixesSuffixesCharacterCase;
@@ -74,6 +75,7 @@ public final class CheckstyleRecipeRegistry {
                 AvoidNoArgumentSuperConstructorCall::new);
         RECIPE_MAP.put(CheckFullName.USE_ENHANCED_SWITCH, UseEnhancedSwitch::new);
         RECIPE_MAP.put(CheckFullName.ARRAY_TRAILING_COMMA, ArrayTrailingComma::new);
+        RECIPE_MAP.put(CheckFullName.ARRAY_TYPE_STYLE, ArrayTypeStyle::new);
         RECIPE_MAP.put(CheckFullName.ANNOTATION_ON_SAME_LINE, AnnotationOnSameLine::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_IMPORT, UnusedImports::new);
         RECIPE_MAP.put(CheckFullName.FINAL_CLASS, FinalClass::new);

@@ -669,6 +669,7 @@
                                 <param>org.checkstyle.autofix.recipe.misc.NumericalPrefixesInfixesSuffixesCharacterCase*</param>
                                 <param>org.checkstyle.autofix.recipe.imports.RedundantImport*</param>
                                 <param>org.checkstyle.autofix.recipe.misc.UpperEll*</param>
+                                <param>org.checkstyle.autofix.recipe.misc.ArrayTypeStyle*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationOnSameLine*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping*</param>
@@ -684,6 +685,7 @@
                                 <param>org.checkstyle.autofix.recipe.misc.NumericalPrefixesInfixesSuffixesCharacterCaseTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.RedundantImportTest</param>
                                 <param>org.checkstyle.autofix.recipe.misc.UpperEllTest</param>
+                                <param>org.checkstyle.autofix.recipe.misc.ArrayTypeStyleTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UseEnhancedSwitchTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationOnSameLineTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariableTest</param>

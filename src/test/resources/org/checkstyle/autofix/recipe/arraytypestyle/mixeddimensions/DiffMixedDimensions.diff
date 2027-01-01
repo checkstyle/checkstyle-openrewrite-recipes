@@ -1,0 +1,30 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/mixeddimensions/InputMixedDimensions.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytypestyle/mixeddimensions/OutputMixedDimensions.java
+@@ -9,20 +9,19 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytypestyle.mixeddimensions;
+ 
+-public class InputMixedDimensions {
++public class OutputMixedDimensions {
+     // Stays above the first declaration only.
+-    private int scores[], table[][];
+-    // 3 violations above:
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
+-    //    'Array brackets at illegal position.'
++    private int[] scores;
++    private int[][] table;
+ 
+-    int count,values[]; // violation 'Array brackets at illegal position.'
++    int count;
++    int[] values;
+ 
+     private int[] alreadyCorrect;
+ 
+     void local() {
+-        String name = "a", names[] = {"b"}; // violation 'Array brackets at illegal position.'
++        String name = "a";
++        String[] names = {"b"};
+         name = names[0];
+     }
+ }
