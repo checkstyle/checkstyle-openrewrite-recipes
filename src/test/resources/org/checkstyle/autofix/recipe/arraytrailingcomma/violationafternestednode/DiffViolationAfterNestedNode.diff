@@ -1,0 +1,40 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/arraytrailingcomma/violationafternestednode/InputViolationAfterNestedNode.java
++++ src/test/resources/org/checkstyle/autofix/recipe/arraytrailingcomma/violationafternestednode/OutputViolationAfterNestedNode.java
+@@ -8,7 +8,7 @@
+ 
+ package org.checkstyle.autofix.recipe.arraytrailingcomma.violationafternestednode;
+ 
+-public class InputViolationAfterNestedNode {
++public class OutputViolationAfterNestedNode {
+ 
+     int[] values = {
+         1,
+@@ -17,24 +17,24 @@
+ 
+     int[] sameLine = {
+         1,
+-        values[0] + 1 // violation 'Array should contain trailing comma.'
++        values[0] + 1,
+     };
+ 
+     int[] noSpace = {
+         1,
+-        values[0]+1 // violation 'Array should contain trailing comma.'
++        values[0]+1,
+     };
+ 
+     int[] nestedCall = {
+         1,
+-        sum(1, 2) + 3 // violation 'Array should contain trailing comma.'
++        sum(1, 2) + 3,
+     };
+ 
+     int[] previousLine = {
+         1,
+         sum(1,
+             2)
+-            + 3 // violation 'Array should contain trailing comma.'
++            + 3,
+     };
+ 
+     int sum(int first, int second) {

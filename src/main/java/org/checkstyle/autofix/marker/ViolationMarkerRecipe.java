@@ -238,12 +238,27 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
         }
 
         private boolean encloses(Range range, CheckstyleViolation violation) {
+            return startsBeforeOrAt(range, violation) && endsAfter(range, violation);
+        }
+
+        private boolean startsBeforeOrAt(Range range, CheckstyleViolation violation) {
             final boolean result;
             if (range.startLine() == violation.getLine()) {
                 result = range.startCol() <= violation.getColumn();
             }
             else {
                 result = range.startLine() < violation.getLine();
+            }
+            return result;
+        }
+
+        private boolean endsAfter(Range range, CheckstyleViolation violation) {
+            final boolean result;
+            if (range.endLine() == violation.getLine()) {
+                result = range.endCol() > violation.getColumn();
+            }
+            else {
+                result = range.endLine() > violation.getLine();
             }
             return result;
         }
@@ -257,10 +272,6 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
         private final Map<UUID, Tree> treeNodes;
         private int line;
         private int column;
-        // Index in out where last append(String) ended. The printer may also write
-        // to out directly (bypassing this override), so anything past this offset is
-        // output we haven't yet counted into line/column.
-        private int lastAppendEnd;
 
         BoundingBoxCapture(TreeVisitor<?, PrintOutputCapture<TreeVisitor<?, ?>>> printer,
                            Map<UUID, Range> nodeRanges,
@@ -271,6 +282,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
             this.parentMap = parentMap;
             this.treeNodes = treeNodes;
             this.line = 1;
+            this.column = 1;
         }
 
         private void advance(String segment) {
@@ -287,8 +299,11 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
 
         @Override
         public PrintOutputCapture<TreeVisitor<?, ?>> append(String text) {
-            advance(out.substring(lastAppendEnd));
-            lastAppendEnd = out.length();
+            final int startLine = line;
+            final int startColumn = column;
+            final int startOffset = out.length();
+            super.append(text);
+            advance(out.substring(startOffset));
 
             final Cursor currentCursor = getContext().getCursor();
             Tree node = null;
@@ -296,8 +311,10 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                 final Object obj = iterator.next();
                 if (obj instanceof final Tree nextNode) {
                     final UUID nextId = nextNode.getId();
-                    nodeRanges.putIfAbsent(nextId,
-                            new Range(line, column, 0, 0));
+                    final Range start = nodeRanges.getOrDefault(nextId,
+                            new Range(startLine, startColumn, startLine, startColumn));
+                    nodeRanges.put(nextId, new Range(start.startLine(), start.startCol(),
+                            line, getEndColumn(nextNode)));
                     treeNodes.putIfAbsent(nextId, nextNode);
                     if (node != null) {
                         parentMap.putIfAbsent(node.getId(), nextId);
@@ -306,8 +323,21 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                 }
             }
 
-            super.append(text);
             return this;
+        }
+
+        @Override
+        public PrintOutputCapture<TreeVisitor<?, ?>> append(char symbol) {
+            return append(String.valueOf(symbol));
+        }
+
+        private int getEndColumn(Tree node) {
+            int result = column;
+            if (node instanceof J.Empty) {
+                // semicolon of an empty statement is printed by its parent
+                result++;
+            }
+            return result;
         }
 
     }
