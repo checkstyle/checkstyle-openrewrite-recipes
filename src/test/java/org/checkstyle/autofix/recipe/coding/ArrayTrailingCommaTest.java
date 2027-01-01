@@ -76,4 +76,9 @@ public class ArrayTrailingCommaTest extends AbstractRecipeTestSupport {
         verify(parser, "DifferentLineArrayTrailingComma");
     }
 
+    @RecipeTest
+    void violationAfterNestedNode(ReportParser parser) throws Exception {
+        verify(parser, "ViolationAfterNestedNode");
+    }
+
 }
