@@ -85,52 +85,34 @@ public class JavadocLeadingAsteriskAlign extends Recipe {
         }
 
         @Override
-        public J.CompilationUnit visitCompilationUnit(
-                J.CompilationUnit compUnit, ExecutionContext executionContext) {
-            final boolean hasMarker = compUnit.getMarkers()
+        public Space visitSpace(
+                Space space, Space.Location loc, ExecutionContext executionContext) {
+            final boolean hasMarker = getCursor().firstEnclosingOrThrow(J.class).getMarkers()
                     .findFirst(JavadocLeadingAsteriskAlignMarker.class).isPresent();
 
-            final J.CompilationUnit result;
+            final Space result;
             if (hasMarker) {
-                result = super.visitCompilationUnit(compUnit, executionContext);
+                result = alignJavadocComments(space);
             }
             else {
-                result = compUnit;
+                result = space;
             }
             return result;
         }
 
-        @Override
-        public Space visitSpace(
-                Space space, Space.Location loc, ExecutionContext executionContext) {
-            return alignJavadocComments(space);
-        }
-
         private Space alignJavadocComments(Space space) {
-            boolean changed = false;
             final List<Comment> comments = space.getComments();
             final List<Comment> newComments = new ArrayList<>();
+            final Comment checkedJavadoc = comments.stream()
+                    .filter(comment -> isJavadoc(comment.printComment(getCursor())))
+                    .reduce((first, second) -> second)
+                    .orElse(null);
 
             String prevIndent = extractIndent(space.getWhitespace());
 
             for (Comment comment : comments) {
-                final String commentText = comment.printComment(getCursor());
-                if (isJavadoc(commentText)) {
-                    final String aligned = alignComment(commentText, prevIndent);
-                    if (!aligned.equals(commentText)) {
-                        final String innerText = extractInnerText(aligned);
-                        final Comment updatedComment = new TextComment(
-                                true,
-                                innerText,
-                                comment.getSuffix(),
-                                comment.getMarkers()
-                        );
-                        newComments.add(updatedComment);
-                        changed = true;
-                    }
-                    else {
-                        newComments.add(comment);
-                    }
+                if (comment == checkedJavadoc) {
+                    newComments.add(realign(comment, prevIndent));
                 }
                 else {
                     newComments.add(comment);
@@ -139,13 +121,25 @@ public class JavadocLeadingAsteriskAlign extends Recipe {
             }
 
             final Space result;
-            if (changed) {
-                result = space.withComments(newComments);
-            }
-            else {
+            if (newComments.equals(comments)) {
                 result = space;
             }
+            else {
+                result = space.withComments(newComments);
+            }
             return result;
+        }
+
+        private Comment realign(Comment comment, String prevIndent) {
+            final String commentText = comment.printComment(getCursor());
+            final String aligned = alignComment(commentText, prevIndent);
+
+            return new TextComment(
+                    true,
+                    extractInnerText(aligned),
+                    comment.getSuffix(),
+                    comment.getMarkers()
+            );
         }
 
         private static boolean isJavadoc(String commentText) {
