@@ -44,6 +44,7 @@ import org.checkstyle.autofix.marker.checks.NewlineAtEndOfFileMarker;
 import org.checkstyle.autofix.marker.checks.NoWhitespaceAfterMarker;
 import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesCharacterCaseMarker;
 import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
+import org.checkstyle.autofix.marker.checks.SimplifyBooleanReturnMarker;
 import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
 import org.checkstyle.autofix.marker.checks.UnusedImportsMarker;
 import org.checkstyle.autofix.marker.checks.UnusedLocalVariableMarker;
@@ -87,6 +88,7 @@ public final class MarkerRegistry {
                 ConstructorsDeclarationGroupingMarker::new);
         FACTORIES.put(CheckFullName.MISSING_SWITCH_DEFAULT, MissingSwitchDefaultMarker::new);
         FACTORIES.put(CheckFullName.UNUSED_IMPORT, UnusedImportsMarker::new);
+        FACTORIES.put(CheckFullName.SIMPLIFY_BOOLEAN_RETURN, SimplifyBooleanReturnMarker::new);
         FACTORIES.put(CheckFullName.UNNECESSARY_PARENTHESES, UnnecessaryParenthesesMarker::new);
         FACTORIES.put(
                 CheckFullName.AVOID_NO_ARGUMENT_SUPER_CONSTRUCTOR_CALL,

@@ -1,0 +1,92 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/simple/InputSimple.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/simple/OutputSimple.java
+@@ -15,80 +15,40 @@
+ 
+ import java.util.function.Predicate;
+ 
+-public class InputSimple {
++public class OutputSimple {
+ 
+-    // violation 2 lines below 'Conditional logic can be removed.'
+     private final Predicate<String> lambda = text -> {
+-        if (text.isEmpty()) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        return text.isEmpty();
+     };
+ 
+     public boolean withBraces(int age) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (age >= 18) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        return age >= 18;
+     }
+ 
+     public boolean withoutBraces(boolean first, boolean second) {
+         // comment above the statement is kept
+-        // violation below 'Conditional logic can be removed.'
+-        if (first && second)
+-            return true;
+-        else
+-            return false;
++        return first && second;
+     }
+ 
+     public boolean multiLineCondition(boolean first, boolean second) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (first // comment inside the condition is kept
+-                || second) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        return first // comment inside the condition is kept
++                || second;
+     }
+ 
+     public boolean commentMarkerInString(String link) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (link.startsWith("http://")) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        return link.startsWith("http://");
+     }
+ 
+     public boolean elseIf(int age) {
+         if (age < 0) {
+             throw new IllegalArgumentException();
+-            // violation 2 lines below 'Conditional logic can be removed.'
+         }
+-        else if (age >= 18) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        else return age >= 18;
+     }
+ 
+     public boolean nested(boolean first, boolean second) {
+         if (first) {
+-            // violation below 'Conditional logic can be removed.'
+-            if (second) {
+-                return true;
+-            }
+-            else {
+-                return false;
+-            }
++            return second;
+         }
+         else {
+             return false;
