@@ -1,0 +1,34 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/comments/InputComments.java
++++ src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/comments/OutputComments.java
+@@ -8,26 +8,22 @@
+ 
+ package org.checkstyle.autofix.recipe.noarraytrailingcomma.comments;
+ 
+-public class InputComments {
++public class OutputComments {
+ 
+-    // violation below 'Array should not contain trailing comma.'
+-    int[] before = {1, 2 /* before */,};
++    int[] before = {1, 2 /* before */};
+ 
+-    // violation below 'Array should not contain trailing comma.'
+-    int[] after = {1, 2, /* after */ };
++    int[] after = {1, 2 /* after */ };
+ 
+-    // violation below 'Array should not contain trailing comma.'
+-    int[] both = {1, 2 /* before */, /* after */ };
++    int[] both = {1, 2 /* before */ /* after */ };
+ 
+     int[] ownLine = {
+         1,
+-        2, // violation 'Array should not contain trailing comma.'
++        2
+         // own line
+     };
+ 
+     int[] lineCommentBefore = {
+         1,
+         2 // before
+-        , // violation 'Array should not contain trailing comma.'
+     };
+ }

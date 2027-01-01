@@ -1,0 +1,36 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/simplearrays/InputSimpleArrays.java
++++ src/test/resources/org/checkstyle/autofix/recipe/noarraytrailingcomma/simplearrays/OutputSimpleArrays.java
+@@ -8,25 +8,25 @@
+ 
+ package org.checkstyle.autofix.recipe.noarraytrailingcomma.simplearrays;
+ 
+-public class InputSimpleArrays {
++public class OutputSimpleArrays {
+ 
+     int[] multiLine = new int[] {
+         1,
+         2,
+-        3, // violation 'Array should not contain trailing comma.'
++        3
+     };
+ 
+-    int[] singleLine = {1, 2, 3,}; // violation 'Array should not contain trailing comma.'
++    int[] singleLine = {1, 2, 3};
+ 
+-    int[] spaceAfterComma = {1, 2, 3, }; // violation 'Array should not contain trailing comma.'
++    int[] spaceAfterComma = {1, 2, 3 };
+ 
+-    int[] spaceBeforeComma = {1, 2, 3 ,}; // violation 'Array should not contain trailing comma.'
++    int[] spaceBeforeComma = {1, 2, 3};
+ 
+-    int[] oneElement = new int[] {1,}; // violation 'Array should not contain trailing comma.'
++    int[] oneElement = new int[] {1};
+ 
+-    int[] sum = {1, 2 + 3,}; // violation 'Array should not contain trailing comma.'
++    int[] sum = {1, 2 + 3};
+ 
+-    int[] call = {max(1, 2), max(3, 4),}; // violation 'Array should not contain trailing comma.'
++    int[] call = {max(1, 2), max(3, 4)};
+ 
+     int[] empty = {};
+ 

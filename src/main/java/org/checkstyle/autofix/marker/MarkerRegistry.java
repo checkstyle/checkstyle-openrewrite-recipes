@@ -41,6 +41,7 @@ import org.checkstyle.autofix.marker.checks.MissingDeprecatedMarker;
 import org.checkstyle.autofix.marker.checks.MissingOverrideMarker;
 import org.checkstyle.autofix.marker.checks.MissingSwitchDefaultMarker;
 import org.checkstyle.autofix.marker.checks.NewlineAtEndOfFileMarker;
+import org.checkstyle.autofix.marker.checks.NoArrayTrailingCommaMarker;
 import org.checkstyle.autofix.marker.checks.NoWhitespaceAfterMarker;
 import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesCharacterCaseMarker;
 import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
@@ -94,6 +95,7 @@ public final class MarkerRegistry {
         FACTORIES.put(
                 CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN,
                 JavadocLeadingAsteriskAlignMarker::new);
+        FACTORIES.put(CheckFullName.NO_ARRAY_TRAILING_COMMA, NoArrayTrailingCommaMarker::new);
     }
 
     public static CheckstyleViolationMarker create(UUID id, CheckstyleViolation violation) {
