@@ -29,6 +29,7 @@
         </module>
         <module name="EmptyForIteratorPad"/>
         <module name="EmptyStatement"/>
+        <module name="EqualsAvoidNull"/>
         <module name="FinalClass"/>
         <module name="FinalLocalVariable"/>
         <module name="HexLiteralCase"/>

@@ -75,6 +75,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                 J.MethodDeclaration.class);
         TARGET_TYPES.put(CheckFullName.UNNECESSARY_PARENTHESES, J.Parentheses.class);
         TARGET_TYPES.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN, J.CompilationUnit.class);
+        TARGET_TYPES.put(CheckFullName.EQUALS_AVOID_NULL, J.MethodInvocation.class);
     }
 
     private final List<CheckstyleViolation> violations;

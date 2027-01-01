@@ -578,6 +578,7 @@
                         <configuration>
                             <targetClasses>
                                 <param>org.checkstyle.autofix.recipe.coding.EmptyStatement*</param>
+                                <param>org.checkstyle.autofix.recipe.coding.EqualsAvoidNull*</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPad</param>
                                 <param>org.checkstyle.autofix.recipe.design.FinalClass*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.FinalLocalVariable*</param>
@@ -593,6 +594,7 @@
                             </targetClasses>
                             <targetTests>
                                 <param>org.checkstyle.autofix.recipe.coding.EmptyStatementTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.EqualsAvoidNullTest</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForIteratorPadTest</param>
                                 <param>org.checkstyle.autofix.recipe.design.FinalClassTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.FinalLocalVariableTest</param>

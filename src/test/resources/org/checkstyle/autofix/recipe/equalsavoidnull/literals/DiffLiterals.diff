@@ -1,0 +1,22 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/equalsavoidnull/literals/InputLiterals.java
++++ src/test/resources/org/checkstyle/autofix/recipe/equalsavoidnull/literals/OutputLiterals.java
+@@ -9,14 +9,14 @@
+ 
+ package org.checkstyle.autofix.recipe.equalsavoidnull.literals;
+ 
+-public class InputLiterals {
++public class OutputLiterals {
+     static final String ADMIN = "admin";
+ 
+     void run(String name, String alias, Object other) {
+-        boolean a = name.equals("admin"); // violation 'left side of an equals comparison'
+-        boolean b = !name.equals("admin"); // violation 'left side of an equals comparison'
+-        boolean c = name.equalsIgnoreCase("admin"); // violation 'left side of an equalsIgnoreCase'
+-        boolean d = name.equals(alias + "Connector"); // violation 'left side of an equals'
++        boolean a = "admin".equals(name);
++        boolean b = !"admin".equals(name);
++        boolean c = "admin".equalsIgnoreCase(name);
++        boolean d = (alias + "Connector").equals(name);
+         boolean e = "admin".equals(name);
+         boolean f = name.equals(ADMIN);
+         boolean g = name.equals(alias);
