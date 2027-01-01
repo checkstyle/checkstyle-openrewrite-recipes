@@ -17,13 +17,14 @@
 
 package org.checkstyle.autofix.recipe.whitespace;
 
-import java.util.Collections;
+import java.util.List;
 
 import org.checkstyle.autofix.marker.checks.EmptyForInitializerPadMarker;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Recipe;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.JavaIsoVisitor;
+import org.openrewrite.java.tree.Comment;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.Space;
 import org.openrewrite.marker.Markers;
@@ -71,16 +72,26 @@ public class EmptyForInitializerPad extends Recipe {
             if (hasViolation) {
                 final J.Empty fixedEmpty;
                 if (empty.getPrefix().getWhitespace().isEmpty()) {
-                    fixedEmpty = empty.withPrefix(Space.build(SPACE, Collections.emptyList()));
+                    fixedEmpty = empty.withPrefix(Space.build(SPACE,
+                            empty.getPrefix().getComments()));
                 }
                 else {
-                    fixedEmpty = empty.withPrefix(Space.EMPTY);
+                    fixedEmpty = empty.withPrefix(Space.build("", trimCommentSuffixes(empty)));
                 }
 
                 result = fixedEmpty.withMarkers(Markers.EMPTY);
             }
 
             return result;
+        }
+
+        private List<Comment> trimCommentSuffixes(J.Empty empty) {
+            return empty.getPrefix().getComments().stream()
+                    .map(comment -> {
+                        return (Comment) comment
+                                .withSuffix(comment.getSuffix().stripTrailing());
+                    })
+                    .toList();
         }
 
     }

@@ -70,6 +70,11 @@ public class EmptyForInitializerPadTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void commentPreserved(ReportParser parser) throws Exception {
+        verify(parser, "CommentPreserved");
+    }
+
+    @RecipeTest
     void noViolation(ReportParser parser) throws Exception {
         verify(parser, "NoViolation");
     }
