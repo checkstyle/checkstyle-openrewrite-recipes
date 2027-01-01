@@ -40,6 +40,9 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [NumericalPrefixesInfixesSuffixesCharacterCase](recipes/misc/NumericalPrefixesInfixesSuffixesCharacterCase.md) - Replaces uppercase numerical prefixes, infixes, and suffixes with lowercase characters.
 - [UpperEll](recipes/misc/UpperEll.md) - Replaces lowercase 'l' suffix in long literals with uppercase 'L'.
 
+### Modifier
+- [RedundantModifier](recipes/modifier/RedundantModifier.md) - Removes modifiers that have no effect.
+
 ### Whitespace
 - [EmptyForInitializerPad](recipes/whitespace/EmptyForInitializerPad.md) - Fixes padding around empty for-loop initializers.
 - [EmptyForIteratorPad](recipes/whitespace/EmptyForIteratorPad.md) - Fixes padding around empty for-loop iterators.

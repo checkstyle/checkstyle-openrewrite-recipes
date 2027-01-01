@@ -1,0 +1,66 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/interfacemembers/InputInterfaceMembers.java
++++ src/test/resources/org/checkstyle/autofix/recipe/redundantmodifier/interfacemembers/OutputInterfaceMembers.java
+@@ -8,52 +8,39 @@
+ 
+ package org.checkstyle.autofix.recipe.redundantmodifier.interfacemembers;
+ 
+-public interface InputInterfaceMembers {
++public interface OutputInterfaceMembers {
+ 
+-    public static final int SIDES = 4;
+-    // 3 violations above:
+-    //   'Redundant 'public' modifier.'
+-    //   'Redundant 'static' modifier.'
+-    //   'Redundant 'final' modifier.'
++    int SIDES = 4;
+ 
+     int CORNERS = 4;
+ 
+-    public abstract void draw();
+-    // 2 violations above:
+-    //   'Redundant 'public' modifier.'
+-    //   'Redundant 'abstract' modifier.'
++    void draw();
+ 
+-    abstract int size(); // violation 'Redundant 'abstract' modifier.'
++    int size();
+ 
+-    public <T> T convert(T value); // violation 'Redundant 'public' modifier.'
++    <T> T convert(T value);
+ 
+-    public default int count() { // violation 'Redundant 'public' modifier.'
++    default int count() {
+         return size();
+     }
+ 
+-    void resize(final int width, int height); // violation 'Redundant 'final' modifier.'
++    void resize(int width, int height);
+ 
+-    public static class Nested {
+-        // 2 violations above:
+-        //   'Redundant 'public' modifier.'
+-        //   'Redundant 'static' modifier.'
++    class Nested {
+         private final int value = 1;
+ 
+         public Nested() {
+         }
+     }
+ 
+-    public enum Color { // violation 'Redundant 'public' modifier.'
++    enum Color {
+         RED,
+     }
+ 
+-    abstract interface Inner { // violation 'Redundant 'abstract' modifier.'
++    interface Inner {
+     }
+ 
+     @interface Marker {
+-        public abstract String value();
+-        // 2 violations above:
+-        //   'Redundant 'public' modifier.'
+-        //   'Redundant 'abstract' modifier.'
++        String value();
+     }
+ }
