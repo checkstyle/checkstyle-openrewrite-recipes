@@ -21,6 +21,7 @@
         <module name="EmptyForIteratorPad"/>
         <module name="EmptyForInitializerPad"/>
         <module name="EmptyStatement"/>
+        <module name="SimplifyBooleanExpression"/>
         <module name="FinalClass"/>
         <module name="FinalLocalVariable"/>
         <module name="HexLiteralCase"/>
