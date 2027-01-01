@@ -34,6 +34,10 @@ class InputDoubleUnary {
         int a18 = + 1; // violation 'is followed by whitespace.'
         double d3 = - 1.0; // violation ''-' is followed by whitespace.'
         int a16 = - /* keep */ -a; // violation ''-' is followed by whitespace.'
+        int b2 = - - a; // violation ''-' is followed by whitespace.'
+        // violation above ''-' is followed by whitespace.'
+        int b3 = + + a; // violation 'is followed by whitespace.'
+        // violation above 'is followed by whitespace.'
     }
 
     public int value() {

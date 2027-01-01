@@ -1,6 +1,6 @@
 --- src/test/resources/org/checkstyle/autofix/recipe/nowhitespaceafter/doubleunary/InputDoubleUnary.java
 +++ src/test/resources/org/checkstyle/autofix/recipe/nowhitespaceafter/doubleunary/OutputDoubleUnary.java
-@@ -9,31 +9,31 @@
+@@ -9,35 +9,33 @@
  */
  package org.checkstyle.autofix.recipe.nowhitespaceafter.doubleunary;
  
@@ -30,6 +30,10 @@
 -        int a18 = + 1; // violation 'is followed by whitespace.'
 -        double d3 = - 1.0; // violation ''-' is followed by whitespace.'
 -        int a16 = - /* keep */ -a; // violation ''-' is followed by whitespace.'
+-        int b2 = - - a; // violation ''-' is followed by whitespace.'
+-        // violation above ''-' is followed by whitespace.'
+-        int b3 = + + a; // violation 'is followed by whitespace.'
+-        // violation above 'is followed by whitespace.'
 +        int a1 = -(-a);
 +        int a2 = +(+a);
 +        int a3 = -(--a);
@@ -53,6 +57,8 @@
 +        int a18 = +1;
 +        double d3 = -1.0;
 +        int a16 = -(/* keep */ -a);
++        int b2 = -(-a);
++        int b3 = +(+a);
      }
  
      public int value() {

@@ -34,6 +34,8 @@ class OutputDoubleUnary {
         int a18 = +1;
         double d3 = -1.0;
         int a16 = -(/* keep */ -a);
+        int b2 = -(-a);
+        int b3 = +(+a);
     }
 
     public int value() {
