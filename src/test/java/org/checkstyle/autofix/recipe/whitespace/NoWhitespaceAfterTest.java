@@ -73,4 +73,9 @@ public class NoWhitespaceAfterTest extends AbstractRecipeTestSupport {
         verify(parser, "LineBreaks");
     }
 
+    @RecipeTest
+    void testDoubleUnary(ReportParser parser) throws Exception {
+        verify(parser, "DoubleUnary");
+    }
+
 }

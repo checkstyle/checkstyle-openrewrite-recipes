@@ -25,13 +25,16 @@ import java.util.Objects;
 import org.checkstyle.autofix.marker.checks.NoWhitespaceAfterMarker;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Recipe;
+import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.tree.Expression;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JLeftPadded;
+import org.openrewrite.java.tree.JRightPadded;
 import org.openrewrite.java.tree.NameTree;
 import org.openrewrite.java.tree.Space;
+import org.openrewrite.marker.Markers;
 
 /**
  * Fixes Checkstyle NoWhitespaceAfter violations by removing whitespace after specific tokens.
@@ -65,11 +68,50 @@ public class NoWhitespaceAfter extends Recipe {
         public J.Unary visitUnary(J.Unary unary, ExecutionContext executionContext) {
             J.Unary unaryTree = super.visitUnary(unary, executionContext);
             if (isAtViolationLocation(unaryTree)) {
-                final Space prefix = unaryTree.getExpression().getPrefix();
-                unaryTree = unaryTree.withExpression(
-                        unaryTree.getExpression().withPrefix(stripLeadingWhitespace(prefix)));
+                final Expression expression = unaryTree.getExpression();
+                final Space prefix = expression.getPrefix();
+                if (wouldMergeOperators(unaryTree, expression)) {
+                    unaryTree = unaryTree.withExpression(parenthesize(expression, prefix));
+                }
+                else {
+                    unaryTree = unaryTree.withExpression(
+                            expression.withPrefix(stripLeadingWhitespace(prefix)));
+                }
             }
             return unaryTree;
+        }
+
+        private boolean wouldMergeOperators(J.Unary unary, Expression expression) {
+            return isSameSignUnary(unary.getOperator(), expression)
+                    || isSignedLiteral(unary.getOperator(), expression);
+        }
+
+        private boolean isSameSignUnary(J.Unary.Type operator, Expression expression) {
+            boolean sameSign = false;
+            if (expression instanceof final J.Unary inner) {
+                sameSign = operator == J.Unary.Type.Negative
+                        && (inner.getOperator() == J.Unary.Type.Negative
+                            || inner.getOperator() == J.Unary.Type.PreDecrement)
+                        || operator == J.Unary.Type.Positive
+                        && (inner.getOperator() == J.Unary.Type.Positive
+                            || inner.getOperator() == J.Unary.Type.PreIncrement);
+            }
+            return sameSign;
+        }
+
+        private boolean isSignedLiteral(J.Unary.Type operator, Expression expression) {
+            boolean signed = false;
+            if (expression instanceof final J.Literal literal) {
+                signed = operator == J.Unary.Type.Negative
+                        && literal.getValueSource().startsWith("-");
+            }
+            return signed;
+        }
+
+        private J.Parentheses<Expression> parenthesize(Expression expression, Space prefix) {
+            final Expression inner = expression.withPrefix(stripLeadingWhitespace(prefix));
+            return new J.Parentheses<>(Tree.randomId(), Space.EMPTY, Markers.EMPTY,
+                    JRightPadded.build(inner));
         }
 
         @Override
