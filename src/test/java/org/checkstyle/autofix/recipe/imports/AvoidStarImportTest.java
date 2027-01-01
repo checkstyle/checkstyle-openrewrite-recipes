@@ -104,4 +104,19 @@ public class AvoidStarImportTest extends AbstractRecipeTestSupport {
         verify(parser, "KillMutation2", "KillMutation2SupportClass");
     }
 
+    @RecipeTest
+    void nestedTypeStarImport(ReportParser parser) throws Exception {
+        verify(parser, "NestedTypeStarImport");
+    }
+
+    @RecipeTest
+    void nestedStaticStarImport(ReportParser parser) throws Exception {
+        verify(parser, "NestedStaticStarImport");
+    }
+
+    @RecipeTest
+    void samePackageNestedType(ReportParser parser) throws Exception {
+        verify(parser, "SamePackageNestedType");
+    }
+
 }

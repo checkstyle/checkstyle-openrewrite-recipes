@@ -1,0 +1,14 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstarimport/nestedtypestarimport/InputNestedTypeStarImport.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstarimport/nestedtypestarimport/OutputNestedTypeStarImport.java
+@@ -9,9 +9,9 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstarimport.nestedtypestarimport;
+ 
+-import java.util.Map.*; // violation 'Using the .* form of import should be avoided'
++import java.util.Map.Entry;
+ 
+-public class InputNestedTypeStarImport {
++public class OutputNestedTypeStarImport {
+     String key(Entry<String, String> entry) {
+         return entry.getKey();
+     }
