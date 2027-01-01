@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/cleanjavadoc/InputCleanJavadoc.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/cleanjavadoc/OutputCleanJavadoc.java
+@@ -13,7 +13,7 @@
+  *
+  * @see ConfigEntity
+  */
+-public class InputCleanJavadoc {
++public class OutputCleanJavadoc {
+ 
+     /**
+      * Configuration entity descriptor.

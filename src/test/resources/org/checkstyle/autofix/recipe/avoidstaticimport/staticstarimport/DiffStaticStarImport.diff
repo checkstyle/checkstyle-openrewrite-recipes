@@ -1,0 +1,26 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/staticstarimport/InputStaticStarImport.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/staticstarimport/OutputStaticStarImport.java
+@@ -8,18 +8,16 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.staticstarimport;
+ 
+-import static java.lang.Math.*; // violation 'Using a static member import should be avoided - java.lang.Math.*.'
+-import static java.util.Collections.*; // violation 'Using a static member import should be avoided - java.util.Collections.*.'
+-
++import java.util.Collections;
+ import java.util.List;
+ 
+-public class InputStaticStarImport {
++public class OutputStaticStarImport {
+ 
+     void compute() {
+-        final double pi = PI;
++        final double pi = Math.PI;
+         final double euler = java.lang.Math.E;
+-        final double absVal = abs(-3.0);
+-        final List<String> empty = emptyList();
++        final double absVal = Math.abs(-3.0);
++        final List<String> empty = Collections.emptyList();
+         System.out.println(pi + euler + absVal + empty.size());
+     }
+ 

@@ -1,0 +1,19 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/staticstarsubclass/InputStaticStarSubclass.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/staticstarsubclass/OutputStaticStarSubclass.java
+@@ -8,14 +8,12 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.staticstarsubclass;
+ 
+-import static org.checkstyle.autofix.recipe.avoidstaticimport.nestedsupport.InputNestedSupport.*; // violation 'Using a static member import should be avoided - org.checkstyle.autofix.recipe.avoidstaticimport.nestedsupport.InputNestedSupport.*.'
+-
+ import org.checkstyle.autofix.recipe.avoidstaticimport.nestedsupport.InputNestedSupport;
+ 
+-public class InputStaticStarSubclass extends InputNestedSupport {
++public class OutputStaticStarSubclass extends InputNestedSupport {
+ 
+     int readMembers() {
+-        return BASE_CONST + instanceField + instanceMethod();
++        return InputNestedSupport.BASE_CONST + instanceField + instanceMethod();
+     }
+ 
+ }

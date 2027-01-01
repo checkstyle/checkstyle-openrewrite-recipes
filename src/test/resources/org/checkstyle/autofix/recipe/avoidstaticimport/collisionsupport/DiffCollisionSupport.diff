@@ -1,0 +1,11 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/collisionsupport/InputCollisionSupport.java
++++ src/test/resources/org/checkstyle/autofix/recipe/avoidstaticimport/collisionsupport/OutputCollisionSupport.java
+@@ -8,7 +8,7 @@
+ 
+ package org.checkstyle.autofix.recipe.avoidstaticimport.collisionsupport;
+ 
+-public class InputCollisionSupport {
++public class OutputCollisionSupport {
+ 
+     public static class Inner {
+ 

@@ -585,6 +585,7 @@
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverride*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses*</param>
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImport*</param>
+                                <param>org.checkstyle.autofix.recipe.imports.AvoidStaticImport*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.MissingSwitchDefault*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationLocation*</param>
                                 <param>org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfter*</param>
@@ -600,6 +601,7 @@
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverrideTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnnecessaryParenthesesTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImportTest</param>
+                                <param>org.checkstyle.autofix.recipe.imports.AvoidStaticImportTest</param>
                                 <param>org.checkstyle.autofix.recipe.RecipeTest</param>
                                 <param>org.checkstyle.autofix.recipe.RemoveViolationCommentsTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.MissingSwitchDefaultTest</param>

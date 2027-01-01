@@ -28,6 +28,7 @@ public enum CheckFullName {
     AVOID_NO_ARGUMENT_SUPER_CONSTRUCTOR_CALL(
       "com.puppycrawl.tools.checkstyle.checks.coding.AvoidNoArgumentSuperConstructorCallCheck"),
     AVOID_STAR_IMPORT("com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"),
+    AVOID_STATIC_IMPORT("com.puppycrawl.tools.checkstyle.checks.imports.AvoidStaticImportCheck"),
     EMPTY_STATEMENT("com.puppycrawl.tools.checkstyle.checks.coding.EmptyStatementCheck"),
     ANNOTATION_LOCATION(
         "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationLocationCheck"),
