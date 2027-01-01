@@ -18,6 +18,7 @@
         <module name="ArrayTrailingComma"/>
         <module name="AvoidStarImport"/>
         <module name="ConstructorsDeclarationGrouping"/>
+        <module name="CustomImportOrder"/>
         <module name="EmptyForIteratorPad"/>
         <module name="EmptyForInitializerPad"/>
         <module name="EmptyStatement"/>

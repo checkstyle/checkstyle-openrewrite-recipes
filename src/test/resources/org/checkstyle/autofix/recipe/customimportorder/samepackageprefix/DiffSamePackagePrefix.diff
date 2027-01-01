@@ -1,0 +1,17 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/samepackageprefix/InputSamePackagePrefix.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/samepackageprefix/OutputSamePackagePrefix.java
+@@ -11,10 +11,11 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.samepackageprefix;
+ 
+-import java.util.List;
+-import org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper; // violation 'wrong order'
++import org.checkstyle.autofix.recipe.customimportorder.samepackage.SamePackageHelper;
+ 
+-public class InputSamePackagePrefix {
++import java.util.List;
++
++public class OutputSamePackagePrefix {
+ 
+     private List<SamePackageHelper> helpers;
+ 

@@ -1,0 +1,29 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/bestmatchandnongroup/InputBestMatchAndNonGroup.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/bestmatchandnongroup/OutputBestMatchAndNonGroup.java
+@@ -15,15 +15,18 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.bestmatchandnongroup;
+ 
+-import org.eclipse.jgit.diff.Edit;
+-import com.puppycrawl.tools.checkstyle.DefaultConfiguration; // violation 'wrong order'
+-import com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderCheck; // violation 'wrong order'
+-import com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck; // violation 'wrong order'
+-import com.puppycrawl.tools.checkstyle.api.AbstractCheck; // violation 'wrong order'
+-import org.junit.jupiter.api.Assertions; // violation 'wrong order'
+-import java.util.List; // violation 'wrong order'
++import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
++import java.util.List;
++import org.junit.jupiter.api.Assertions;
+ 
+-public class InputBestMatchAndNonGroup {
++import com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck;
++import com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderCheck;
++
++import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
++
++import org.eclipse.jgit.diff.Edit;
++
++public class OutputBestMatchAndNonGroup {
+ 
+     private List<String> list;
+     private DefaultConfiguration config;

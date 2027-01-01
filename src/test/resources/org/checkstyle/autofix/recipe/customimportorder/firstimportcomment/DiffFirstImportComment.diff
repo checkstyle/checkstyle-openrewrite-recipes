@@ -1,0 +1,17 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/customimportorder/firstimportcomment/InputFirstImportComment.java
++++ src/test/resources/org/checkstyle/autofix/recipe/customimportorder/firstimportcomment/OutputFirstImportComment.java
+@@ -11,11 +11,12 @@
+ 
+ package org.checkstyle.autofix.recipe.customimportorder.firstimportcomment;
+ 
++import static java.util.Collections.emptyList;
++
+ // Comment on original first import
+ import java.util.List;
+-import static java.util.Collections.emptyList; // violation 'wrong order'
+ 
+-public class InputFirstImportComment {
++public class OutputFirstImportComment {
+ 
+     private List<String> items = emptyList();
+ 
