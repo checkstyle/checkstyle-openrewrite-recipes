@@ -1,0 +1,31 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/requirethis/inheritedmembers/InputInheritedMembers.java
++++ src/test/resources/org/checkstyle/autofix/recipe/requirethis/inheritedmembers/OutputInheritedMembers.java
+@@ -16,7 +16,7 @@
+ 
+ import java.util.ArrayList;
+ 
+-public class InputInheritedMembers {
++public class OutputInheritedMembers {
+ 
+     static class Base {
+         static int limit = 1;
+@@ -40,9 +40,7 @@
+ 
+         class StaticMembers extends Base {
+             int sum() {
+-                // violation below 'Reference to instance variable 'limit' needs "Outer.this.".'
+                 final int first = limit;
+-                // violation below 'Method call to 'max' needs "Outer.this.".'
+                 return first + max();
+             }
+         }
+@@ -50,9 +48,7 @@
+         Object anonymous = new ArrayList<String>() {
+             Object nested = new Object() {
+                 int sum() {
+-                    // violation below 'Reference to instance variable 'modCount' needs "Outer.this.".'
+                     final int first = modCount;
+-                    // violation below 'Method call to 'size' needs "Outer.this.".'
+                     return first + size();
+                 }
+             };
