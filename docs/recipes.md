@@ -16,6 +16,7 @@ This page lists the currently available OpenRewrite recipes designed to fix Chec
 - [EmptyStatement](recipes/coding/EmptyStatement.md) - Removes empty statements (standalone semicolons) from code.
 - [FinalLocalVariable](recipes/coding/FinalLocalVariable.md) - Adds `final` modifier to local variables that are never reassigned.
 - [MissingSwitchDefault](recipes/coding/MissingSwitchDefault.md) - Ensures that switch statements contain a `default` clause.
+- [SimplifyBooleanReturn](recipes/coding/SimplifyBooleanReturn.md) - Replaces `if-else` statements that only return boolean literals with a return of the condition.
 - [UnnecessaryParentheses](recipes/coding/UnnecessaryParentheses.md) - Removes unnecessary parentheses around expressions and identifiers.
 - [UnusedLocalVariable](recipes/coding/UnusedLocalVariable.md) - Removes unused local variable declarations.
 - [UseEnhancedSwitch](recipes/coding/UseEnhancedSwitch.md) - Converts traditional colon switch statements to enhanced switch with arrow syntax.

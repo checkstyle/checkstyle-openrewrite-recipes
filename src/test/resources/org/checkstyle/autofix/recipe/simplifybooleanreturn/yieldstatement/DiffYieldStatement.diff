@@ -1,0 +1,43 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/yieldstatement/InputYieldStatement.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/yieldstatement/OutputYieldStatement.java
+@@ -9,15 +9,11 @@
+ 
+ package org.checkstyle.autofix.recipe.simplifybooleanreturn.yieldstatement;
+ 
+-public class InputYieldStatement {
++public class OutputYieldStatement {
+ 
+     private final boolean field = switch (hashCode()) {
+         case 1 -> {
+-            // violation below 'Conditional logic can be removed.'
+-            if (toString().isEmpty())
+-                yield true;
+-            else
+-                yield false;
++            yield toString().isEmpty();
+         }
+         default -> false;
+     };
+@@ -25,20 +21,10 @@
+     public boolean yieldStatement(int kind, boolean first, boolean second) {
+         return switch (kind) {
+             case 1 -> {
+-                // violation below 'Conditional logic can be removed.'
+-                if (first) {
+-                    yield true;
+-                }
+-                else {
+-                    yield false;
+-                }
++                yield first;
+             }
+             case 2 -> {
+-                // violation below 'Conditional logic can be removed.'
+-                if (first || second)
+-                    yield false;
+-                else
+-                    yield true;
++                yield !(first || second);
+             }
+             default -> false;
+         };

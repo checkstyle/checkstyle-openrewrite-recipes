@@ -1,0 +1,56 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/leftunchanged/InputLeftUnchanged.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/leftunchanged/OutputLeftUnchanged.java
+@@ -13,12 +13,11 @@
+ 
+ package org.checkstyle.autofix.recipe.simplifybooleanreturn.leftunchanged;
+ 
+-public class InputLeftUnchanged {
++public class OutputLeftUnchanged {
+ 
+     private int counter;
+ 
+     public boolean bothTrue() {
+-        // violation below 'Conditional logic can be removed.'
+         if (counter++ > 1) {
+             return true;
+         }
+@@ -28,7 +27,6 @@
+     }
+ 
+     public boolean bothFalse() {
+-        // violation below 'Conditional logic can be removed.'
+         if (counter++ > 1) {
+             return false;
+         }
+@@ -38,7 +36,6 @@
+     }
+ 
+     public boolean commentInBranch(int age) {
+-        // violation below 'Conditional logic can be removed.'
+         if (age >= 18) {
+             // adults are allowed
+             return true;
+@@ -49,7 +46,6 @@
+     }
+ 
+     public boolean commentAfterCondition(int age) {
+-        // violation below 'Conditional logic can be removed.'
+         if (age >= 18 /* adult */) {
+             return true;
+         }
+@@ -59,7 +55,6 @@
+     }
+ 
+     public boolean commentBeforeElse(int age) {
+-        // violation below 'Conditional logic can be removed.'
+         if (age >= 18) {
+             return true;
+         }
+@@ -70,7 +65,6 @@
+     }
+ 
+     public boolean loopInsteadOfBlock(int age) {
+-        // violation below 'Conditional logic can be removed.'
+         if (age >= 18)
+             do return true; while (age > 0);
+         else

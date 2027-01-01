@@ -1,0 +1,24 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/tabindentation/InputTabIndentation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/tabindentation/OutputTabIndentation.java
+@@ -15,12 +15,11 @@
+ 
+ import java.util.function.BooleanSupplier;
+ 
+-public class InputTabIndentation {
++public class OutputTabIndentation {
+ 
+ 	static class Nested {
+ 
+ 		boolean innerIfWithoutElse(boolean first, boolean second) {
+-			// violation below 'Conditional logic can be removed.'
+ 			if (run(() -> { if (first) hashCode(); return second; }))
+ 				return true;
+ 			else
+@@ -28,7 +27,6 @@
+ 		}
+ 
+ 		boolean innerIfWithEmptyBlocks(boolean first, boolean second) {
+-			// violation below 'Conditional logic can be removed.'
+ 			if (run(() -> { if (first) { } else { } return second; }))
+ 				return true;
+ 			else

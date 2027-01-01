@@ -59,6 +59,8 @@ public enum CheckFullName {
         "com.puppycrawl.tools.checkstyle.checks.coding.MissingSwitchDefaultCheck"),
     UNNECESSARY_PARENTHESES(
         "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck"),
+    SIMPLIFY_BOOLEAN_RETURN(
+        "com.puppycrawl.tools.checkstyle.checks.coding.SimplifyBooleanReturnCheck"),
     JAVADOC_LEADING_ASTERISK_ALIGN(
         "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocLeadingAsteriskAlignCheck");
 

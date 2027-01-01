@@ -1,0 +1,122 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/negation/InputNegation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/negation/OutputNegation.java
+@@ -9,108 +9,48 @@
+ 
+ package org.checkstyle.autofix.recipe.simplifybooleanreturn.negation;
+ 
+-public class InputNegation {
++public class OutputNegation {
+ 
+     private boolean field;
+ 
+     public boolean identifier(boolean first) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (first) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !first;
+     }
+ 
+     public boolean methodCall(String text) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (text.isEmpty()) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !text.isEmpty();
+     }
+ 
+     public boolean comparisonIsNotFlippedBecauseOfNaN(double value) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (value < 1) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(value < 1);
+     }
+ 
+     public boolean logicalOperator(boolean first, boolean second) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (first && second) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(first && second);
+     }
+ 
+     public boolean spacesInsideParentheses(boolean first, boolean second) {
+-        // violation below 'Conditional logic can be removed.'
+-        if ( first && second ) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(first && second);
+     }
+ 
+     public boolean instanceOf(Object value) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (value instanceof String) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(value instanceof String);
+     }
+ 
+     public boolean ternary(boolean first, boolean second, boolean third) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (first ? second : third) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(first ? second : third);
+     }
+ 
+     public boolean assignment(boolean first) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (field = first) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(field = first);
+     }
+ 
+     public boolean compoundAssignment(boolean first) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (field &= first) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(field &= first);
+     }
+ 
+     public boolean alreadyParenthesized(boolean first, boolean second) {
+-        // violation below 'Conditional logic can be removed.'
+-        if ((first || second)) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !(first || second);
+     }
+ 
+ }

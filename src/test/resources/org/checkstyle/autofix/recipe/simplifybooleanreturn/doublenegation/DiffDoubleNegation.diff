@@ -1,0 +1,54 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/doublenegation/InputDoubleNegation.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/doublenegation/OutputDoubleNegation.java
+@@ -9,46 +9,22 @@
+ 
+ package org.checkstyle.autofix.recipe.simplifybooleanreturn.doublenegation;
+ 
+-public class InputDoubleNegation {
++public class OutputDoubleNegation {
+ 
+     public boolean doubleNegation(boolean first) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (!first) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return first;
+     }
+ 
+     public boolean doubleNegationWithParentheses(boolean first, boolean second) {
+-        // violation below 'Conditional logic can be removed.'
+-        if ((!(first && second))) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return first && second;
+     }
+ 
+     public boolean negationIsKept(boolean first) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (!first) {
+-            return true;
+-        }
+-        else {
+-            return false;
+-        }
++        return !first;
+     }
+ 
+     public Boolean negatedWrapper(Boolean wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+-        if (wrapper) {
+-            return false;
+-        }
+-        else {
+-            return true;
+-        }
++        return !wrapper;
+     }
+ 
+ }

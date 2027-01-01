@@ -1,0 +1,78 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/nullablecondition/InputNullableCondition.java
++++ src/test/resources/org/checkstyle/autofix/recipe/simplifybooleanreturn/nullablecondition/OutputNullableCondition.java
+@@ -17,10 +17,9 @@
+ import java.util.Map;
+ import java.util.function.Function;
+ 
+-public class InputNullableCondition {
++public class OutputNullableCondition {
+ 
+     public Boolean nullableWrapper(Boolean wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+         if (wrapper) {
+             return true;
+         }
+@@ -30,7 +29,6 @@
+     }
+ 
+     public Boolean nullableGeneric(Map<String, Boolean> flags) {
+-        // violation below 'Conditional logic can be removed.'
+         if (flags.get("key")) {
+             return true;
+         }
+@@ -40,7 +38,6 @@
+     }
+ 
+     public Boolean nullableWrapperAfterDoubleNegation(Boolean wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+         if (!wrapper) {
+             return false;
+         }
+@@ -50,7 +47,6 @@
+     }
+ 
+     public <T extends Boolean> Boolean typeVariable(T wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+         if (wrapper)
+             return true;
+         else
+@@ -58,7 +54,6 @@
+     }
+ 
+     public Boolean wildcard(List<? extends Boolean> flags) {
+-        // violation below 'Conditional logic can be removed.'
+         if (flags.get(0))
+             return true;
+         else
+@@ -66,7 +61,6 @@
+     }
+ 
+     public Boolean genericTernary(boolean flag, Boolean wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+         if ((flag ? identity(wrapper) : true))
+             return true;
+         else
+@@ -74,7 +68,6 @@
+     }
+ 
+     public Boolean switchExpression(int kind, Boolean wrapper) {
+-        // violation below 'Conditional logic can be removed.'
+         if (switch (kind) { case 1 -> wrapper; default -> true; })
+             return true;
+         else
+@@ -83,7 +76,6 @@
+ 
+     public boolean lambdaInPrimitiveMethod(Map<String, Boolean> flags) {
+         final Function<String, Boolean> lookup = key -> {
+-            // violation below 'Conditional logic can be removed.'
+             if (flags.get(key))
+                 return true;
+             else
+@@ -95,7 +87,6 @@
+     public boolean yieldInPrimitiveMethod(int kind, Boolean wrapper) {
+         final Boolean result = switch (kind) {
+             case 1 -> {
+-                // violation below 'Conditional logic can be removed.'
+                 if (wrapper)
+                     yield true;
+                 else

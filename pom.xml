@@ -585,6 +585,7 @@
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPad*</param>
                                 <param>org.checkstyle.autofix.recipe.misc.HexLiteralCase*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverride*</param>
+                                <param>org.checkstyle.autofix.recipe.coding.SimplifyBooleanReturn*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses*</param>
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImport*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.MissingSwitchDefault*</param>
@@ -600,6 +601,7 @@
                                 <param>org.checkstyle.autofix.recipe.whitespace.EmptyForInitializerPadTest</param>
                                 <param>org.checkstyle.autofix.recipe.misc.HexLiteralCaseTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverrideTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.SimplifyBooleanReturnTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnnecessaryParenthesesTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImportTest</param>
                                 <param>org.checkstyle.autofix.recipe.RecipeTest</param>
