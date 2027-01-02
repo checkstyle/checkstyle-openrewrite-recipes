@@ -117,7 +117,7 @@ java -jar "$CHECKSTYLE_JAR" \
 echo "Verifying that each Checkstyle module produced at least one violation..."
 
 # until https://github.com/checkstyle/checkstyle-openrewrite-recipes/issues/330
-SUPPRESSED_MODULES="AvoidStarImport|EmptyStatement|RedundantImport|UpperEll|UnusedImports"
+SUPPRESSED_MODULES="AvoidStarImport|EmptyStatement|RedundantImport|StringLiteralEquality|UpperEll|UnusedImports"
 MODULES=$(grep -o '<module name="[^"]*"' "$WORK_DIR/checkstyle-config.xml" \
   | sed 's/<module name="//' | sed 's/"//' \
   | grep -vE '^(Checker|TreeWalker|BeforeExecutionExclusionFileFilter)$' \

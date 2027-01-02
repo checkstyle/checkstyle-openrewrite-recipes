@@ -1,0 +1,33 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/textblock/InputTextBlock.java
++++ src/test/resources/org/checkstyle/autofix/recipe/stringliteralequality/textblock/OutputTextBlock.java
+@@ -7,24 +7,24 @@
+ */
+ package org.checkstyle.autofix.recipe.stringliteralequality.textblock;
+ 
+-public class InputTextBlock {
++public class OutputTextBlock {
+ 
+     boolean textBlockRight(String name) {
+-        return name == """
++        return """
+                 a
+-                """; // violation 2 lines above 'Literal Strings should be compared using equals(), not '=='.'
++                """.equals(name);
+     }
+ 
+     boolean textBlockLeft(String name) {
+         return """
+                 a
+-                """ == name; // violation 'Literal Strings should be compared using equals(), not '=='.'
++                """.equals(name);
+     }
+ 
+     boolean textBlockNotEqual(String name) {
+-        return name != """
++        return !"""
+                 a
+-                """; // violation 2 lines above 'Literal Strings should be compared using equals(), not '!='.'
++                """.equals(name);
+     }
+ 
+ }
