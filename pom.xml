@@ -445,6 +445,8 @@
                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImportsTest</param>
                                 <param>org.checkstyle.autofix.recipe.misc.UpperEllTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariableTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.UnnecessaryNullCheckWithInstanceOfTest</param>
+                                <param>org.checkstyle.autofix.recipe.whitespace.NoWhitespaceAfterTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.AvoidStarImportTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingOverrideTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGroupingTest</param>
@@ -677,6 +679,7 @@
                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImports*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingDeprecated*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariable*</param>
+                                <param>org.checkstyle.autofix.recipe.coding.UnnecessaryNullCheckWithInstanceOf*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ArrayTrailingComma*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall*</param>
                                 <param>org.checkstyle.autofix.recipe.javadoc.JavadocLeadingAsteriskAlign*</param>
@@ -688,6 +691,7 @@
                                 <param>org.checkstyle.autofix.recipe.misc.UpperEllTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UseEnhancedSwitchTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationOnSameLineTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.UnnecessaryNullCheckWithInstanceOfTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariableTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGroupingTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImportsTest</param>

@@ -40,6 +40,7 @@ import org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping;
 import org.checkstyle.autofix.recipe.coding.EmptyStatement;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
+import org.checkstyle.autofix.recipe.coding.UnnecessaryNullCheckWithInstanceOf;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
 import org.checkstyle.autofix.recipe.coding.UnusedLocalVariable;
 import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
@@ -93,6 +94,8 @@ public final class CheckstyleRecipeRegistry {
         RECIPE_MAP.put(CheckFullName.NO_WHITESPACE_AFTER, NoWhitespaceAfter::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.CONSTRUCTORS_DECLARATION_GROUPING,
             ConstructorsDeclarationGrouping::new);
+        RECIPE_MAP.put(CheckFullName.UNNECESSARY_NULL_CHECK_WITH_INSTANCEOF,
+                UnnecessaryNullCheckWithInstanceOf::new);
         RECIPE_MAP.put(CheckFullName.UNNECESSARY_PARENTHESES, UnnecessaryParentheses::new);
         RECIPE_MAP_WITH_CONFIG.put(CheckFullName.EMPTY_FOR_ITERATOR_PAD,
             EmptyForIteratorPad::new);

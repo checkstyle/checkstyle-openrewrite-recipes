@@ -1,0 +1,41 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarynullcheckwithinstanceof/comments/InputComments.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarynullcheckwithinstanceof/comments/OutputComments.java
+@@ -12,31 +12,31 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarynullcheckwithinstanceof.comments;
+ 
+-public class InputComments {
++public class OutputComments {
+ 
+     boolean insideNullCheck(Object obj) {
+-        return obj /* a */ != /* b */ null && obj instanceof String; // violation 'Unnecessary nullity check'
++        return /* a */ /* b */ obj instanceof String;
+     }
+ 
+     boolean aroundOperator(Object obj) {
+-        return /* a */ obj != null /* b */ && /* c */ obj instanceof String; // violation 'Unnecessary nullity check'
++        return /* a */ /* b */ /* c */ obj instanceof String;
+     }
+ 
+     boolean beforeMiddleOperand(Object obj, boolean flag) {
+-        return flag && /* a */ obj != null && obj instanceof String; // violation 'Unnecessary nullity check'
++        return flag && /* a */ obj != null && obj instanceof String;
+     }
+ 
+     boolean beforeMiddleOperator(Object obj, boolean flag) {
+-        return flag /* a */ && obj != null && obj instanceof String; // violation 'Unnecessary nullity check'
++        return flag /* a */ && obj != null && obj instanceof String;
+     }
+ 
+     boolean afterRemovedNullCheck(Object obj, Object other, boolean flag) {
+-        return obj != null /* a */ && flag && other != null // violation 'Unnecessary nullity check'
++        return /* a */ flag && other != null
+                 && obj instanceof String;
+     }
+ 
+     boolean insideParentheses(Object obj) {
+-        return (/* a */ obj /* b */ != /* c */ null /* d */ ) && obj instanceof String; // violation 'Unnecessary nullity check'
++        return /* a */ /* b */ /* c */ /* d */ obj instanceof String;
+     }
+ 
+ }
