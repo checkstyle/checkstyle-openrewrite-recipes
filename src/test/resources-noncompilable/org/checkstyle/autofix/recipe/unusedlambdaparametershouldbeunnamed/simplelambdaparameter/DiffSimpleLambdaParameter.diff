@@ -1,0 +1,30 @@
+--- src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/InputSimpleLambdaParameter.java
++++ src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/OutputSimpleLambdaParameter.java
+@@ -12,20 +12,14 @@
+ import java.util.function.BiFunction;
+ import java.util.function.Function;
+ 
+-public class InputSimpleLambdaParameter {
++public class OutputSimpleLambdaParameter {
+ 
+     void test() {
+-        // violation below 'Unused lambda parameter 'y' should be unnamed'
+-        BiFunction<Integer, Integer, Integer> f1 = (x, y) -> x;
+-        // violation below 'Unused lambda parameter 'x' should be unnamed'
+-        Function<Integer, Integer> f2 = x -> 1;
+-        // violation below 'Unused lambda parameter 'x' should be unnamed'
+-        Function<Integer, Integer> f3 = (x) -> 1;
+-        // violation below 'Unused lambda parameter 's' should be unnamed'
+-        Function<String, Integer> f4 = (String s) -> 1;
+-        // violation below 'Unused lambda parameter 's' should be unnamed'
+-        Function<String, Integer> f5 = (final var s) -> 1;
+-        // violation below 'Unused lambda parameter 'b' should be unnamed'
+-        Function<Integer, Function<Integer, Integer>> f6 = a -> b -> a;
++        BiFunction<Integer, Integer, Integer> f1 = (x, _) -> x;
++        Function<Integer, Integer> f2 = _ -> 1;
++        Function<Integer, Integer> f3 = (_) -> 1;
++        Function<String, Integer> f4 = (String _) -> 1;
++        Function<String, Integer> f5 = (final var _) -> 1;
++        Function<Integer, Function<Integer, Integer>> f6 = a -> _ -> a;
+     }
+ }

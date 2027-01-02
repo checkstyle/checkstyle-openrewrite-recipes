@@ -71,6 +71,10 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
 
     protected abstract String getSubpackage();
 
+    protected List<Marker> getSourceMarkers() {
+        return List.of();
+    }
+
     @Override
     public String getPackageLocation() {
         return "org/checkstyle/autofix/recipe/" + getSubpackage();
@@ -131,7 +135,10 @@ public abstract class AbstractRecipeTestSupport extends AbstractXmlTestSupport
                 final String expectedAfterCode = Files.readString(Path.of(outputPath));
 
                 sources.add(java(beforeCode, expectedAfterCode,
-                        spec -> spec.path(inputPath).noTrim()));
+                        spec -> {
+                            spec.path(inputPath).noTrim()
+                                    .markers(getSourceMarkers().toArray(Marker[]::new));
+                        }));
             }
 
             testRecipeOnMultipleFiles(sources, nonCompilable, new InputClassRenamer(),

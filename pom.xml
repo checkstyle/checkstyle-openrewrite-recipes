@@ -676,6 +676,7 @@
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping*</param>
                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImports*</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.MissingDeprecated*</param>
+                                <param>org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamed*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariable*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ArrayTrailingComma*</param>
                                 <param>org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall*</param>
@@ -688,6 +689,7 @@
                                 <param>org.checkstyle.autofix.recipe.misc.UpperEllTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UseEnhancedSwitchTest</param>
                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationOnSameLineTest</param>
+                                <param>org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamedTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariableTest</param>
                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGroupingTest</param>
                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImportsTest</param>

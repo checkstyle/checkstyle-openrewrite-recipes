@@ -36,6 +36,7 @@
         <module name="NumericalPrefixesInfixesSuffixesCharacterCase"/>
         <module name="RedundantImport"/>
         <module name="UnusedImports"/>
+        <module name="UnusedLambdaParameterShouldBeUnnamed"/>
         <module name="UnusedLocalVariable"/>
         <module name="UnnecessaryParentheses"/>
         <module name="UpperEll"/>
