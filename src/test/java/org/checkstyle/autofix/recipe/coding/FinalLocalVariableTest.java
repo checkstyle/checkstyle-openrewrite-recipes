@@ -56,6 +56,11 @@ public class FinalLocalVariableTest extends AbstractRecipeTestSupport {
     }
 
     @RecipeTest
+    void dependentInitializer(ReportParser parser) throws Exception {
+        verify(parser, "DependentInitializer");
+    }
+
+    @RecipeTest
     void singleLocalTest(ReportParser parser) throws Exception {
         verify(parser, "SingleLocalTest");
     }

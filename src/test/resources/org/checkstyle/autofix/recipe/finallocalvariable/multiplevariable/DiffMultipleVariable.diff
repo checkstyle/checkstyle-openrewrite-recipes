@@ -23,9 +23,9 @@
 +        final String name = "John", city = "NYC";
  
 -        double price = 19.99, tax = 0.08;     // violation "should be declared final"
-+        double tax = 0.08;
-+
 +        final double price = 19.99;
++
++        double tax = 0.08;
  
          tax = 50;
          System.out.println("Sum: " + (x + y + z));

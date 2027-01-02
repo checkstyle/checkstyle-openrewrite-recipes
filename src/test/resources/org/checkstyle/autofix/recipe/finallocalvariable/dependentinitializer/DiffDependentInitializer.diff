@@ -1,0 +1,16 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/finallocalvariable/dependentinitializer/InputDependentInitializer.java
++++ src/test/resources/org/checkstyle/autofix/recipe/finallocalvariable/dependentinitializer/OutputDependentInitializer.java
+@@ -8,10 +8,11 @@
+ 
+ package org.checkstyle.autofix.recipe.finallocalvariable.dependentinitializer;
+ 
+-public class InputDependentInitializer {
++public class OutputDependentInitializer {
+ 
+     public void dependentInitializer() {
+-        int a = 1, b = a + 1;     // violation "should be declared final"
++        final int a = 1;
++        int b = a + 1;
+         b = 5;
+         System.out.println(a + b);
+     }
