@@ -1,0 +1,58 @@
+--- src/test/resources/org/checkstyle/autofix/recipe/unnecessarynullcheckwithinstanceof/requirednullcheck/InputRequiredNullCheck.java
++++ src/test/resources/org/checkstyle/autofix/recipe/unnecessarynullcheckwithinstanceof/requirednullcheck/OutputRequiredNullCheck.java
+@@ -12,45 +12,45 @@
+ 
+ package org.checkstyle.autofix.recipe.unnecessarynullcheckwithinstanceof.requirednullcheck;
+ 
+-public class InputRequiredNullCheck {
++public class OutputRequiredNullCheck {
+ 
+     private Object field;
+ 
+     boolean instanceofInsideOr(Object obj, boolean flag) {
+-        return obj != null && (flag || obj instanceof String); // violation 'Unnecessary nullity check'
++        return obj != null && (flag || obj instanceof String);
+     }
+ 
+     boolean unboxing(Boolean value) {
+-        return value != null && value && value instanceof Boolean; // violation 'Unnecessary nullity check'
++        return value != null && value && value instanceof Boolean;
+     }
+ 
+     boolean negatedUnboxing(Boolean value) {
+-        return value != null && !value && value instanceof Boolean; // violation 'Unnecessary nullity check'
++        return value != null && !value && value instanceof Boolean;
+     }
+ 
+     boolean unboxingInComparison(Integer value) {
+-        return value != null && 0 < value && value instanceof Integer; // violation 'Unnecessary nullity check'
++        return value != null && 0 < value && value instanceof Integer;
+     }
+ 
+     boolean unboxingInInstanceof(Object obj) {
+-        return obj != null && ((Object) obj) instanceof Integer && obj instanceof Number; // violation 'Unnecessary nullity check'
++        return obj != null && ((Object) obj) instanceof Integer && obj instanceof Number;
+     }
+ 
+     boolean variableAsArgument(Object obj) {
+-        return obj != null && check(obj) && obj instanceof String; // violation 'Unnecessary nullity check'
++        return obj != null && check(obj) && obj instanceof String;
+     }
+ 
+     boolean methodThatUsesField() {
+-        return field != null && isLong() && field instanceof String; // violation 'Unnecessary nullity check'
++        return field != null && isLong() && field instanceof String;
+     }
+ 
+     boolean sideEffect(Object obj, int count) {
+         int index = count;
+-        return obj != null && index++ > 0 && obj instanceof String; // violation 'Unnecessary nullity check'
++        return obj != null && index++ > 0 && obj instanceof String;
+     }
+ 
+     boolean nullCheckAfterCall() {
+-        return field instanceof String && isLong() && field != null; // violation 'Unnecessary nullity check'
++        return field instanceof String && isLong() && field != null;
+     }
+ 
+     boolean noViolation(Object obj, Object other) {

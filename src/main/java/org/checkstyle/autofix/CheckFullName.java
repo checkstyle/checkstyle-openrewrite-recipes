@@ -57,6 +57,9 @@ public enum CheckFullName {
     UNUSED_IMPORT("com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"),
     MISSING_SWITCH_DEFAULT(
         "com.puppycrawl.tools.checkstyle.checks.coding.MissingSwitchDefaultCheck"),
+    UNNECESSARY_NULL_CHECK_WITH_INSTANCEOF(
+        "com.puppycrawl.tools.checkstyle.checks.coding"
+            + ".UnnecessaryNullCheckWithInstanceOfCheck"),
     UNNECESSARY_PARENTHESES(
         "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck"),
     JAVADOC_LEADING_ASTERISK_ALIGN(

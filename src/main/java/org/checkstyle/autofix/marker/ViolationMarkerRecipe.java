@@ -73,6 +73,7 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
         TARGET_TYPES.put(CheckFullName.MISSING_SWITCH_DEFAULT, J.Switch.class);
         TARGET_TYPES.put(CheckFullName.CONSTRUCTORS_DECLARATION_GROUPING,
                 J.MethodDeclaration.class);
+        TARGET_TYPES.put(CheckFullName.UNNECESSARY_NULL_CHECK_WITH_INSTANCEOF, J.Binary.class);
         TARGET_TYPES.put(CheckFullName.UNNECESSARY_PARENTHESES, J.Parentheses.class);
         TARGET_TYPES.put(CheckFullName.JAVADOC_LEADING_ASTERISK_ALIGN, J.CompilationUnit.class);
     }
@@ -196,6 +197,8 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                     .thenComparingInt(Range::startCol)
                     .reversed();
             final Comparator<Map.Entry<UUID, Range>> cmp = Map.Entry.comparingByValue(rangeCmp);
+            final boolean hasTargetType =
+                    TARGET_TYPES.containsKey(violation.getSource().checkName());
 
             return nodeRanges.entrySet().stream()
                     .filter(entry -> {
@@ -208,9 +211,35 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
                         }
                         return matches;
                     })
-                    .min(cmp)
+                    .reduce((first, second) -> selectNode(first, second, cmp, hasTargetType))
                     .map(Map.Entry::getKey)
                     .orElse(null);
+        }
+
+        /**
+         * Selects the node that starts later. Nodes are in printing order, so the second one
+         * never starts before the first one, and if both start at the same position, it is
+         * inside the first one. The inner node is needed to find the closest parent of the
+         * target type.
+         *
+         * @param first the node that was printed first
+         * @param second the node that was printed second
+         * @param cmp the comparator that puts the later start first
+         * @param preferInner whether to select the inner node if the positions are the same
+         * @return the selected node
+         */
+        private Map.Entry<UUID, Range> selectNode(Map.Entry<UUID, Range> first,
+                                                  Map.Entry<UUID, Range> second,
+                                                  Comparator<Map.Entry<UUID, Range>> cmp,
+                                                  boolean preferInner) {
+            final Map.Entry<UUID, Range> result;
+            if (preferInner || cmp.compare(first, second) > 0) {
+                result = second;
+            }
+            else {
+                result = first;
+            }
+            return result;
         }
 
         private boolean startsBeforeOrAtLine(Range range, CheckstyleViolation violation) {
