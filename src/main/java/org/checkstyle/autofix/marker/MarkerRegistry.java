@@ -46,6 +46,7 @@ import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesChar
 import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
 import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
 import org.checkstyle.autofix.marker.checks.UnusedImportsMarker;
+import org.checkstyle.autofix.marker.checks.UnusedLambdaParameterShouldBeUnnamedMarker;
 import org.checkstyle.autofix.marker.checks.UnusedLocalVariableMarker;
 import org.checkstyle.autofix.marker.checks.UpperEllMarker;
 import org.checkstyle.autofix.marker.checks.UseEnhancedSwitchMarker;
@@ -86,6 +87,8 @@ public final class MarkerRegistry {
                 CheckFullName.CONSTRUCTORS_DECLARATION_GROUPING,
                 ConstructorsDeclarationGroupingMarker::new);
         FACTORIES.put(CheckFullName.MISSING_SWITCH_DEFAULT, MissingSwitchDefaultMarker::new);
+        FACTORIES.put(CheckFullName.UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED,
+                UnusedLambdaParameterShouldBeUnnamedMarker::new);
         FACTORIES.put(CheckFullName.UNUSED_IMPORT, UnusedImportsMarker::new);
         FACTORIES.put(CheckFullName.UNNECESSARY_PARENTHESES, UnnecessaryParenthesesMarker::new);
         FACTORIES.put(

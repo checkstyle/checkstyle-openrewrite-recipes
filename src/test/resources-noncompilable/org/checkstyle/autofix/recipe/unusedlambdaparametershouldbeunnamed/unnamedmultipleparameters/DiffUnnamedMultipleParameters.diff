@@ -1,0 +1,69 @@
+--- src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/unnamedmultipleparameters/InputUnnamedMultipleParameters.java
++++ src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/unnamedmultipleparameters/OutputUnnamedMultipleParameters.java
+@@ -11,48 +11,34 @@
+ 
+ import java.util.function.BiFunction;
+ 
+-public class InputUnnamedMultipleParameters {
++public class OutputUnnamedMultipleParameters {
+ 
+     String x, y;
+ 
+     void testUnused() {
+ 
+-        BiFunction<String, String, String> function = (x, y) -> {
+-            // 2 violations above:
+-            //                  'Unused lambda parameter 'x' should be unnamed'
+-            //                  'Unused lambda parameter 'y' should be unnamed'
++        BiFunction<String, String, String> function = (_, _) -> {
+             return "x" + "y";
+         };
+ 
+-        // violation below 'Unused lambda parameter 'y' should be unnamed'
+-        function = (x, y) -> x + "y";
++        function = (x, _) -> x + "y";
+ 
+-        // violation below 'Unused lambda parameter 'x' should be unnamed'
+-        function = (x, y) -> {
++        function = (_, y) -> {
+             return this.x + y;
+         };
+ 
+-        function = (x, y) -> this.x + this.y;
+-        // 2 violations above:
+-        //                  'Unused lambda parameter 'x' should be unnamed'
+-        //                  'Unused lambda parameter 'y' should be unnamed'
+-
+-        // violation below 'Unused lambda parameter 'X' should be unnamed'
+-        function = (X, Y) -> {
++        function = (_, _) -> this.x + this.y;
++        function = (_, Y) -> {
+             X x = new X();
+             return x.s() + Y;
+         };
+ 
+ 
+-        function = (x, y) -> {
+-            // 2 violations above:
+-            //                  'Unused lambda parameter 'x' should be unnamed'
+-            //                  'Unused lambda parameter 'y' should be unnamed'
++        function = (_, _) -> {
+             return x("x") + y("y");
+         };
+ 
+-        // violation below 'Unused lambda parameter 'X' should be unnamed'
+-        function = (X, Y) -> {
++        function = (_, Y) -> {
+             Object a = new X();
+             return a.toString() + Y.toString();
+         };
+@@ -77,8 +63,7 @@
+     }
+ 
+     void testWithUnnamed() {
+-        // violation below 'Unused lambda parameter 'x' should be unnamed'
+-        BiFunction<String, String, String> function = (x, _) -> "x" + "y";
++        BiFunction<String, String, String> function = (_, _) -> "x" + "y";
+     }
+ 
+     class X {

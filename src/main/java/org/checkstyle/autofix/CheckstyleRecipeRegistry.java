@@ -41,6 +41,7 @@ import org.checkstyle.autofix.recipe.coding.EmptyStatement;
 import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
 import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
 import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
+import org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamed;
 import org.checkstyle.autofix.recipe.coding.UnusedLocalVariable;
 import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
 import org.checkstyle.autofix.recipe.design.FinalClass;
@@ -80,6 +81,8 @@ public final class CheckstyleRecipeRegistry {
         RECIPE_MAP.put(CheckFullName.AVOID_STAR_IMPORT, AvoidStarImport::new);
         RECIPE_MAP.put(CheckFullName.FINAL_LOCAL_VARIABLE, FinalLocalVariable::new);
         RECIPE_MAP.put(CheckFullName.UNUSED_LOCAL_VARIABLE, UnusedLocalVariable::new);
+        RECIPE_MAP.put(CheckFullName.UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED,
+            UnusedLambdaParameterShouldBeUnnamed::new);
         RECIPE_MAP.put(CheckFullName.EMPTY_STATEMENT, EmptyStatement::new);
         RECIPE_MAP.put(CheckFullName.HEX_LITERAL_CASE, HexLiteralCase::new);
         RECIPE_MAP.put(CheckFullName.NUMERICAL_PREFIXES_INF_SUF_CASE,

@@ -1,0 +1,403 @@
+diff --git a/README.md b/README.md
+index eaf599d..45add26 100644
+--- a/README.md
++++ b/README.md
+@@ -185,7 +185,7 @@ This table tracks the auto-fix support status of OpenRewrite recipes for each Ch
+ | 🔵     | [`UnnecessarySemicolonInEnumeration`](https://checkstyle.sourceforge.io/checks/coding/unnecessarysemicoloninenumeration.html#UnnecessarySemicolonInEnumeration) |                |
+ | 🔵     | [`UnnecessarySemicolonInTryWithResources`](https://checkstyle.sourceforge.io/checks/coding/unnecessarysemicolonintrywithresources.html#UnnecessarySemicolonInTryWithResources) |                |
+ | 🔵     | [`UnusedCatchParameterShouldBeUnnamed`](https://checkstyle.sourceforge.io/checks/coding/unusedcatchparametershouldbeunnamed.html#UnusedCatchParameterShouldBeUnnamed) |                |
+-| 🔵     | [`UnusedLambdaParameterShouldBeUnnamed`](https://checkstyle.sourceforge.io/checks/coding/unusedlambdaparametershouldbeunnamed.html#UnusedLambdaParameterShouldBeUnnamed) |                |
++| 🟢     | [`UnusedLambdaParameterShouldBeUnnamed`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamed.java) |                |
+ | 🟢     | [`UnusedLocalVariable`](https://github.com/checkstyle/checkstyle-openrewrite-recipes/blob/main/src/main/java/org/checkstyle/autofix/recipe/coding/UnusedLocalVariable.java)   |                |
+ | 🔵     | [`UnusedPrivateField`](https://checkstyle.org/checks/coding/unusedprivatefield.html#UnusedPrivateField) | |
+ | 🔵     | [`UnusedTryResourceShouldBeUnnamed`](https://checkstyle.sourceforge.io/checks/coding/unusedtryresourceshouldbeunnamed.html#UnusedTryResourceShouldBeUnnamed) |                |
+diff --git a/pom.xml b/pom.xml
+index 86e3210..3a77327 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -676,6 +676,7 @@
+                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGrouping*</param>
+                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImports*</param>
+                                 <param>org.checkstyle.autofix.recipe.annotation.MissingDeprecated*</param>
++                                <param>org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamed*</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariable*</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.ArrayTrailingComma*</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.AvoidNoArgumentSuperConstructorCall*</param>
+@@ -688,6 +689,7 @@
+                                 <param>org.checkstyle.autofix.recipe.misc.UpperEllTest</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.UseEnhancedSwitchTest</param>
+                                 <param>org.checkstyle.autofix.recipe.annotation.AnnotationOnSameLineTest</param>
++                                <param>org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamedTest</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.UnusedLocalVariableTest</param>
+                                 <param>org.checkstyle.autofix.recipe.coding.ConstructorsDeclarationGroupingTest</param>
+                                 <param>org.checkstyle.autofix.recipe.imports.UnusedImportsTest</param>
+diff --git a/src/main/java/org/checkstyle/autofix/CheckFullName.java b/src/main/java/org/checkstyle/autofix/CheckFullName.java
+index 9093053..1332d07 100644
+--- a/src/main/java/org/checkstyle/autofix/CheckFullName.java
++++ b/src/main/java/org/checkstyle/autofix/CheckFullName.java
+@@ -60,7 +60,9 @@ public enum CheckFullName {
+     UNNECESSARY_PARENTHESES(
+         "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck"),
+     JAVADOC_LEADING_ASTERISK_ALIGN(
+-        "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocLeadingAsteriskAlignCheck");
++        "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocLeadingAsteriskAlignCheck"),
++    UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED(
++        "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck");
+ 
+     private final String id;
+ 
+diff --git a/src/main/java/org/checkstyle/autofix/CheckstyleRecipeRegistry.java b/src/main/java/org/checkstyle/autofix/CheckstyleRecipeRegistry.java
+index 5a9baf3..9501bed 100644
+--- a/src/main/java/org/checkstyle/autofix/CheckstyleRecipeRegistry.java
++++ b/src/main/java/org/checkstyle/autofix/CheckstyleRecipeRegistry.java
+@@ -41,6 +41,7 @@ import org.checkstyle.autofix.recipe.coding.EmptyStatement;
+ import org.checkstyle.autofix.recipe.coding.FinalLocalVariable;
+ import org.checkstyle.autofix.recipe.coding.MissingSwitchDefault;
+ import org.checkstyle.autofix.recipe.coding.UnnecessaryParentheses;
++import org.checkstyle.autofix.recipe.coding.UnusedLambdaParameterShouldBeUnnamed;
+ import org.checkstyle.autofix.recipe.coding.UnusedLocalVariable;
+ import org.checkstyle.autofix.recipe.coding.UseEnhancedSwitch;
+ import org.checkstyle.autofix.recipe.design.FinalClass;
+@@ -80,6 +81,8 @@ public final class CheckstyleRecipeRegistry {
+         RECIPE_MAP.put(CheckFullName.AVOID_STAR_IMPORT, AvoidStarImport::new);
+         RECIPE_MAP.put(CheckFullName.FINAL_LOCAL_VARIABLE, FinalLocalVariable::new);
+         RECIPE_MAP.put(CheckFullName.UNUSED_LOCAL_VARIABLE, UnusedLocalVariable::new);
++        RECIPE_MAP.put(CheckFullName.UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED,
++            UnusedLambdaParameterShouldBeUnnamed::new);
+         RECIPE_MAP.put(CheckFullName.EMPTY_STATEMENT, EmptyStatement::new);
+         RECIPE_MAP.put(CheckFullName.HEX_LITERAL_CASE, HexLiteralCase::new);
+         RECIPE_MAP.put(CheckFullName.NUMERICAL_PREFIXES_INF_SUF_CASE,
+diff --git a/src/main/java/org/checkstyle/autofix/marker/MarkerRegistry.java b/src/main/java/org/checkstyle/autofix/marker/MarkerRegistry.java
+index 8e0160c..1fdd279 100644
+--- a/src/main/java/org/checkstyle/autofix/marker/MarkerRegistry.java
++++ b/src/main/java/org/checkstyle/autofix/marker/MarkerRegistry.java
+@@ -46,6 +46,7 @@ import org.checkstyle.autofix.marker.checks.NumericalPrefixesInfixesSuffixesChar
+ import org.checkstyle.autofix.marker.checks.RedundantImportMarker;
+ import org.checkstyle.autofix.marker.checks.UnnecessaryParenthesesMarker;
+ import org.checkstyle.autofix.marker.checks.UnusedImportsMarker;
++import org.checkstyle.autofix.marker.checks.UnusedLambdaParameterShouldBeUnnamedMarker;
+ import org.checkstyle.autofix.marker.checks.UnusedLocalVariableMarker;
+ import org.checkstyle.autofix.marker.checks.UpperEllMarker;
+ import org.checkstyle.autofix.marker.checks.UseEnhancedSwitchMarker;
+@@ -86,6 +87,8 @@ public final class MarkerRegistry {
+                 CheckFullName.CONSTRUCTORS_DECLARATION_GROUPING,
+                 ConstructorsDeclarationGroupingMarker::new);
+         FACTORIES.put(CheckFullName.MISSING_SWITCH_DEFAULT, MissingSwitchDefaultMarker::new);
++        FACTORIES.put(CheckFullName.UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED,
++                UnusedLambdaParameterShouldBeUnnamedMarker::new);
+         FACTORIES.put(CheckFullName.UNUSED_IMPORT, UnusedImportsMarker::new);
+         FACTORIES.put(CheckFullName.UNNECESSARY_PARENTHESES, UnnecessaryParenthesesMarker::new);
+         FACTORIES.put(
+diff --git a/src/main/java/org/checkstyle/autofix/marker/ViolationMarkerRecipe.java b/src/main/java/org/checkstyle/autofix/marker/ViolationMarkerRecipe.java
+index e098114..47c1f6c 100644
+--- a/src/main/java/org/checkstyle/autofix/marker/ViolationMarkerRecipe.java
++++ b/src/main/java/org/checkstyle/autofix/marker/ViolationMarkerRecipe.java
+@@ -68,6 +68,8 @@ public class ViolationMarkerRecipe extends ScanningRecipe<Accumulator> {
+         TARGET_TYPES.put(CheckFullName.AVOID_STAR_IMPORT, J.Import.class);
+         TARGET_TYPES.put(CheckFullName.UNUSED_IMPORT, J.Import.class);
+         TARGET_TYPES.put(CheckFullName.UNUSED_LOCAL_VARIABLE, J.VariableDeclarations.class);
++        TARGET_TYPES.put(CheckFullName.UNUSED_LAMBDA_PARAMETER_SHOULD_BE_UNNAMED,
++                J.Lambda.class);
+         TARGET_TYPES.put(CheckFullName.MISSING_OVERRIDE, J.MethodDeclaration.class);
+         TARGET_TYPES.put(CheckFullName.USE_ENHANCED_SWITCH, J.Switch.class);
+         TARGET_TYPES.put(CheckFullName.MISSING_SWITCH_DEFAULT, J.Switch.class);
+diff --git a/src/main/java/org/checkstyle/autofix/marker/checks/UnusedLambdaParameterShouldBeUnnamedMarker.java b/src/main/java/org/checkstyle/autofix/marker/checks/UnusedLambdaParameterShouldBeUnnamedMarker.java
+new file mode 100644
+index 0000000..351bf75
+--- /dev/null
++++ b/src/main/java/org/checkstyle/autofix/marker/checks/UnusedLambdaParameterShouldBeUnnamedMarker.java
+@@ -0,0 +1,27 @@
++///////////////////////////////////////////////////////////////////////////////////////////////
++// checkstyle-openrewrite-recipes: Automatically fix Checkstyle violations with OpenRewrite.
++// Copyright (C) 2026 The Checkstyle OpenRewrite Recipes Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++///////////////////////////////////////////////////////////////////////////////////////////////
++
++package org.checkstyle.autofix.marker.checks;
++
++import java.util.UUID;
++
++import org.checkstyle.autofix.marker.CheckstyleViolationMarker;
++import org.checkstyle.autofix.parser.CheckstyleViolation;
++
++public record UnusedLambdaParameterShouldBeUnnamedMarker(UUID id, CheckstyleViolation violation)
++        implements CheckstyleViolationMarker {
++}
+diff --git a/src/main/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamed.java b/src/main/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamed.java
+new file mode 100644
+index 0000000..d3f0c21
+--- /dev/null
++++ b/src/main/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamed.java
+@@ -0,0 +1,116 @@
++///////////////////////////////////////////////////////////////////////////////////////////////
++// checkstyle-openrewrite-recipes: Automatically fix Checkstyle violations with OpenRewrite.
++// Copyright (C) 2026 The Checkstyle OpenRewrite Recipes Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++///////////////////////////////////////////////////////////////////////////////////////////////
++
++package org.checkstyle.autofix.recipe.coding;
++
++import java.util.List;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++import org.checkstyle.autofix.marker.checks.UnusedLambdaParameterShouldBeUnnamedMarker;
++import org.openrewrite.ExecutionContext;
++import org.openrewrite.Recipe;
++import org.openrewrite.TreeVisitor;
++import org.openrewrite.internal.ListUtils;
++import org.openrewrite.java.JavaIsoVisitor;
++import org.openrewrite.java.tree.J;
++
++/**
++ * Fixes Checkstyle UnusedLambdaParameterShouldBeUnnamed violations by renaming
++ * unused lambda parameters to {@code _}.
++ */
++public class UnusedLambdaParameterShouldBeUnnamed extends Recipe {
++
++    private static final String UNNAMED = "_";
++
++    public UnusedLambdaParameterShouldBeUnnamed() {
++    }
++
++    @Override
++    public String getDisplayName() {
++        return "UnusedLambdaParameterShouldBeUnnamed recipe";
++    }
++
++    @Override
++    public String getDescription() {
++        return "Renames unused lambda parameters to an unnamed variable.";
++    }
++
++    @Override
++    public TreeVisitor<?, ExecutionContext> getVisitor() {
++        return new UnusedLambdaParameterVisitor();
++    }
++
++    private static final class UnusedLambdaParameterVisitor
++            extends JavaIsoVisitor<ExecutionContext> {
++
++        @Override
++        public J.Lambda visitLambda(J.Lambda lambda, ExecutionContext executionContext) {
++            final J.Lambda visited = super.visitLambda(lambda, executionContext);
++            final J.Lambda.Parameters parameters = visited.getParameters();
++
++            return visited.withParameters(parameters.withParameters(
++                    ListUtils.map(parameters.getParameters(), parameter -> {
++                        J result = parameter;
++                        if (parameter instanceof final J.VariableDeclarations declarations) {
++                            result = declarations.withVariables(ListUtils.map(
++                                    declarations.getVariables(),
++                                    variable -> rename(visited, variable)));
++                        }
++                        return result;
++                    })));
++        }
++
++        private static J.VariableDeclarations.NamedVariable rename(J.Lambda lambda,
++                J.VariableDeclarations.NamedVariable variable) {
++            final String name = variable.getSimpleName();
++            J.VariableDeclarations.NamedVariable result = variable;
++            // "_[]" and "_ = value" do not compile, so such parameters are left as they are
++            if (isReported(lambda, name)
++                    && variable.getDimensionsAfterName().isEmpty()
++                    && !isAssigned(lambda, name)) {
++                result = variable.withName(variable.getName().withSimpleName(UNNAMED));
++            }
++            return result;
++        }
++
++        private static boolean isReported(J.Lambda lambda, String name) {
++            final List<UnusedLambdaParameterShouldBeUnnamedMarker> markers = lambda.getMarkers()
++                    .findAll(UnusedLambdaParameterShouldBeUnnamedMarker.class);
++            return markers.stream().anyMatch(marker -> {
++                return marker.violation().getMessage().contains("'" + name + "'");
++            });
++        }
++
++        private static boolean isAssigned(J.Lambda lambda, String name) {
++            final AtomicBoolean assigned = new AtomicBoolean();
++            new JavaIsoVisitor<AtomicBoolean>() {
++                @Override
++                public J.Assignment visitAssignment(J.Assignment assignment,
++                        AtomicBoolean found) {
++                    if (assignment.getVariable() instanceof final J.Identifier identifier
++                            && identifier.getSimpleName().equals(name)) {
++                        found.set(true);
++                    }
++                    return super.visitAssignment(assignment, found);
++                }
++            }.visit(lambda.getBody(), assigned);
++            return assigned.get();
++        }
++
++    }
++
++}
+diff --git a/src/test/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamedTest.java b/src/test/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamedTest.java
+new file mode 100644
+index 0000000..efb1070
+--- /dev/null
++++ b/src/test/java/org/checkstyle/autofix/recipe/coding/UnusedLambdaParameterShouldBeUnnamedTest.java
+@@ -0,0 +1,35 @@
++///////////////////////////////////////////////////////////////////////////////////////////////
++// checkstyle-openrewrite-recipes: Automatically fix Checkstyle violations with OpenRewrite.
++// Copyright (C) 2026 The Checkstyle OpenRewrite Recipes Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++///////////////////////////////////////////////////////////////////////////////////////////////
++
++package org.checkstyle.autofix.recipe.coding;
++
++import org.checkstyle.autofix.parser.ReportParser;
++import org.checkstyle.autofix.recipe.AbstractRecipeTestSupport;
++
++public class UnusedLambdaParameterShouldBeUnnamedTest extends AbstractRecipeTestSupport {
++
++    @Override
++    protected String getSubpackage() {
++        return "unusedlambdaparametershouldbeunnamed";
++    }
++
++    @RecipeTest
++    void simpleLambdaParameter(ReportParser parser) throws Exception {
++        verify(parser, "SimpleLambdaParameter");
++    }
++
++}
+diff --git a/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/DiffSimpleLambdaParameter.diff b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/DiffSimpleLambdaParameter.diff
+new file mode 100644
+index 0000000..2d647c9
+--- /dev/null
++++ b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/DiffSimpleLambdaParameter.diff
+@@ -0,0 +1,30 @@
++--- src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/InputSimpleLambdaParameter.java
+++++ src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/OutputSimpleLambdaParameter.java
++@@ -12,20 +12,14 @@
++ import java.util.function.BiFunction;
++ import java.util.function.Function;
++ 
++-public class InputSimpleLambdaParameter {
+++public class OutputSimpleLambdaParameter {
++ 
++     void test() {
++-        // violation below 'Unused lambda parameter 'y' should be unnamed'
++-        BiFunction<Integer, Integer, Integer> f1 = (x, y) -> x;
++-        // violation below 'Unused lambda parameter 'x' should be unnamed'
++-        Function<Integer, Integer> f2 = x -> 1;
++-        // violation below 'Unused lambda parameter 'x' should be unnamed'
++-        Function<Integer, Integer> f3 = (x) -> 1;
++-        // violation below 'Unused lambda parameter 's' should be unnamed'
++-        Function<String, Integer> f4 = (String s) -> 1;
++-        // violation below 'Unused lambda parameter 's' should be unnamed'
++-        Function<String, Integer> f5 = (final var s) -> 1;
++-        // violation below 'Unused lambda parameter 'b' should be unnamed'
++-        Function<Integer, Function<Integer, Integer>> f6 = a -> b -> a;
+++        BiFunction<Integer, Integer, Integer> f1 = (x, _) -> x;
+++        Function<Integer, Integer> f2 = _ -> 1;
+++        Function<Integer, Integer> f3 = (_) -> 1;
+++        Function<String, Integer> f4 = (String _) -> 1;
+++        Function<String, Integer> f5 = (final var _) -> 1;
+++        Function<Integer, Function<Integer, Integer>> f6 = a -> _ -> a;
++     }
++ }
+diff --git a/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/InputSimpleLambdaParameter.java b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/InputSimpleLambdaParameter.java
+new file mode 100644
+index 0000000..8a49cd9
+--- /dev/null
++++ b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/InputSimpleLambdaParameter.java
+@@ -0,0 +1,31 @@
++/*xml
++<module name="Checker">
++  <module name="TreeWalker">
++    <module name="com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck"/>
++  </module>
++</module>
++*/
++
++// non-compiled with javac: Compilable with Java22
++package org.checkstyle.autofix.recipe.unusedlambdaparametershouldbeunnamed.simplelambdaparameter;
++
++import java.util.function.BiFunction;
++import java.util.function.Function;
++
++public class InputSimpleLambdaParameter {
++
++    void test() {
++        // violation below 'Unused lambda parameter 'y' should be unnamed'
++        BiFunction<Integer, Integer, Integer> f1 = (x, y) -> x;
++        // violation below 'Unused lambda parameter 'x' should be unnamed'
++        Function<Integer, Integer> f2 = x -> 1;
++        // violation below 'Unused lambda parameter 'x' should be unnamed'
++        Function<Integer, Integer> f3 = (x) -> 1;
++        // violation below 'Unused lambda parameter 's' should be unnamed'
++        Function<String, Integer> f4 = (String s) -> 1;
++        // violation below 'Unused lambda parameter 's' should be unnamed'
++        Function<String, Integer> f5 = (final var s) -> 1;
++        // violation below 'Unused lambda parameter 'b' should be unnamed'
++        Function<Integer, Function<Integer, Integer>> f6 = a -> b -> a;
++    }
++}
+diff --git a/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/OutputSimpleLambdaParameter.java b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/OutputSimpleLambdaParameter.java
+new file mode 100644
+index 0000000..404a193
+--- /dev/null
++++ b/src/test/resources-noncompilable/org/checkstyle/autofix/recipe/unusedlambdaparametershouldbeunnamed/simplelambdaparameter/OutputSimpleLambdaParameter.java
+@@ -0,0 +1,25 @@
++/*xml
++<module name="Checker">
++  <module name="TreeWalker">
++    <module name="com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck"/>
++  </module>
++</module>
++*/
++
++// non-compiled with javac: Compilable with Java22
++package org.checkstyle.autofix.recipe.unusedlambdaparametershouldbeunnamed.simplelambdaparameter;
++
++import java.util.function.BiFunction;
++import java.util.function.Function;
++
++public class OutputSimpleLambdaParameter {
++
++    void test() {
++        BiFunction<Integer, Integer, Integer> f1 = (x, _) -> x;
++        Function<Integer, Integer> f2 = _ -> 1;
++        Function<Integer, Integer> f3 = (_) -> 1;
++        Function<String, Integer> f4 = (String _) -> 1;
++        Function<String, Integer> f5 = (final var _) -> 1;
++        Function<Integer, Function<Integer, Integer>> f6 = a -> _ -> a;
++    }
++}
