@@ -179,6 +179,33 @@
                     <target>${maven.compiler.target}</target>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <testExcludes>
+                                <testExclude>org/checkstyle/autofix/recipe/*/*/*/**</testExclude>
+                            </testExcludes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>compile-test-input-resources</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                        <configuration>
+                            <testIncludes>
+                                <testInclude>org/checkstyle/autofix/recipe/*/*/**/*.java</testInclude>
+                            </testIncludes>
+                            <compilerArgs>
+                                <arg>-nowarn</arg>
+                                <arg>-Xlint:none</arg>
+                                <arg>-XDsuppressNotes</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- Surefire plugin for running tests -->
@@ -192,6 +219,7 @@
                     </statelessTestsetReporter>
                     <systemPropertyVariables>
                         <org.slf4j.simpleLogger.log.org.openrewrite>debug</org.slf4j.simpleLogger.log.org.openrewrite>
+                        <org.slf4j.simpleLogger.log.org.openrewrite.java.isolated.ReloadableJava21Parser>error</org.slf4j.simpleLogger.log.org.openrewrite.java.isolated.ReloadableJava21Parser>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
